@@ -1,8 +1,11 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
 <meta charset="utf-8">
-<title>かなクエスト・假名冒險 — JLPT N5 五十音・單字・文法</title>
+<title>かなクエスト・小鎮集章之旅</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#26456b">
-<meta name="description" content="JLPT N5 五十音・單字・文法互動學習 App">
+<meta name="description" content="JLPT N5 互動學習：五十音、單字、文法、讀解、聽解，逛小鎮收集印章">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,1297 +13,364 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="假名冒險">
 <style>
-  :root {
-    --indigo:#26456b; --indigo-2:#35608f; --vermil:#d64524; --gold:#d99a2b;
-    --good:#2f8f57; --bad:#c33b34;
-    --ground:#eef1f6; --card:#fbfaf6; --card-edge:#e3e0d5;
-    --ink:#1b2436; --ink-soft:#566076; --line:#d7dbe4; --shadow:rgba(27,36,54,.14);
-    --font-ui: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-    --font-kana: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", "Meiryo", sans-serif;
-    --r:14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --ground:#141a26; --card:#20293a; --card-edge:#2c3752; --ink:#eef1f7; --ink-soft:#9aa6bd;
-      --line:#2c3547; --shadow:rgba(0,0,0,.4); --indigo:#7aa6d6; --indigo-2:#5b86bb; --vermil:#f2704e;
-      --gold:#e7b653; --good:#4bbd7c; --bad:#ef6a63; }
-  }
-  :root[data-theme="light"] { --ground:#eef1f6; --card:#fbfaf6; --card-edge:#e3e0d5; --ink:#1b2436;
-    --ink-soft:#566076; --line:#d7dbe4; --shadow:rgba(27,36,54,.14); --indigo:#26456b; --indigo-2:#35608f;
-    --vermil:#d64524; --gold:#d99a2b; --good:#2f8f57; --bad:#c33b34; }
-  :root[data-theme="dark"] { --ground:#141a26; --card:#20293a; --card-edge:#2c3752; --ink:#eef1f7;
-    --ink-soft:#9aa6bd; --line:#2c3547; --shadow:rgba(0,0,0,.4); --indigo:#7aa6d6; --indigo-2:#5b86bb;
-    --vermil:#f2704e; --gold:#e7b653; --good:#4bbd7c; --bad:#ef6a63; }
+:root{
+  --indigo:#26456b; --indigo-2:#35608f; --vermil:#c8432a; --vermil-soft:#f6e2dc; --gold:#c98f22;
+  --good:#2f8f57; --good-soft:#e2f2e8; --bad:#c33b34; --bad-soft:#f8e3e1;
+  --ground:#f1efe8; --card:#fffdf8; --card-2:#f7f4ec; --edge:#e4dfd2;
+  --ink:#1c2433; --ink-soft:#5c6474; --line:#dcd7ca; --shadow:rgba(28,36,51,.12);
+  --m-grass:#dfe8c9; --m-hill:#b9cf9c; --m-river:#a9cfe3; --m-bridge:#b08a5e; --m-tree:#8fb17a; --m-tree2:#a8c48c; --m-road:#f3ead6; --m-dash:#c9a56b;
+  --font-ui:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Meiryo",sans-serif;
+  --r:14px; --nav-h:62px;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --indigo:#86acd8; --indigo-2:#5b86bb; --vermil:#ef7356; --vermil-soft:#3b2622; --gold:#e3b456;
+  --good:#52c084; --good-soft:#1d3527; --bad:#ef6a63; --bad-soft:#3a2120;
+  --ground:#12161f; --card:#1d2330; --card-2:#232a39; --edge:#2e3648; --ink:#edf0f6; --ink-soft:#9ea8bb; --line:#303a4d; --shadow:rgba(0,0,0,.45);
+  --m-grass:#1f2a22; --m-hill:#273629; --m-river:#1f3644; --m-bridge:#5a4733; --m-tree:#33503a; --m-tree2:#3d5c43; --m-road:#3a3a33; --m-dash:#8a7449; } }
+:root[data-theme="dark"]{
+  --indigo:#86acd8; --indigo-2:#5b86bb; --vermil:#ef7356; --vermil-soft:#3b2622; --gold:#e3b456;
+  --good:#52c084; --good-soft:#1d3527; --bad:#ef6a63; --bad-soft:#3a2120;
+  --ground:#12161f; --card:#1d2330; --card-2:#232a39; --edge:#2e3648; --ink:#edf0f6; --ink-soft:#9ea8bb; --line:#303a4d; --shadow:rgba(0,0,0,.45);
+  --m-grass:#1f2a22; --m-hill:#273629; --m-river:#1f3644; --m-bridge:#5a4733; --m-tree:#33503a; --m-tree2:#3d5c43; --m-road:#3a3a33; --m-dash:#8a7449; }
 
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--font-ui);
-    line-height:1.5; -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:860px; margin:0 auto; padding:0 16px 64px; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 var(--font-ui);-webkit-tap-highlight-color:transparent;
+  padding:env(safe-area-inset-top) 0 calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px)}
+body.in-play{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--indigo-2)}
+.main{max-width:560px;margin:0 auto;padding:12px 16px 8px}
+ruby rt{font-size:.5em;color:var(--ink-soft);font-weight:500}
 
-  header { position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--ground) 88%, transparent);
-    backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-  .bar { max-width:860px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-  .brand { display:flex; align-items:center; gap:10px; margin-right:auto; }
-  .seal { width:38px; height:38px; border-radius:9px; background:var(--vermil); color:#fff; display:grid;
-    place-items:center; font-family:var(--font-kana); font-weight:700; font-size:22px;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.25); flex:none; }
-  .brand b { font-size:15px; display:block; }
-  .brand span { font-size:11.5px; color:var(--ink-soft); letter-spacing:.12em; text-transform:uppercase; }
-  .stats { display:flex; align-items:center; gap:8px; font-variant-numeric:tabular-nums; }
-  .stat { display:flex; align-items:center; gap:5px; background:var(--card); border:1px solid var(--card-edge);
-    border-radius:999px; padding:5px 11px; font-weight:700; font-size:13px; }
-  .ring { width:40px; height:40px; flex:none; position:relative; }
-  .ring svg { transform:rotate(-90deg); }
-  .ring i { position:absolute; inset:0; display:grid; place-items:center; font-size:10.5px; font-weight:800;
-    font-style:normal; font-variant-numeric:tabular-nums; }
+/* ---- 底部導覽 ---- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--edge);
+  display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px var(--shadow)}
+.nav-in{display:flex;width:100%;max-width:560px}
+.nav button{flex:1;height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--ink-soft)}
+.nav button span{font-size:21px;line-height:1;filter:grayscale(.6);opacity:.8}
+.nav button[aria-current="page"]{color:var(--vermil);font-weight:700}
+.nav button[aria-current="page"] span{filter:none;opacity:1}
+body.in-play .nav{display:none}
 
-  .tabs { display:flex; gap:6px; margin:18px 0 14px; overflow-x:auto; padding-bottom:2px; scrollbar-width:thin; }
-  .tab { flex:1 0 auto; min-width:70px; padding:10px 8px; border:1px solid var(--card-edge); background:var(--card);
-    border-radius:12px; font:inherit; font-weight:700; color:var(--ink-soft); cursor:pointer; transition:.15s; font-size:14px; white-space:nowrap; }
-  .tab .jp { font-family:var(--font-kana); font-size:11px; display:block; opacity:.7; margin-top:1px; }
-  .tab[aria-selected="true"] { background:var(--indigo); color:#fff; border-color:var(--indigo); box-shadow:0 4px 14px var(--shadow); }
-  .tab:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+/* ---- 按鈕 ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;font-size:15.5px}
+.btn.solid{background:var(--indigo);color:#fff}
+:root[data-theme="dark"] .btn.solid{color:#10151f}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn.solid{color:#10151f} }
+.btn.line{border:1.5px solid var(--line);background:var(--card)}
+.btn.wide{width:100%;margin-top:12px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.speak{width:38px;height:38px;border-radius:50%;background:var(--card-2);border:1px solid var(--edge);font-size:17px;flex:none}
+.speak.sm{width:30px;height:30px;font-size:14px;margin-left:6px;vertical-align:middle}
 
-  .picker { display:flex; flex-direction:column; gap:12px; margin-bottom:18px; }
-  .cat-seg { display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; scrollbar-width:thin; }
-  .cat-seg button { flex:1 0 auto; padding:12px 14px; border:1.5px solid var(--card-edge); background:var(--card); border-radius:12px;
-    font:inherit; font-weight:800; font-size:13.5px; color:var(--ink-soft); cursor:pointer; transition:.15s; white-space:nowrap; }
-  .cat-seg button[aria-pressed="true"] { background:var(--indigo); color:#fff; border-color:var(--indigo); box-shadow:0 4px 14px var(--shadow); }
-  .cat-seg button:focus-visible, .topics button:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-  .topics-wrap { display:flex; align-items:center; gap:8px; }
-  .topics-wrap .t-label { font-size:11px; letter-spacing:.08em; color:var(--ink-soft); font-weight:800; flex:none; }
-  .topics { display:flex; gap:8px; overflow-x:auto; padding-bottom:3px; scrollbar-width:thin; }
-  .topics button { flex:0 0 auto; padding:8px 15px; border-radius:10px; border:1.5px solid var(--card-edge); background:transparent;
-    color:var(--ink-soft); font:inherit; font-weight:600; font-size:13px; cursor:pointer; transition:.15s; white-space:nowrap; }
-  .topics button[aria-pressed="true"] { background:color-mix(in srgb,var(--indigo) 15%, transparent); border-color:var(--indigo); color:var(--indigo); font-weight:800; }
-  .topics button.locked { opacity:.5; cursor:not-allowed; }
-  .topics button.passed { border-color:var(--good); color:var(--good); }
+/* ---- 地圖首頁 ---- */
+.map-head{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.mh-brand{display:flex;align-items:center;gap:10px}
+.mh-logo{width:42px;height:42px;border-radius:11px;background:var(--vermil);color:#fff;display:grid;place-items:center;font:800 15px var(--font-jp);letter-spacing:-.5px}
+.mh-title{font-weight:800;font-size:19px;letter-spacing:.5px}
+.mh-sub{font-size:12.5px;color:var(--ink-soft)}
+.mh-stats{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mh-stats>div{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}
+.mh-stats b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-stats .of{font-size:12px;color:var(--ink-soft);font-weight:500}
+.mh-stats small{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.continue{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--edge);border-left:5px solid var(--vermil);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;box-shadow:0 2px 10px var(--shadow)}
+.ct-l{flex:1;min-width:0;display:flex;flex-direction:column}
+.ct-l small{font-size:12px;color:var(--vermil);font-weight:700}
+.ct-l b{font-size:15.5px}
+.ct-l span{font-size:12.5px;color:var(--ink-soft)}
+.continue .btn{flex:none;padding:0 16px}
 
-  #lesson-bar:empty { display:none; }
-  #lesson-bar { margin-bottom:14px; }
-  .lesson-cta { width:100%; display:flex; align-items:center; gap:12px; background:color-mix(in srgb,var(--vermil) 10%, var(--card));
-    border:1.5px solid var(--vermil); border-radius:12px; padding:13px 15px; }
-  .lesson-cta.done { background:color-mix(in srgb,var(--good) 12%, var(--card)); border-color:var(--good); }
-  .lesson-cta .lc-txt { font-size:13.5px; font-weight:700; line-height:1.5; }
-  .lesson-cta .lc-txt small { display:block; font-weight:600; color:var(--ink-soft); font-size:12px; margin-top:1px; }
-  .lesson-cta button { margin-left:auto; flex:none; border:none; background:var(--vermil); color:#fff; border-radius:10px;
-    padding:10px 16px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; white-space:nowrap; }
-  .lesson-cta.done .lc-badge { margin-left:auto; color:var(--good); font-weight:800; font-size:14px; white-space:nowrap; }
+.town{position:relative;width:100%;aspect-ratio:360/600;border-radius:20px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 4px 18px var(--shadow);margin-bottom:16px}
+.town svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:2}
+.pin-ic{width:58px;height:58px;border-radius:50%;background:var(--card);border:3px solid var(--indigo);display:grid;place-items:center;font-size:29px;box-shadow:0 4px 10px var(--shadow);position:relative}
+.pin-n{position:absolute;z-index:3;top:-4px;left:calc(50% + 18px);width:22px;height:22px;border-radius:50%;background:var(--indigo);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+:root[data-theme="dark"] .pin-n{color:#10151f}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .pin-n{color:#10151f} }
+.pin-lb{background:var(--card);border:1px solid var(--edge);border-radius:9px;padding:2px 8px;display:flex;flex-direction:column;align-items:center;line-height:1.3;box-shadow:0 2px 6px var(--shadow)}
+.pin-lb b{font-size:12.5px;white-space:nowrap}
+.pin-lb small{font-size:11px;color:var(--ink-soft)}
+.pin.done .pin-ic{border-color:var(--vermil);background:var(--vermil-soft)}
+.pin.done .pin-n{background:var(--vermil)}
+.pin.next .pin-ic{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,67,42,.45),0 4px 10px var(--shadow)}60%{box-shadow:0 0 0 12px rgba(200,67,42,0),0 4px 10px var(--shadow)}}
+.pin.start span{background:var(--vermil);color:#fff;font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px}
+.quick{display:grid;gap:10px}
 
-  .test-result { text-align:center; padding:8px 0; }
-  .test-result .tr-emoji { font-size:52px; line-height:1; }
-  .test-result .tr-score { font-size:22px; font-weight:800; margin-top:8px; font-variant-numeric:tabular-nums; }
-  .test-result .tr-sub { color:var(--ink-soft); font-size:13.5px; margin-top:4px; }
-  .test-result .tr-actions { display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+/* ---- 頁首、區域 ---- */
+.topbar{display:flex;align-items:center;gap:8px;margin:0 -4px 12px}
+.topbar .back{width:40px;height:40px;border-radius:50%;font-size:30px;line-height:1;color:var(--indigo);display:grid;place-items:center;padding-bottom:4px}
+.tb-title{font-weight:800;font-size:19px}
+.tb-sub{font-size:12.5px;color:var(--ink-soft)}
+.hero{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:14px;margin-bottom:6px}
+.hero-ic{font-size:40px;line-height:1}
+.hero-txt p{margin:0 0 8px;font-size:14px;color:var(--ink-soft)}
+.hero-seals{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.mini-seal{width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--line);display:grid;place-items:center;font:800 12px var(--font-jp)}
+.mini-seal.on{border:2px solid var(--vermil);color:var(--vermil);background:var(--vermil-soft)}
+.hero-count{font-size:13px;color:var(--ink-soft);margin-left:4px}
+.sec{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.sec h3{margin:0;font-size:16px}
+.sec-note{margin:-6px 0 0;font-size:13px;color:var(--ink-soft)}
+.booth{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:12px 14px;box-shadow:0 1px 4px var(--shadow)}
+.booth:active{transform:scale(.99)}
+.b-ic{font-size:26px;width:36px;text-align:center;flex:none}
+.b-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.b-txt b{font-size:15.5px}
+.b-txt small{font-size:12.5px;color:var(--ink-soft)}
+.b-arrow{font-size:24px;color:var(--ink-soft)}
+.b-seal{width:40px;height:40px;flex:none;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font:800 13px var(--font-jp);color:var(--ink-soft)}
+.b-seal.on{border:2.5px solid var(--vermil);color:var(--vermil);background:var(--vermil-soft);transform:rotate(-8deg)}
+.booth.locked{opacity:.55}
 
-  .learn-hint { color:var(--ink-soft); font-size:13px; margin:0 0 12px; }
+.seg{display:flex;background:var(--card-2);border:1px solid var(--edge);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:36px;border-radius:8px;font-size:13.5px;color:var(--ink-soft);padding:0 6px}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 4px var(--shadow)}
 
-  .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
-  .cell { aspect-ratio:3/4; border:1px solid var(--card-edge); background:var(--card); border-radius:11px; cursor:pointer;
-    display:grid; place-items:center; position:relative; transition:transform .12s, box-shadow .12s; padding:4px; }
-  .cell:hover { transform:translateY(-2px); box-shadow:0 6px 16px var(--shadow); border-color:var(--indigo); }
-  .cell:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-  .cell.empty { visibility:hidden; }
-  .cell .kk { font-family:var(--font-kana); font-size:clamp(22px,6vw,30px); font-weight:600; line-height:1; }
-  .cell .rr { font-size:11px; color:var(--ink-soft); margin-top:5px; letter-spacing:.04em; font-weight:700; }
-  .cell.on { background:var(--indigo); border-color:var(--indigo); }
-  .cell.on .kk, .cell.on .rr { color:#fff; }
+/* 五十音表 */
+.chart{display:grid;gap:6px}
+.cell{position:relative;aspect-ratio:1/1;background:var(--card);border:1px solid var(--edge);border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cell .ck{font:500 clamp(20px,6.4vw,28px) var(--font-jp)}
+.cell .cr{font-size:11px;color:var(--ink-soft);margin-top:3px}
+.cell.empty{background:transparent;border:0}
+.cell.on{border-color:var(--vermil);background:var(--vermil-soft)}
+.mark{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.mark[data-lv="2"]{background:#e07a3a}.mark[data-lv="3"]{background:var(--bad)}
+.cell-detail{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--vermil);border-radius:12px;padding:10px 12px;animation:drop .18s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.cell-detail .big{font:500 40px/1 var(--font-jp);min-width:48px;text-align:center}
+.cell-detail .info{flex:1}
+.cell-detail .info p{margin:2px 0 0;font-size:13px;color:var(--ink-soft)}
+.cell-detail .rom{color:var(--vermil)}
+.warn{color:var(--vermil);font-weight:700}
 
-  .mark { position:absolute; top:6px; right:6px; width:7px; height:7px; border-radius:50%; background:var(--vermil);
-    opacity:.5; box-shadow:0 0 0 2px color-mix(in srgb,var(--vermil) 22%, transparent); }
-  .mark[data-lv="2"] { width:8px; height:8px; opacity:.75; }
-  .mark[data-lv="3"] { width:9px; height:9px; opacity:1; }
-  .cell.on .mark { background:#fff; box-shadow:0 0 0 2px rgba(255,255,255,.35); }
+/* 商店街 */
+.shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shop{position:relative;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:22px 10px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;overflow:hidden}
+.shop::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,var(--indigo) 0 18px,var(--indigo-2) 18px 36px)}
+.shop.got::before{background:repeating-linear-gradient(90deg,var(--vermil) 0 18px,#d9694f 18px 36px)}
+.noren{position:absolute;top:14px;left:8px;font-size:11px;font-weight:800;color:var(--ink-soft)}
+.sh-ic{font-size:32px}
+.shop b{font-size:14.5px}
+.shop small{font-size:11.5px;color:var(--ink-soft)}
+.sh-seal{position:absolute;right:8px;top:16px;width:28px;height:28px;border-radius:50%;border:2px solid var(--vermil);color:var(--vermil);font:800 13px/24px var(--font-jp);transform:rotate(-12deg)}
+.shop.locked{opacity:.5}
+.vlist{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden}
+.vrow{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-top:1px solid var(--line)}
+.vrow:first-child{border-top:0}
+.vrow .mark{top:0;bottom:0;left:0;right:auto;width:4px;height:auto;border-radius:0}
+.vword{font:500 21px/1.9 var(--font-jp);min-width:110px}
+.vmean{flex:1;font-size:14.5px;color:var(--ink-soft)}
 
-  .cell-detail { grid-column:1 / -1; background:color-mix(in srgb,var(--indigo) 8%, var(--card)); border:1px solid var(--indigo);
-    border-radius:var(--r); padding:16px 18px; display:flex; gap:16px; align-items:center; box-shadow:0 6px 18px var(--shadow);
-    overflow:hidden; animation:drawer .22s ease; }
-  @keyframes drawer { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
-  .cell-detail .big { font-family:var(--font-kana); font-size:52px; line-height:1; font-weight:600; flex:none; width:66px; text-align:center; }
-  .cell-detail .info b { font-size:19px; letter-spacing:.05em; }
-  .cell-detail .info .rom { color:var(--vermil); font-weight:800; }
-  .cell-detail .info p { margin:6px 0 0; color:var(--ink-soft); font-size:13.5px; }
-  .speak { margin-left:auto; flex:none; border:none; background:var(--vermil); color:#fff; width:46px; height:46px;
-    border-radius:50%; cursor:pointer; font-size:20px; display:grid; place-items:center; box-shadow:0 4px 12px var(--shadow); transition:transform .1s; }
-  .speak:active { transform:scale(.9); }
-  .speak:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+/* 文法看板 */
+.gcard{background:var(--card);border:1px solid var(--edge);border-radius:12px}
+.gcard summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gcard summary::-webkit-details-marker{display:none}
+.gcard summary::after{content:"＋";margin-left:auto;color:var(--ink-soft)}
+.gcard[open] summary::after{content:"－"}
+.pat{font:400 13px var(--font-jp);color:var(--indigo-2);background:var(--card-2);border-radius:6px;padding:1px 8px}
+.gmark{width:8px;height:8px;border-radius:50%;background:var(--vermil)}
+.gbody{padding:0 14px 12px}
+.gbody .cn{margin:0 0 8px;font-size:14px}
+.gex{background:var(--card-2);border-radius:10px;padding:8px 10px;margin-top:6px}
+.gex .s{font:500 17px var(--font-jp)}
+.gex .r{font:13px var(--font-jp);color:var(--ink-soft)}
+.gex .m{font-size:13.5px}
 
-  .vlist { display:flex; flex-direction:column; gap:8px; }
-  .vrow { position:relative; display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--card-edge);
-    border-radius:12px; padding:12px 14px 12px 18px; }
-  .vrow .vword { font-family:var(--font-kana); font-size:24px; font-weight:600; flex:none; }
-  .vrow .vword ruby { ruby-align:center; }
-  .vrow .vword rt { font-family:var(--font-kana); font-size:11px; font-weight:700; color:var(--indigo); line-height:1.1; }
-  .vrow .vmean { color:var(--ink); font-size:15px; flex:1 1 auto; min-width:0; }
-  .vrow .mark { top:8px; left:7px; right:auto; }
-  .vrow .speak { width:40px; height:40px; font-size:17px; flex:none; }
+/* ---- 遊玩畫面 ---- */
+.play-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.play-top .x{width:38px;height:38px;border-radius:50%;font-size:18px;color:var(--ink-soft);background:var(--card);border:1px solid var(--edge);flex:none}
+.pt-title{flex:1;font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-count{font-size:13.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar{height:6px;background:var(--card-2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.pbar i{display:block;height:100%;width:0;background:var(--vermil);transition:width .3s}
+.qcard{position:relative;background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:16px;box-shadow:0 3px 14px var(--shadow);margin-bottom:14px}
+.q-meta{display:flex;gap:6px;min-height:0;flex-wrap:wrap}
+.q-meta:empty{display:none}
+.q-meta+.q-ask{margin-top:8px}
+.q-sec{font-size:11.5px;font-weight:700;background:var(--card-2);color:var(--indigo-2);border-radius:99px;padding:2px 9px}
+.q-sec.trial{background:var(--vermil-soft);color:var(--vermil)}
+.combo{font-size:12px;font-weight:700;color:var(--gold);margin-left:auto}
+.q-ask{font-size:14px;color:var(--ink-soft);font-weight:600}
+.q-ask.center{text-align:center;margin-bottom:12px}
+.q-main{margin-top:8px;font-family:var(--font-jp);white-space:pre-wrap;word-break:break-word}
+.q-main.big{font-size:clamp(40px,13vw,58px);text-align:center;font-weight:500;padding:14px 0 8px}
+.q-main.big.latin{font-family:var(--font-ui);font-size:clamp(26px,8vw,36px);font-weight:700}
+.q-main.sentence{font-size:19px;line-height:1.8}
+.q-main.listen{text-align:center;padding:14px 0 4px}
+.passage{font-size:16.5px;line-height:1.9;background:var(--card-2);border-radius:12px;padding:12px;margin-bottom:10px}
+.q-q{font-size:17.5px;font-weight:600}
+.scene{font:600 14px var(--font-ui);color:var(--ink-soft);margin-bottom:10px}
+.listen-btn{background:var(--indigo);color:#fff;border-radius:99px;padding:14px 28px;font:700 17px var(--font-ui);box-shadow:0 4px 12px var(--shadow)}
+:root[data-theme="dark"] .listen-btn{color:#10151f}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .listen-btn{color:#10151f} }
+.listen-tip{font:12px var(--font-ui);color:var(--ink-soft);margin-top:8px}
+.q-stamp{position:absolute;top:12px;right:14px;width:46px;height:46px;border-radius:50%;border:3px solid var(--vermil);color:var(--vermil);font:800 22px/40px var(--font-jp);text-align:center;opacity:0;transform:scale(1.6) rotate(-15deg);pointer-events:none}
+.q-stamp.show{animation:stamp .35s ease-out forwards}
+@keyframes stamp{to{opacity:.9;transform:scale(1) rotate(-12deg)}}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opt{position:relative;min-height:58px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 30px 10px 14px;font-size:16px;text-align:left;display:flex;align-items:center}
+.opt .oj{font:500 18px/1.5 var(--font-jp)}
+.opt .kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--ink-soft);opacity:.6}
+@media (hover:none){ .opt .kbd{display:none} .opt{padding-right:14px} }
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.q-exp{display:none;margin-top:12px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.7}
+.q-exp.show,.q-exp.ok,.q-exp.ng{display:block}
+.q-exp.ok{background:var(--good-soft);border:1px solid var(--good)}
+.q-exp.ng{background:var(--bad-soft);border:1px solid var(--bad)}
+.q-exp .t{display:block;margin-bottom:2px}
+.q-exp.ok .t{color:var(--good)} .q-exp.ng .t{color:var(--bad)}
+.q-exp .xw{font:500 20px var(--font-jp)}
+.script{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font:15px/1.8 var(--font-jp)}
 
-  /* 文法卡 */
-  .glist { display:flex; flex-direction:column; gap:10px; }
-  .gcard { position:relative; background:var(--card); border:1px solid var(--card-edge); border-radius:12px; overflow:hidden; }
-  .gcard summary { list-style:none; cursor:pointer; padding:14px 16px; display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; }
-  .gcard summary::-webkit-details-marker { display:none; }
-  .gcard summary .pat { font-family:var(--font-kana); color:var(--indigo); font-size:12.5px; font-weight:700; margin-left:auto; }
-  .gcard summary .gmark { width:8px; height:8px; border-radius:50%; background:var(--vermil); opacity:.6; flex:none; }
-  .gcard .gbody { padding:0 16px 16px; }
-  .gcard .cn { font-size:14px; margin:0; line-height:1.7; }
-  .gex { background:color-mix(in srgb,var(--indigo) 6%, var(--card)); border-radius:10px; padding:10px 12px; margin-top:10px; }
-  .gex .s { font-family:var(--font-kana); font-size:16px; font-weight:600; }
-  .gex .r { font-family:var(--font-kana); font-size:12px; color:var(--ink-soft); margin-top:2px; }
-  .gex .m { font-size:13px; color:var(--ink-soft); margin-top:2px; }
+/* 擬真素材 */
+.mat{font-family:var(--font-jp);border-radius:12px;padding:12px 14px;margin-bottom:12px;white-space:normal}
+.mat p{margin:2px 0;font-size:16px}
+.m-title{font-weight:700;font-size:16px;text-align:center;margin-bottom:8px}
+.mat.menu{background:#fbf3df;color:#3b2f1e;border:2px solid #d9c49a}
+.m-row{display:flex;align-items:baseline;gap:6px;font-size:16px;padding:2px 0}
+.m-row i{flex:1;border-bottom:2px dotted #c9b07c}
+.mat.notice{background:var(--card-2);border:2px solid var(--indigo-2)}
+.mat.notice .m-title{color:var(--indigo-2)}
+.mat.memo{background:#fff8c4;color:#3a3413;box-shadow:2px 3px 0 #e0d68a;transform:rotate(-.6deg)}
+.mat.memo .to{font-weight:700}
+.mat.memo .from{text-align:right}
+.mat.table{background:var(--card-2);border:1.5px solid var(--line)}
+.tt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.tt span{background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:6px 0;font:600 16px var(--font-ui)}
+.mat-note{font:16px/1.8 var(--font-jp);margin:-4px 0 12px}
+.mat.msg{background:var(--card-2);padding:10px}
+.m-from{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px}
+.bubble{background:#dff3d6;color:#1f3318;border-radius:14px 14px 14px 4px;padding:10px 12px;display:inline-block}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .mat.menu{background:#3a3224;color:#f3e7cc;border-color:#6d5c3a}
+  :root:not([data-theme="light"]) .mat.memo{background:#3d3920;color:#f4edc0;box-shadow:2px 3px 0 #2a2716}
+  :root:not([data-theme="light"]) .bubble{background:#2c4426;color:#e2f3d9} }
+:root[data-theme="dark"] .mat.menu{background:#3a3224;color:#f3e7cc;border-color:#6d5c3a}
+:root[data-theme="dark"] .mat.memo{background:#3d3920;color:#f4edc0;box-shadow:2px 3px 0 #2a2716}
+:root[data-theme="dark"] .bubble{background:#2c4426;color:#e2f3d9}
 
-  .flash-area { display:grid; place-items:center; gap:18px; padding:8px 0; }
-  .fcard { width:min(280px,82vw); aspect-ratio:3/4; perspective:1200px; cursor:pointer; border:none; background:none; padding:0; }
-  .fcard:focus-visible { outline:3px solid var(--gold); outline-offset:4px; border-radius:18px; }
-  .fcard .inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
-  .fcard.flip .inner { transform:rotateY(180deg); }
-  .face { position:absolute; inset:0; backface-visibility:hidden; border-radius:18px; display:grid; place-items:center;
-    box-shadow:0 10px 30px var(--shadow); border:1px solid var(--card-edge); padding:12px; text-align:center; }
-  .face.front { background:var(--card); }
-  .face.front .kk { font-family:var(--font-kana); font-weight:600; line-height:1.05; }
-  .face.front .tap { position:absolute; bottom:16px; font-size:12px; color:var(--ink-soft); }
-  .face.back { background:var(--indigo); color:#fff; transform:rotateY(180deg); }
-  .face.back .rom { font-weight:800; letter-spacing:.02em; }
-  .face.back .mean { font-size:22px; margin-top:8px; opacity:.95; }
-  .face.back .lbl { font-size:12px; opacity:.75; margin-top:6px; }
-  .flash-ctrl { display:flex; gap:10px; }
-  .btn { border:none; border-radius:12px; padding:12px 20px; font:inherit; font-weight:700; font-size:15px; cursor:pointer; transition:transform .1s, filter .15s; }
-  .btn:active { transform:scale(.96); }
-  .btn:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-  .btn.ghost { background:var(--card); border:1.5px solid var(--card-edge); color:var(--ink-soft); }
-  .btn.know { background:var(--good); color:#fff; }
-  .btn.dunno { background:var(--card); border:1.5px solid var(--vermil); color:var(--vermil); }
-  .btn.solid { background:var(--vermil); color:#fff; }
-  .btn.line { background:var(--card); border:1.5px solid var(--card-edge); color:var(--ink-soft); }
-  .flash-count { color:var(--ink-soft); font-size:13px; font-variant-numeric:tabular-nums; text-align:center; }
+/* 組句 */
+.sb-zh{font-size:18px;font-weight:700;margin:4px 0 12px}
+.sb-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:18px var(--font-jp)}
+.sb-line .fix{color:var(--ink-soft)}
+.sb-ans{flex:1 1 100%;min-height:62px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sb-line .fix+.sb-ans,.sb-ans+.fix{}
+.sb-ans.ok{border:2px solid var(--good);background:var(--good-soft)}
+.sb-ans.ng{border:2px solid var(--bad);background:var(--bad-soft)}
+.sb-ph{color:var(--ink-soft);font:13px var(--font-ui);padding-left:4px}
+.sb-hint{font-size:12px;color:var(--ink-soft);margin-top:8px}
+.sb-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;padding:4px 0 8px}
+.tile{font:500 19px var(--font-jp);background:var(--card);border:1.5px solid var(--indigo-2);border-bottom-width:3.5px;border-radius:10px;padding:6px 13px;touch-action:none;user-select:none;-webkit-user-select:none}
+.sb-ans .tile{border-color:var(--vermil)}
+.tile.dragging{opacity:.3}
+.tile.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.08);box-shadow:0 8px 20px var(--shadow)}
+.sb-btns{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:8px}
+.sb-btns .btn.wide{grid-column:1/-1;margin-top:0}
+.sb-right{font:500 18px/1.7 var(--font-jp);margin-top:2px}
+.sb-m{font-size:14px;color:var(--ink-soft)}
 
-  .quiz { display:grid; gap:14px; }
-  .weak-banner { display:none; align-items:center; gap:10px; background:color-mix(in srgb,var(--vermil) 12%, var(--card));
-    border:1px solid var(--vermil); border-radius:10px; padding:8px 12px; font-size:13px; font-weight:700; color:var(--vermil); }
-  .weak-banner.show { display:flex; }
-  .weak-banner button { margin-left:auto; border:none; background:var(--vermil); color:#fff; border-radius:8px; padding:5px 10px; font:inherit; font-weight:700; font-size:12px; cursor:pointer; }
-  .quiz-top { display:flex; align-items:center; gap:12px; }
-  .progress-bar { flex:1; height:9px; background:var(--card-edge); border-radius:999px; overflow:hidden; }
-  .progress-bar i { display:block; height:100%; background:var(--indigo); width:0; transition:width .3s; }
-  .combo { font-weight:800; color:var(--vermil); font-size:14px; font-variant-numeric:tabular-nums; min-width:56px; text-align:right; }
-  .prompt { position:relative; background:var(--card); border:1px solid var(--card-edge); border-radius:var(--r);
-    padding:30px 18px; text-align:center; box-shadow:0 6px 20px var(--shadow); overflow:hidden; }
-  .prompt .ask { font-size:12.5px; color:var(--ink-soft); letter-spacing:.06em; }
-  .prompt .q { font-family:var(--font-kana); font-size:clamp(48px,15vw,84px); font-weight:600; line-height:1.08; margin-top:6px; }
-  .prompt.q-latin .q { font-family:var(--font-ui); font-weight:800; letter-spacing:.03em; font-size:clamp(30px,9vw,52px); }
-  .prompt.q-sentence .q { font-family:var(--font-kana); font-weight:600; font-size:clamp(19px,5vw,28px); line-height:1.7; }
-  .prompt.q-reading .q { font-size:14.5px; line-height:1.85; text-align:left; white-space:pre-line; font-weight:500; }
-  .prompt.q-listen .q { padding:6px 0; }
-  .listen-btn { border:none; background:var(--indigo); color:#fff; border-radius:14px; padding:20px 30px; font:inherit;
-    font-weight:800; font-size:20px; cursor:pointer; box-shadow:0 4px 14px var(--shadow); }
-  .listen-btn:active { transform:scale(.96); }
-  .listen-btn:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-  .stamp { position:absolute; top:50%; left:50%; width:118px; height:118px; border-radius:50%; border:5px solid var(--vermil);
-    color:var(--vermil); display:grid; place-items:center; font-family:var(--font-kana); font-size:60px; font-weight:700;
-    transform:translate(-50%,-50%) scale(0) rotate(-18deg); opacity:0; pointer-events:none; }
-  .stamp.show { animation:stamp .5s cubic-bezier(.2,1.4,.4,1) forwards; }
-  @keyframes stamp { 0%{transform:translate(-50%,-50%) scale(1.7) rotate(-18deg);opacity:0} 40%{opacity:.95} 100%{transform:translate(-50%,-50%) scale(1) rotate(-12deg);opacity:.92} }
-  .options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .opt { position:relative; padding:16px 10px; border:1.5px solid var(--card-edge); background:var(--card); color:var(--ink);
-    border-radius:12px; font:inherit; font-weight:800; font-size:19px; cursor:pointer; transition:.12s; min-height:58px; }
-  .opt .oj { font-family:var(--font-kana); font-size:26px; }
-  .opt .kbd { position:absolute; top:5px; left:7px; font-size:10px; font-weight:700; color:var(--ink-soft); opacity:.65; }
-  .opt:hover:not(:disabled) { border-color:var(--indigo); transform:translateY(-2px); }
-  .opt:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-  .opt.correct { background:var(--good); border-color:var(--good); color:#fff; }
-  .opt.wrong { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.correct .kbd, .opt.wrong .kbd { color:#fff; }
-  .opt:disabled { cursor:default; }
-  .shake { animation:shake .35s; }
-  @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-7px)} 40%,80%{transform:translateX(7px)} }
-  .quiz-msg { text-align:center; min-height:22px; font-weight:700; font-size:14px; line-height:1.6; }
-  #q-next { justify-self:center; margin:2px auto 0; min-width:170px; }
+/* 對話 */
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.bub{max-width:86%;border-radius:16px;padding:10px 12px;font-family:var(--font-jp);position:relative}
+.bub .bj{font-size:17px;line-height:1.6;display:inline}
+.bub .bz{font:13px var(--font-ui);color:var(--ink-soft);margin-top:4px}
+.bub.npc{align-self:flex-start;background:var(--card);border:1px solid var(--edge);border-bottom-left-radius:4px}
+.bub.npc.cur{border:2px solid var(--indigo-2)}
+.bub.me{align-self:flex-end;background:var(--indigo);color:#fff;border-bottom-right-radius:4px}
+:root[data-theme="dark"] .bub.me{color:#10151f}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .bub.me{color:#10151f} }
+.zh-t{font:12px var(--font-ui);color:var(--indigo-2);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.rp-ask{font-weight:700;font-size:15px;margin:2px 0 10px}
 
-  .weak-sum { display:flex; gap:10px; margin-bottom:16px; }
-  .weak-sum .box { flex:1; background:var(--card); border:1px solid var(--card-edge); border-radius:12px; padding:12px 8px; text-align:center; }
-  .weak-sum .box b { font-size:22px; display:block; font-variant-numeric:tabular-nums; }
-  .weak-sum .box span { font-size:11.5px; color:var(--ink-soft); }
-  .weak-actions { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
-  .weak-list { display:flex; flex-direction:column; gap:8px; }
-  .weak-item { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--card-edge); border-radius:12px; padding:10px 14px; cursor:pointer; }
-  .weak-item .wf { font-family:var(--font-kana); font-size:22px; font-weight:600; min-width:52px; }
-  .weak-item .wr { color:var(--ink-soft); font-size:13px; overflow:hidden; text-overflow:ellipsis; }
-  .weak-item .wr b { color:var(--indigo); font-weight:700; }
-  .weak-item .wc { margin-left:auto; color:var(--vermil); font-weight:800; font-size:13px; white-space:nowrap; }
-  .weak-empty { text-align:center; color:var(--ink-soft); padding:44px 20px; font-size:14px; line-height:1.8; }
+/* 翻牌 */
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mcard{position:relative;aspect-ratio:3/3.6;border-radius:14px;perspective:600px}
+.mcard span{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s;padding:4px;text-align:center}
+.m-back{background:repeating-linear-gradient(45deg,var(--indigo) 0 10px,var(--indigo-2) 10px 20px);color:#fff;font-size:28px;font-weight:800}
+.m-face{background:var(--card);border:2px solid var(--line);transform:rotateY(180deg)}
+.mcard.up .m-back{transform:rotateY(-180deg)}
+.mcard.up .m-face{transform:rotateY(0)}
+.mcard.done .m-face{border-color:var(--good);background:var(--good-soft)}
+.mj{font:500 34px var(--font-jp)} .ml{font:700 20px var(--font-ui)}
+.mw{font:500 19px/1.9 var(--font-jp)} .mm{font-size:14.5px;font-weight:600}
 
-  /* 總覽 */
-  .mock-cta { width:100%; border:none; cursor:pointer; text-align:left; margin-bottom:16px; border-radius:14px; padding:16px 18px;
-    background:linear-gradient(135deg, var(--vermil), #b8371c); color:#fff; font:inherit; font-weight:800; font-size:18px;
-    box-shadow:0 6px 18px var(--shadow); transition:transform .1s; }
-  .mock-cta small { display:block; font-weight:600; font-size:12.5px; opacity:.92; margin-top:3px; }
-  .mock-cta:active { transform:scale(.98); }
-  .mock-cta:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-  .ov-bars { display:flex; flex-direction:column; gap:12px; margin-bottom:18px; }
-  .ov-bar { background:var(--card); border:1px solid var(--card-edge); border-radius:12px; padding:13px 15px; }
-  .ov-bar .r1 { display:flex; justify-content:space-between; align-items:baseline; font-weight:800; font-size:14px; margin-bottom:9px; }
-  .ov-bar .r1 span:last-child { font-size:12.5px; color:var(--ink-soft); font-variant-numeric:tabular-nums; font-weight:700; }
-  .ov-bar .track { height:9px; background:var(--card-edge); border-radius:999px; overflow:hidden; }
-  .ov-bar .fill { height:100%; border-radius:999px; width:0; transition:width .5s; }
-  .ov-actions { display:flex; gap:10px; flex-wrap:wrap; }
-  .ov-guide { background:var(--card); border:1px solid var(--card-edge); border-radius:12px; padding:14px 16px; font-size:13.5px;
-    color:var(--ink-soft); line-height:1.85; margin-top:16px; }
-  .ov-guide b { color:var(--ink); }
+/* 聽音找字 */
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ftile{aspect-ratio:1/1;background:var(--card);border:1.5px solid var(--line);border-radius:14px;font:500 clamp(28px,9vw,38px) var(--font-jp)}
+.ftile.correct{border-color:var(--good);background:var(--good-soft)}
+.ftile.wrong{border-color:var(--bad);background:var(--bad-soft)}
 
-  /* 設定 */
-  .settings { display:flex; flex-direction:column; gap:14px; }
-  .set-row { background:var(--card); border:1px solid var(--card-edge); border-radius:12px; padding:14px 16px; }
-  .set-row h3 { margin:0 0 3px; font-size:14px; }
-  .set-row p { margin:0 0 10px; font-size:12.5px; color:var(--ink-soft); }
-  .seg { display:flex; gap:6px; }
-  .seg button { flex:1; padding:9px; border:1.5px solid var(--card-edge); background:transparent; border-radius:9px; font:inherit; font-weight:700; font-size:13px; color:var(--ink-soft); cursor:pointer; }
-  .seg button[aria-pressed="true"] { background:var(--indigo); color:#fff; border-color:var(--indigo); }
-  .set-stat { display:flex; gap:18px; font-size:13px; }
-  .set-stat b { font-size:20px; display:block; color:var(--ink); font-variant-numeric:tabular-nums; }
+/* 結果 */
+.result{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:22px 16px;text-align:center;box-shadow:0 3px 14px var(--shadow)}
+.r-emoji{font-size:52px}
+.r-title{font-weight:800;font-size:21px;margin-top:4px}
+.r-score{font-size:34px;font-weight:800;margin:4px 0}
+.r-score small{font-size:15px;font-weight:600}
+.r-sub{font-size:14px;color:var(--ink-soft);margin-top:4px}
+.r-table{max-width:260px;margin:12px auto 0;font-size:14px;text-align:left}
+.r-table div{display:flex;justify-content:space-between;padding:5px 2px;border-bottom:1px solid var(--line)}
+.r-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.seal-big{width:118px;height:118px;margin:4px auto 8px;border-radius:50%;border:5px double var(--vermil);color:var(--vermil);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);background:var(--vermil-soft)}
+.seal-big span{font:800 36px/1.1 var(--font-jp)}
+.seal-big small{font-size:12px;font-weight:700}
+.stamp-in{animation:bigstamp .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes bigstamp{from{opacity:0;transform:scale(2.4) rotate(-30deg)}to{opacity:1;transform:scale(1) rotate(-10deg)}}
 
-  .toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); background:var(--ink);
-    color:var(--ground); padding:11px 20px; border-radius:999px; font-weight:700; font-size:14px; opacity:0;
-    pointer-events:none; transition:.3s; z-index:50; box-shadow:0 8px 24px var(--shadow); }
-  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-  .rank-banner { display:flex; align-items:center; gap:12px; background:color-mix(in srgb,var(--gold) 16%, var(--card));
-    border:1px solid color-mix(in srgb,var(--gold) 40%, var(--card-edge)); border-radius:var(--r); padding:12px 16px; margin-bottom:18px; font-size:13.5px; }
-  .rank-banner .r-emoji { font-size:22px; }
-  .rank-banner b { color:var(--ink); }
-  .foot { text-align:center; color:var(--ink-soft); font-size:12px; margin-top:30px; line-height:1.7; }
-  [hidden] { display:none !important; }
+/* 集章冊、弱點、設定 */
+.page-head h2{margin:4px 0 2px;font-size:22px}
+.page-head p{margin:0;color:var(--ink-soft);font-size:14px}
+.bar{height:8px;background:var(--card-2);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--vermil)}
+.seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.seal{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.seal .sl{width:54px;height:54px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font:800 18px var(--font-jp);margin-bottom:4px}
+.seal.on .sl{border:3px double var(--vermil);color:var(--vermil);background:var(--vermil-soft);transform:rotate(-10deg)}
+.seal b{font-size:13px;text-align:center;line-height:1.3}
+.seal small{font-size:11px;color:var(--ink-soft)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpis div{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column}
+.kpis b{font-size:20px} .kpis small{font-size:12px;color:var(--ink-soft)}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:28px 16px;text-align:center;color:var(--ink-soft);margin-top:16px}
+.wlist{display:flex;flex-direction:column;gap:8px}
+.witem{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px}
+.wt{grid-row:1/3;font-size:11px;font-weight:700;color:var(--vermil);background:var(--vermil-soft);border-radius:6px;padding:2px 6px}
+.wf{font:500 18px/1.8 var(--font-jp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wr{grid-column:2;font-size:12.5px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wc{grid-column:3;grid-row:1/3;font-size:12px;color:var(--bad);font-weight:700}
+.settings{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 12px}
+.set-row .seg{width:200px}
+.set-block{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}
+.set-block p{margin:4px 0 8px;font-size:13.5px;color:var(--ink-soft)}
+.set-block.danger b{color:var(--bad)}
 
-  /* 手機版調整 */
-  @media (max-width:480px){
-    .wrap { padding:0 12px 56px; }
-    .bar { padding:9px 12px; gap:8px; }
-    .brand b { font-size:14px; }
-    .stat { padding:4px 9px; font-size:12px; }
-    .tab { min-width:62px; padding:9px 6px; font-size:13px; }
-    .grid { gap:6px; }
-    .cell { border-radius:9px; }
-    .cell-detail { padding:14px; gap:12px; }
-    .cell-detail .big { width:52px; font-size:42px; }
-    .speak { width:42px; height:42px; font-size:18px; }
-    .vrow { gap:10px; padding:11px 12px 11px 16px; }
-    .prompt { padding:24px 14px; }
-    .opt { font-size:17px; padding:15px 8px; }
-    .opt .oj { font-size:23px; }
-    .rank-banner { padding:11px 13px; font-size:12.5px; }
-    .set-stat { gap:12px; }
-    .cat-seg button { font-size:13px; padding:11px 6px; }
-  }
-  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+.toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 32px);bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));transform:translateY(20px);background:var(--ink);color:var(--ground);padding:10px 18px;border-radius:99px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:none}
+@media (min-width:700px){ .main{padding-top:20px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 </style>
-
-<header>
-  <div class="bar">
-    <div class="brand">
-      <div class="seal">仮</div>
-      <div><b>かなクエスト</b><span>假名冒險 · N5</span></div>
-    </div>
-    <div class="stats">
-      <div class="stat" title="連續答對"><span>🔥</span><span id="s-streak">0</span></div>
-      <div class="stat" title="累積經驗值"><span>⭐</span><span id="s-xp">0</span></div>
-      <div class="ring" title="今日目標" aria-label="今日目標進度">
-        <svg width="40" height="40"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--card-edge)" stroke-width="4"/><circle id="ring-fg" cx="20" cy="20" r="16" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg>
-        <i id="ring-txt">0/20</i>
-      </div>
-    </div>
-  </div>
-</header>
-
-<div class="wrap">
-  <div class="rank-banner">
-    <span class="r-emoji" id="rank-emoji">🌱</span>
-    <div>目前段位：<b id="rank-name">假名新手</b> · <span id="rank-next"></span></div>
-  </div>
-
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true"  data-view="home">總覽<span class="jp">ホーム</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-view="learn">學習<span class="jp">まなぶ</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-view="flash">閃卡<span class="jp">カード</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-view="quiz">練習<span class="jp">れんしゅう</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-view="weak">弱點<span class="jp">よわてん</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-view="settings">設定<span class="jp">せってい</span></button>
-  </div>
-
-  <div class="picker" id="picker" aria-label="選擇學習範圍" hidden>
-    <div class="cat-seg" id="cat-seg"></div>
-    <div class="topics-wrap"><span class="t-label">主題</span><div class="topics" id="topics"></div></div>
-  </div>
-
-  <!-- 總覽 -->
-  <section id="view-home">
-    <button class="mock-cta" id="btn-mock">🏁 一鍵模擬考<small>跨科抽 21 題 · 12 分鐘計時 · 仿真實考試計分</small></button>
-    <div class="ov-bars">
-      <div class="ov-bar"><div class="r1"><span>🎴 五十音</span><span id="ov-kana-n">0/0</span></div><div class="track"><div class="fill" id="ov-kana-f" style="background:var(--indigo)"></div></div></div>
-      <div class="ov-bar"><div class="r1"><span>📚 單字</span><span id="ov-vocab-n">0/0</span></div><div class="track"><div class="fill" id="ov-vocab-f" style="background:var(--gold)"></div></div></div>
-      <div class="ov-bar"><div class="r1"><span>✍️ 文法</span><span id="ov-gram-n">0/0</span></div><div class="track"><div class="fill" id="ov-gram-f" style="background:var(--good)"></div></div></div>
-      <div class="ov-bar"><div class="r1"><span>📝 考題</span><span id="ov-exam-n">0/0</span></div><div class="track"><div class="fill" id="ov-exam-f" style="background:var(--vermil)"></div></div></div>
-      <div class="ov-bar"><div class="r1"><span>🎧 聽解</span><span id="ov-listen-n">0/0</span></div><div class="track"><div class="fill" id="ov-listen-f" style="background:var(--indigo-2)"></div></div></div>
-    </div>
-    <div class="ov-actions">
-      <button class="btn solid" data-go="learn">📖 開始學習</button>
-      <button class="btn line" data-go="quiz">✏️ 來練習</button>
-      <button class="btn line" data-go="weak">🎯 看弱點</button>
-    </div>
-    <div class="ov-guide">
-      <b>怎麼用這個網站？</b><br>
-      1. 完全新手：先在「學習 → 五十音」把平假名點熟（有發音＋口訣）。<br>
-      2. <b>單字採闖關</b>：一課一課解鎖，讀熟後在該課按「開始測驗」，答對 80% 就解鎖下一課（可當每天一課）。<br>
-      3. 答錯的字會自動進「弱點」，可一鍵重練；文法隨時可查。<br>
-      進度條代表「至少答對過一次」的比例，越滿代表你越熟。每天填滿上方金色目標圈就先給自己拍拍手 👏
-    </div>
-  </section>
-
-  <!-- 學習 -->
-  <section id="view-learn" hidden>
-    <p class="learn-hint" id="learn-hint"></p>
-    <div id="lesson-bar"></div>
-    <div class="grid" id="chart"></div>
-    <div class="vlist" id="vlist" hidden></div>
-    <div class="glist" id="glist" hidden></div>
-    <div class="glist" id="exlist" hidden></div>
-  </section>
-
-  <!-- 閃卡 -->
-  <section id="view-flash" hidden>
-    <div class="flash-area">
-      <button class="fcard" id="fcard" aria-label="翻牌">
-        <div class="inner">
-          <div class="face front"><span class="kk" id="f-front">あ</span><span class="tap">點一下翻牌</span></div>
-          <div class="face back"><div id="f-back"></div></div>
-        </div>
-      </button>
-      <div class="flash-count" id="f-count"></div>
-      <div class="flash-ctrl">
-        <button class="btn dunno" id="f-dunno">還不會</button>
-        <button class="btn ghost" id="f-speak">🔊 發音</button>
-        <button class="btn know" id="f-know">記住了</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 測驗 -->
-  <section id="view-quiz" hidden>
-    <div class="quiz">
-      <div class="weak-banner" id="weak-banner">
-        <span id="weak-banner-txt">🎯 弱點練習中</span>
-        <button id="weak-clear">回一般模式</button>
-      </div>
-      <div class="quiz-top">
-        <div class="progress-bar"><i id="q-prog"></i></div>
-        <div class="combo" id="q-combo"></div>
-      </div>
-      <div class="prompt" id="q-prompt">
-        <div class="ask" id="q-ask">這個假名怎麼唸？</div>
-        <div class="q" id="q-main">あ</div>
-        <div class="stamp" id="q-stamp">正</div>
-      </div>
-      <div class="options" id="q-opts"></div>
-      <div class="quiz-msg" id="q-msg"></div>
-      <button class="btn solid" id="q-next" hidden>下一題 ▶</button>
-    </div>
-  </section>
-
-  <!-- 弱點 -->
-  <section id="view-weak" hidden>
-    <div class="weak-sum">
-      <div class="box"><b id="w-total">0</b><span>總作答</span></div>
-      <div class="box"><b id="w-acc">—</b><span>正確率</span></div>
-      <div class="box"><b id="w-count">0</b><span>常錯項目</span></div>
-    </div>
-    <div class="weak-actions" id="weak-actions"></div>
-    <div class="weak-list" id="weak-list"></div>
-  </section>
-
-  <!-- 設定 -->
-  <section id="view-settings" hidden>
-    <div class="settings">
-      <div class="set-row">
-        <h3>外觀主題</h3><p>選擇淺色、深色，或跟隨系統。</p>
-        <div class="seg" id="seg-theme">
-          <button data-theme="auto">跟隨系統</button>
-          <button data-theme="light">淺色</button>
-          <button data-theme="dark">深色</button>
-        </div>
-      </div>
-      <div class="set-row">
-        <h3>發音音效</h3><p>點字或答題時是否用日語語音朗讀。</p>
-        <div class="seg" id="seg-sound">
-          <button data-sound="on">開啟 🔊</button>
-          <button data-sound="off">關閉 🔇</button>
-        </div>
-      </div>
-      <div class="set-row">
-        <h3>我的紀錄</h3>
-        <div class="set-stat">
-          <div><b id="set-xp">0</b>累積 XP</div>
-          <div><b id="set-best">0</b>最佳連勝</div>
-          <div><b id="set-answered">0</b>總作答</div>
-        </div>
-      </div>
-      <div class="set-row">
-        <h3>安裝成 App 📱</h3>
-        <p>加到手機主畫面後，就有 App 圖示、全螢幕、還能離線使用。</p>
-        <button class="btn solid" id="btn-install" hidden>一鍵安裝</button>
-        <div id="install-tip" style="font-size:12.5px;color:var(--ink-soft);line-height:1.75"></div>
-      </div>
-      <div class="set-row">
-        <h3>重置進度</h3><p>清除所有 XP、連勝、答錯紀錄與課程解鎖，無法復原。</p>
-        <button class="btn solid" id="btn-reset">重置全部進度</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="foot">
-    かなクエスト · JLPT N5 五十音 × 單字 × 文法 ·<br>
-    點項目可用日語語音發音；常認錯的會標上小紅點，進度自動存在本機。測驗可按鍵盤 1–4 作答。
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-"use strict";
-/* ===================== 五十音 ===================== */
-const HS = [
-  ['あ','a','像「安」草寫'],['い','i','兩撇，像「以」'],['う','u','像「宇」的上半'],['え','e','像「衣」'],['お','o','像「於」，右上一點'],
-  ['か','ka','「加」的左半＋一點'],['き','ki','像鑰匙 key'],['く','ku','像鳥嘴'],['け','ke','「計」的左半'],['こ','ko','兩橫，像「己」'],
-  ['さ','sa','像「左」'],['し','shi','一勾到底，像釣竿'],['す','su','像打結的繩'],['せ','se','像「世」'],['そ','so','像閃電'],
-  ['た','ta','像「太」'],['ち','chi','像數字 5 反過來'],['つ','tsu','像海浪／微笑'],['て','te','像「天」的一撇'],['と','to','像被釘子刺的腳趾 toe'],
-  ['な','na','像「奈」'],['に','ni','兩豎，像「二」ni'],['ぬ','nu','像麵條打結 noodle'],['ね','ne','有圈圈，像貓尾'],['の','no','一圈，像禁止符號 no'],
-  ['は','ha','有個 h 的直豎'],['ひ','hi','像笑臉 hi'],['ふ','fu','像富士山 Fuji'],['へ','he','一個小山坡'],['ほ','ho','は 多一橫'],
-  ['ま','ma','像「馬」打結'],['み','mi','像數字 21，「見」'],['む','mu','像牛叫 moo'],['め','me','像「目」me'],['も','mo','像魚鉤'],
-  ['や','ya','像 yak 的角'],['ゆ','yu','像魚 yu'],['よ','yo','像溜溜球 yo-yo'],
-  ['ら','ra','像躺著的人'],['り','ri','兩筆，像 river 兩岸'],['る','ru','尾巴打結的 route'],['れ','re','像 running 的腳'],['ろ','ro','像 road 轉彎'],
-  ['わ','wa','像張嘴 wow'],['を','wo','受詞助詞，唸 o'],['ん','n','唯一鼻音 n'],
-];
-const KS = [
-  ['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o'],['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko'],
-  ['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so'],['タ','ta'],['チ','chi'],['ツ','tsu'],['テ','te'],['ト','to'],
-  ['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no'],['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho'],
-  ['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo'],['ヤ','ya'],['ユ','yu'],['ヨ','yo'],
-  ['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro'],['ワ','wa'],['ヲ','wo'],['ン','n'],
-];
-const HD = [
-  ['が','ga'],['ぎ','gi'],['ぐ','gu'],['げ','ge'],['ご','go'],['ざ','za'],['じ','ji'],['ず','zu'],['ぜ','ze'],['ぞ','zo'],
-  ['だ','da'],['ぢ','ji'],['づ','zu'],['で','de'],['ど','do'],['ば','ba'],['び','bi'],['ぶ','bu'],['べ','be'],['ぼ','bo'],
-  ['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po'],
-];
-const HY = [
-  ['きゃ','kya'],['きゅ','kyu'],['きょ','kyo'],['しゃ','sha'],['しゅ','shu'],['しょ','sho'],
-  ['ちゃ','cha'],['ちゅ','chu'],['ちょ','cho'],['にゃ','nya'],['にゅ','nyu'],['にょ','nyo'],
-  ['ひゃ','hya'],['ひゅ','hyu'],['ひょ','hyo'],['みゃ','mya'],['みゅ','myu'],['みょ','myo'],
-  ['りゃ','rya'],['りゅ','ryu'],['りょ','ryo'],['ぎゃ','gya'],['ぎゅ','gyu'],['ぎょ','gyo'],
-  ['じゃ','ja'],['じゅ','ju'],['じょ','jo'],['びゃ','bya'],['びゅ','byu'],['びょ','byo'],
-  ['ぴゃ','pya'],['ぴゅ','pyu'],['ぴょ','pyo'],
-];
-/* ===================== 單字 ===================== */
-// N5 單字：課程制（每課混合名詞/動詞/形容詞/疑問詞，由淺入深）
-const LES1=[['人','ひと','人'],['私','わたし','我'],['友達','ともだち','朋友'],['先生','せんせい','老師'],['学生','がくせい','學生'],['子供','こども','小孩'],['父','ちち','（我）爸爸'],['母','はは','（我）媽媽'],['兄','あに','（我）哥哥'],['姉','あね','（我）姊姊'],['男','おとこ','男人'],['女','おんな','女人'],['名前','なまえ','名字'],['誰','だれ','誰'],['いい','いい','好的'],['悪い','わるい','壞的']];
-const LES2=[['一','いち','一'],['二','に','二'],['三','さん','三'],['四','よん','四'],['五','ご','五'],['六','ろく','六'],['七','なな','七'],['八','はち','八'],['九','きゅう','九'],['十','じゅう','十'],['百','ひゃく','（一）百'],['千','せん','（一）千'],['万','まん','（一）萬'],['何','なに','什麼'],['いくら','いくら','多少錢']];
-const LES3=[['今','いま','現在'],['今日','きょう','今天'],['明日','あした','明天'],['昨日','きのう','昨天'],['朝','あさ','早上'],['昼','ひる','中午'],['夜','よる','晚上'],['毎日','まいにち','每天'],['時間','じかん','時間'],['週末','しゅうまつ','週末'],['午前','ごぜん','上午'],['午後','ごご','下午'],['いつ','いつ','什麼時候'],['起きる','おきる','起床'],['寝る','ねる','睡覺']];
-const LES4=[['月曜日','げつようび','星期一'],['火曜日','かようび','星期二'],['水曜日','すいようび','星期三'],['木曜日','もくようび','星期四'],['金曜日','きんようび','星期五'],['土曜日','どようび','星期六'],['日曜日','にちようび','星期日'],['する','する','做'],['行く','いく','去'],['来る','くる','來'],['帰る','かえる','回去'],['家','いえ','家'],['学校','がっこう','學校'],['会社','かいしゃ','公司'],['どう','どう','如何']];
-const LES5=[['水','みず','水'],['お茶','おちゃ','茶'],['ご飯','ごはん','飯'],['肉','にく','肉'],['魚','さかな','魚'],['卵','たまご','蛋'],['野菜','やさい','蔬菜'],['果物','くだもの','水果'],['牛乳','ぎゅうにゅう','牛奶'],['パン','パン','麵包'],['りんご','りんご','蘋果'],['お酒','おさけ','酒'],['食べる','たべる','吃'],['飲む','のむ','喝'],['買う','かう','買'],['おいしい','おいしい','好吃的']];
-const LES6=[['病院','びょういん','醫院'],['銀行','ぎんこう','銀行'],['郵便局','ゆうびんきょく','郵局'],['図書館','としょかん','圖書館'],['公園','こうえん','公園'],['デパート','デパート','百貨公司'],['スーパー','スーパー','超市'],['レストラン','レストラン','餐廳'],['トイレ','トイレ','廁所'],['店','みせ','店'],['駅','えき','車站'],['車','くるま','車'],['電車','でんしゃ','電車'],['どこ','どこ','哪裡']];
-const LES7=[['本','ほん','書'],['電話','でんわ','電話'],['時計','とけい','時鐘／手錶'],['お金','おかね','錢'],['天気','てんき','天氣'],['見る','みる','看'],['聞く','きく','聽／問'],['読む','よむ','讀'],['書く','かく','寫'],['話す','はなす','說（話）'],['面白い','おもしろい','有趣的'],['高い','たかい','高的／貴的'],['安い','やすい','便宜的'],['なぜ','なぜ','為什麼']];
-const LES8=[['赤','あか','紅色'],['青','あお','藍色'],['白','しろ','白色'],['黒','くろ','黑色'],['黄色','きいろ','黃色'],['緑','みどり','綠色'],['茶色','ちゃいろ','咖啡色'],['大きい','おおきい','大的'],['小さい','ちいさい','小的'],['新しい','あたらしい','新的'],['古い','ふるい','舊的']];
-const LES9=[['目','め','眼睛'],['耳','みみ','耳朵'],['口','くち','嘴巴'],['鼻','はな','鼻子'],['手','て','手'],['足','あし','腳／腿'],['頭','あたま','頭'],['顔','かお','臉'],['上','うえ','上面'],['下','した','下面'],['前','まえ','前面'],['後ろ','うしろ','後面'],['中','なか','裡面'],['外','そと','外面'],['右','みぎ','右邊'],['左','ひだり','左邊'],['隣','となり','隔壁']];
-const LES10=[['雨','あめ','雨'],['雪','ゆき','雪'],['風','かぜ','風'],['空','そら','天空'],['海','うみ','海'],['山','やま','山'],['川','かわ','河'],['花','はな','花'],['木','き','樹'],['暑い','あつい','熱的（天氣）'],['寒い','さむい','冷的（天氣）']];
-
-// 振假名（furigana）：逐字對應的讀音；能拆字的逐字標，熟字訓則整詞標。
-// 格式：以逗號分段，「漢字:讀音」為需標音段，純假名段直接寫。
-// 未列出者：單一漢字→整字標音；熟字訓（今日/明日/昨日/果物/時計）→整詞標音；純假名→不標。
-const FURI_RAW={
- '友達':'友:とも,達:だち','先生':'先:せん,生:せい','学生':'学:がく,生:せい','子供':'子:こ,供:ども','名前':'名:な,前:まえ',
- '毎日':'毎:まい,日:にち','時間':'時:じ,間:かん','週末':'週:しゅう,末:まつ','午前':'午:ご,前:ぜん','午後':'午:ご,後:ご',
- '月曜日':'月:げつ,曜:よう,日:び','火曜日':'火:か,曜:よう,日:び','水曜日':'水:すい,曜:よう,日:び','木曜日':'木:もく,曜:よう,日:び','金曜日':'金:きん,曜:よう,日:び','土曜日':'土:ど,曜:よう,日:び','日曜日':'日:にち,曜:よう,日:び',
- '学校':'学:がっ,校:こう','会社':'会:かい,社:しゃ','行く':'行:い,く','来る':'来:く,る','帰る':'帰:かえ,る',
- 'お茶':'お,茶:ちゃ','ご飯':'ご,飯:はん','野菜':'野:や,菜:さい','牛乳':'牛:ぎゅう,乳:にゅう','お酒':'お,酒:さけ','食べる':'食:た,べる','飲む':'飲:の,む','買う':'買:か,う',
- '病院':'病:びょう,院:いん','銀行':'銀:ぎん,行:こう','郵便局':'郵:ゆう,便:びん,局:きょく','図書館':'図:と,書:しょ,館:かん','公園':'公:こう,園:えん','電車':'電:でん,車:しゃ',
- '電話':'電:でん,話:わ','お金':'お,金:かね','天気':'天:てん,気:き','見る':'見:み,る','聞く':'聞:き,く','読む':'読:よ,む','書く':'書:か,く','話す':'話:はな,す','面白い':'面:おも,白:しろ,い','高い':'高:たか,い','安い':'安:やす,い',
- '黄色':'黄:き,色:いろ','茶色':'茶:ちゃ,色:いろ','大きい':'大:おお,きい','小さい':'小:ちい,さい','新しい':'新:あたら,しい','古い':'古:ふる,い',
- '後ろ':'後:うし,ろ','暑い':'暑:あつ,い','寒い':'寒:さむ,い'
-};
-const FURI={};
-for(const w in FURI_RAW){ FURI[w]=FURI_RAW[w].split(',').map(p=>{ const i=p.indexOf(':'); return i<0?p:[p.slice(0,i),p.slice(i+1)]; }); }
-function hasKanji(s){ return /[㐀-鿿]/.test(s); }
-function rubyHTML(word, reading){
-  const seg=FURI[word];
-  if(seg) return seg.map(s=> Array.isArray(s)?`<ruby>${s[0]}<rt>${s[1]}</rt></ruby>`:s).join('');
-  return hasKanji(word)?`<ruby>${word}<rt>${reading}</rt></ruby>`:word;
-}
-
-/* ===================== 文法 ===================== */
-const GP_PART=[
- {id:'g-wa', title:'は（主題）', pat:'A は B です', cn:'「は」標出句子的主題，這裡唸作 wa。「A は B です」＝A 是 B。',
-  ex:[{s:'私は 学生です。', r:'わたしは がくせいです。', m:'我是學生。'}],
-  qs:[{q:'私＿ 田中です。', opts:['は','を','に','で'], a:'は'}]},
- {id:'g-o', title:'を（受詞）', pat:'名詞 を 動詞', cn:'「を」放在動作的對象（受詞）後面。',
-  ex:[{s:'ご飯を 食べます。', r:'ごはんを たべます。', m:'吃飯。'}],
-  qs:[{q:'パン＿ 食べます。', opts:['を','へ','に','が'], a:'を'}]},
- {id:'g-ga', title:'が（存在／對象）', pat:'名詞 が あります／います', cn:'表示「有／在」的主體，或喜好、能力的對象。',
-  ex:[{s:'部屋に 猫が います。', r:'へやに ねこが います。', m:'房間裡有貓。'}],
-  qs:[{q:'私は すし＿ 好きです。', opts:['が','を','に','で'], a:'が'},
-      {q:'木の 下に 犬＿ います。', opts:['が','を','に','へ'], a:'が'}]},
- {id:'g-ni', title:'に（時間／到達／存在地點）', pat:'時間 に ／ 場所 に', cn:'表示時間點、到達點，或存在的地點（配合 あります／います）。',
-  ex:[{s:'7時に 起きます。', r:'しちじに おきます。', m:'七點起床。'}],
-  qs:[{q:'8時＿ 学校へ 行きます。', opts:['に','を','で','と'], a:'に'},
-      {q:'教室＿ います。', opts:['に','を','へ','が'], a:'に'}]},
- {id:'g-de', title:'で（動作地點／方法）', pat:'場所 で ／ 手段 で', cn:'表示動作發生的地點，或使用的方法、工具。',
-  ex:[{s:'図書館で 勉強します。', r:'としょかんで べんきょうします。', m:'在圖書館唸書。'}],
-  qs:[{q:'バス＿ 行きます。', opts:['で','に','を','へ'], a:'で'},
-      {q:'家＿ テレビを 見ます。', opts:['で','に','を','が'], a:'で'}]},
- {id:'g-e', title:'へ（方向）', pat:'場所 へ 行きます', cn:'表示移動的方向，唸作 e（也常可用 に）。',
-  ex:[{s:'学校へ 行きます。', r:'がっこうへ いきます。', m:'去學校。'}],
-  qs:[{q:'日本＿ 行きたいです。', opts:['へ','を','が','の'], a:'へ'}]},
- {id:'g-to', title:'と（和／並列）', pat:'A と B ／ 人 と', cn:'連接名詞「和」，或表示「和某人一起」。',
-  ex:[{s:'友達と 行きます。', r:'ともだちと いきます。', m:'和朋友一起去。'}],
-  qs:[{q:'パン＿ 卵を 買います。', opts:['と','も','を','に'], a:'と'}]},
- {id:'g-mo', title:'も（也）', pat:'A も B です', cn:'表示「也」，取代 は、が、を（例：パンも 食べます）；接在 に、で、へ 等助詞後面時則加在後面（例：ここにも あります）。',
-  ex:[{s:'私も 学生です。', r:'わたしも がくせいです。', m:'我也是學生。'}],
-  qs:[{q:'私＿ 行きます。（也去）', opts:['も','は','を','に'], a:'も'}]},
- {id:'g-no', title:'の（的／連接名詞）', pat:'A の B', cn:'連接兩個名詞，通常表示所屬「的」。',
-  ex:[{s:'これは 私の 本です。', r:'これは わたしの ほんです。', m:'這是我的書。'}],
-  qs:[{q:'これは 先生＿ 車です。', opts:['の','を','は','に'], a:'の'}]},
-];
-const GP_CONJ=[
- {id:'g-desu', title:'です／じゃありません', pat:'名詞 です／じゃ ありません', cn:'「です」是禮貌的斷定「是」；否定用「じゃ ありません」。',
-  ex:[{s:'これは 本じゃ ありません。', r:'これは ほんじゃ ありません。', m:'這不是書。'}],
-  qs:[{q:'私は 医者じゃ ＿。', opts:['ありません','です','ます','たい'], a:'ありません'}]},
- {id:'g-ka', title:'か（疑問）', pat:'～です か', cn:'句尾加「か」變成疑問句，等於中文的「嗎？」。',
-  ex:[{s:'あなたは 学生ですか。', r:'あなたは がくせいですか。', m:'你是學生嗎？'}],
-  qs:[{q:'これは あなたの 傘です＿。（這是你的傘嗎？）', opts:['か','ね','よ','の'], a:'か'}]},
- {id:'g-masu', title:'ます／ました（動詞禮貌形）', pat:'動詞ます＝現在；動詞ました＝過去', cn:'「ます」是現在／未來的禮貌肯定；過去改成「ました」。',
-  ex:[{s:'昨日 映画を 見ました。', r:'きのう えいがを みました。', m:'昨天看了電影。'}],
-  qs:[{q:'昨日 本を 読み＿。', opts:['ました','ます','たい','ましょう'], a:'ました'}]},
- {id:'g-iadj', title:'い形容詞', pat:'い形容詞 ＋ 名詞', cn:'い形容詞可直接接名詞（如 高い 本）；禮貌句用「～いです」。',
-  ex:[{s:'寒い 日ですね。', r:'さむい ひですね。', m:'好冷的一天呢。'}],
-  qs:[{q:'これは ＿ 車です。（貴的）', opts:['高い','高な','高いの','高く'], a:'高い'}]},
- {id:'g-naadj', title:'な形容詞', pat:'な形容詞 ＋ な ＋ 名詞', cn:'な形容詞接名詞時要加「な」（如 きれいな 花）。',
-  ex:[{s:'ここは 静かな 町です。', r:'ここは しずかな まちです。', m:'這裡是安靜的城鎮。'}],
-  qs:[{q:'これは ＿ 部屋です。（漂亮的）', opts:['きれいな','きれい','きれいの','きれいだ'], a:'きれいな'}]},
- {id:'g-tai', title:'～たい（想要做）', pat:'動詞ます形去ます ＋ たい', cn:'表達「想做某事」，如 飲みます → 飲みたい。',
-  ex:[{s:'水が 飲みたいです。', r:'みずが のみたいです。', m:'想喝水。'}],
-  qs:[{q:'日本へ 行き＿です。（想去）', opts:['たい','ます','ました','て'], a:'たい'}]},
- {id:'g-mashou', title:'～ましょう／ませんか（邀約）', pat:'動詞ます形去ます ＋ ましょう', cn:'「ましょう」＝一起做吧；「ませんか」＝要不要一起～。',
-  ex:[{s:'一緒に 行きましょう。', r:'いっしょに いきましょう。', m:'一起去吧。'}],
-  qs:[{q:'一緒に 食べ＿。（一起吃吧）', opts:['ましょう','ました','たい','ません'], a:'ましょう'}]},
- {id:'g-kore', title:'これ／それ／あれ', pat:'これ＝這；それ＝那；あれ＝那（遠）', cn:'「これ/それ/あれ」單獨當名詞用；接名詞時用「この/その/あの＋名詞」。',
-  ex:[{s:'これは 何ですか。', r:'これは なんですか。', m:'這是什麼？'}],
-  qs:[{q:'＿は 私の かばんです。（這個）', opts:['これ','この','ここ','こう'], a:'これ'}]},
-];
-
-// 模擬考題（原創，仿真實 JLPT N5 題型；非官方考古題）
-const EX_YOMI=[
- {q:'「山」に のぼります。', a:'やま', opts:['やま','かわ','うみ','はやし'], exp:'山＝やま'},
- {q:'つめたい 「水」を のみます。', a:'みず', opts:['みず','みつ','みぞ','みす'], exp:'水＝みず'},
- {q:'まいにち 「学校」へ 行きます。', a:'がっこう', opts:['がっこう','がくこう','かっこう','がっこ'], exp:'学校＝がっこう'},
- {q:'「先生」は しんせつです。', a:'せんせい', opts:['せんせい','せいせい','せんせえ','ぜんせい'], exp:'先生＝せんせい'},
- {q:'「今日」は いい てんきです。', a:'きょう', opts:['きょう','きよう','きゅう','ぎょう'], exp:'今日＝きょう（特殊唸法）'},
- {q:'「魚」を たべます。', a:'さかな', opts:['さかな','さがな','さかの','さこな'], exp:'魚＝さかな'},
- {q:'あたらしい 「車」を かいました。', a:'くるま', opts:['くるま','くらま','くろま','かるま'], exp:'車＝くるま'},
- {q:'「雨」が ふって います。', a:'あめ', opts:['あめ','あま','あね','ゆき'], exp:'雨＝あめ'},
- {q:'この かばんは 「大きい」です。', a:'おおきい', opts:['おおきい','おうきい','だいきい','おおい'], exp:'大きい＝おおきい'},
- {q:'「毎日」 うんどうします。', a:'まいにち', opts:['まいにち','まいび','めいにち','まいひ'], exp:'毎日＝まいにち'},
- {q:'この 「本」を よみます。', a:'ほん', opts:['ほん','はん','ほう','ふん'], exp:'本＝ほん'},
- {q:'あの 「人」は だれですか。', a:'ひと', opts:['ひと','ひど','しと','ひとう'], exp:'人（單獨）＝ひと'},
- {q:'ここに 「名前」を かいて ください。', a:'なまえ', opts:['なまえ','めいまえ','なまい','なまえん'], exp:'名前＝なまえ'},
- {q:'この ビルは 「高い」です。', a:'たかい', opts:['たかい','たがい','こうい','だかい'], exp:'高い＝たかい'},
- {q:'ゆきは 「白い」です。', a:'しろい', opts:['しろい','はくい','しらい','しろ'], exp:'白い＝しろい'},
- {q:'この 「川」で およぎます。', a:'かわ', opts:['かわ','かは','かや','かお'], exp:'川（單獨）＝かわ'},
- {q:'きれいな 「花」ですね。', a:'はな', opts:['はな','か','ばな','はなび'], exp:'花＝はな'},
- {q:'ごはんの まえに 「手」を あらいます。', a:'て', opts:['て','しゅ','で','た'], exp:'手＝て'},
- {q:'おおきい 「木」が あります。', a:'き', opts:['き','ぎ','け','ひ'], exp:'木（單獨）＝き'},
- {q:'「目」が いたいです。', a:'め', opts:['め','ね','みる','もの'], exp:'目＝め'},
- {q:'あの 「女」の 人は だれですか。', a:'おんな', opts:['おんな','おとこ','おなか','あんな'], exp:'女＝おんな'},
- {q:'「男」の 子が あそんで います。', a:'おとこ', opts:['おとこ','おんな','おどこ','おとご'], exp:'男＝おとこ'},
- {q:'この いぬは 「小さい」です。', a:'ちいさい', opts:['ちいさい','しょうさい','こさい','ちさい'], exp:'小さい＝ちいさい'},
- {q:'「新しい」 くるまが ほしいです。', a:'あたらしい', opts:['あたらしい','しんしい','あらたしい','あだらしい'], exp:'新しい＝あたらしい'},
- {q:'テレビを 「見」ます。', a:'み', opts:['み','め','みえ','き'], exp:'見ます＝みます'},
- {q:'おんがくを 「聞き」ます。', a:'きき', opts:['きき','ぶん','もん','きこ'], exp:'聞きます＝ききます'},
-];
-const EX_WORD=[
- {q:'のどが かわいたので、水を （　）。', a:'のみます', opts:['のみます','たべます','かいます','みます'], exp:'喝水→飲みます'},
- {q:'きのう としょかんで 本を （　）。', a:'よみました', opts:['よみました','のみました','ききました','いきました'], exp:'讀書→読みました'},
- {q:'まいあさ 7時に （　）。それから、あさごはんを たべます。', a:'おきます', opts:['おきます','ねます','かえります','はじまります'], exp:'早上起床→起きます'},
- {q:'デパートで くつを （　）。', a:'かいます', opts:['かいます','のります','ふります','なきます'], exp:'買鞋→買います'},
- {q:'きょうは とても （　）ので、まどを あけます。', a:'あつい', opts:['あつい','さむい','たかい','ながい'], exp:'很熱→暑い'},
- {q:'わからない ことを 先生に （　）。', a:'ききます', opts:['ききます','ねます','みます','あそびます'], exp:'問老師→聞きます'},
- {q:'この えいがは とても （　）です。', a:'おもしろい', opts:['おもしろい','まずい','からい','あまい'], exp:'電影很有趣→面白い'},
- {q:'まいばん 11時に （　）。', a:'ねます', opts:['ねます','おきます','いきます','あけます'], exp:'睡覺→寝ます'},
- {q:'おなかが すきましたから、なにか （　）たいです。', a:'たべ', opts:['たべ','のみ','み','き'], exp:'肚子餓→想吃（食べたい）'},
- {q:'きょうは 日曜日ですから、かいしゃへ （　）。', a:'行きません', opts:['行きません','行きます','たべます','みます'], exp:'週日不上班→不去公司'},
- {q:'この かばんは 5万円で、ちょっと （　）です。', a:'たかい', opts:['たかい','やすい','ながい','あかい'], exp:'5萬日圓有點貴→高い'},
- {q:'へやが くらいので、でんきを （　）。', a:'つけます', opts:['つけます','けします','あけます','しめます'], exp:'房間暗→開燈（電気をつけます）'},
- {q:'あついですね。つめたい 水が （　）です。', a:'のみたい', opts:['のみたい','たべたい','みたい','ききたい'], exp:'想喝冷水→飲みたい'},
- {q:'しゅうまつ、ともだちに （　）。', a:'あいます', opts:['あいます','みます','します','なります'], exp:'和朋友見面→会います（に＋会う）'},
- {q:'でんしゃに （　）、かいしゃへ 行きます。', a:'のって', opts:['のって','おりて','あるいて','はしって'], exp:'搭電車→乗って（に＋乗る）'},
- {q:'あさ おきて、かおを （　）。', a:'あらいます', opts:['あらいます','あびます','みがきます','かきます'], exp:'洗臉→洗います'},
- {q:'すみません、でんわ ばんごうを （　）ください。', a:'おしえて', opts:['おしえて','たべて','あるいて','およいで'], exp:'告訴我電話號碼→教えて'},
- {q:'きょうしつに がくせいが 30人 （　）。', a:'います', opts:['います','あります','します','なります'], exp:'有人（生命）→います'},
- {q:'あたまが いたいので、くすりを （　）。', a:'のみます', opts:['のみます','たべます','します','かいます'], exp:'吃藥→薬を飲みます'},
- {q:'この もんだいは かんたんですから、すぐ （　）。', a:'わかります', opts:['わかります','わすれます','おぼえます','しにます'], exp:'很簡單馬上懂→分かります'},
- {q:'そとは さむいので、ぼうしを （　）。', a:'かぶります', opts:['かぶります','はきます','きます','ぬぎます'], exp:'戴帽子→かぶります'},
- {q:'ごはんの あとで、はを （　）。', a:'みがきます', opts:['みがきます','あらいます','あびます','きります'], exp:'刷牙→歯を磨きます'},
-];
-const EX_GRAM=[
- {q:'まいにち でんしゃ（　）会社へ 行きます。', a:'で', opts:['で','に','を','へ'], exp:'交通手段用「で」'},
- {q:'つくえの うえ（　）ほんが あります。', a:'に', opts:['に','で','を','へ'], exp:'存在地點用「に」'},
- {q:'へやに だれ（　）いません。', a:'も', opts:['も','が','を','は'], exp:'だれも～ません＝沒有任何人'},
- {q:'コーヒー（　）こうちゃ、どちらが いいですか。', a:'と', opts:['と','や','も','に'], exp:'並列二選一用「と」'},
- {q:'この みせの ラーメンは やす（　）おいしいです。', a:'くて', opts:['くて','いで','だの','に'], exp:'い形容詞て形：安くて'},
- {q:'A「もう しゅくだいを しましたか。」 B「いいえ、（　）。」', a:'まだです', opts:['まだです','もうです','そうです','はいです'], exp:'還沒→まだです'},
- {q:'わたしは にほんご（　）すきです。', a:'が', opts:['が','を','に','へ'], exp:'好惡的對象用「が」'},
- {q:'あした ひまですから、いっしょに えいがを 見（　）。', a:'ませんか', opts:['ませんか','ました','ています','たかった'], exp:'邀約：～ませんか'},
- {q:'きのう ともだち（　）あいました。', a:'に', opts:['に','を','で','へ'], exp:'「会う」的對象用「に」'},
- {q:'デパート（　）シャツを かいました。', a:'で', opts:['で','に','を','へ'], exp:'動作發生地點用「で」'},
- {q:'あさ 6時（　）おきます。', a:'に', opts:['に','で','を','へ'], exp:'時間點用「に」'},
- {q:'わたしは ペン（　）てがみを かきます。', a:'で', opts:['で','に','を','へ'], exp:'工具／方法用「で」'},
- {q:'この へやは ひろくて （　）です。', a:'きれい', opts:['きれい','きれいな','きれいに','きれいだ'], exp:'な形容詞當述語：きれいです'},
- {q:'「コーヒーを のみますか。」「いいえ、（　）。」', a:'のみません', opts:['のみません','のみます','のみたい','のんだ'], exp:'否定回答：飲みません'},
- {q:'あの 人は にほんご（　）じょうずです。', a:'が', opts:['が','を','に','へ'], exp:'「上手」的對象用「が」'},
- {q:'まいにち にほんご（　）べんきょうします。', a:'を', opts:['を','が','に','へ'], exp:'動作對象（受詞）用「を」'},
- {q:'この でんしゃは とうきょう（　）行きます。', a:'へ', opts:['へ','で','を','と'], exp:'方向用「へ」'},
- {q:'まいばん テレビを 見て（　）、ねます。', a:'から', opts:['から','まで','ので','のに'], exp:'～てから＝做完…之後'},
- {q:'わたしは あに（　）ふたり います。', a:'が', opts:['が','を','に','で'], exp:'存在的主體用「が」'},
- {q:'きょうは 8時（　）10時まで べんきょうします。', a:'から', opts:['から','まで','に','で'], exp:'～から～まで＝從…到…'},
- {q:'この ケーキは おいしいです（　）、たかいです。', a:'が', opts:['が','から','ので','し'], exp:'逆接（雖然…但是）用「が」'},
- {q:'すみません、みず（　）ください。', a:'を', opts:['を','が','に','は'], exp:'請給我水：水をください'},
-];
-const RP='わたしは まいあさ 6時に おきます。あさごはんを たべてから、7時に いえを でます。えきまで あるいて、でんしゃで 学校へ 行きます。学校は 8時半からです。';
-const RP2='田中さん、あした 3時に えきの まえで あいましょう。それから いっしょに えいがを 見ます。えいがの あとで、レストランで ばんごはんを たべませんか。　リー';
-const RP3='わたしの がっこうは 月よう日から 金よう日まで あります。土よう日と 日よう日は 休みです。じゅぎょうは まいにち 9時に はじまって、3時に おわります。';
-const EX_READ=[
- {q:RP+'\n\n問：この 人は なんじに おきますか。', a:'6時', opts:['6時','7時','8時半','9時'], exp:'「6時に おきます」'},
- {q:RP+'\n\n問：なにで 学校へ 行きますか。', a:'でんしゃ', opts:['でんしゃ','バス','くるま','じてんしゃ'], exp:'「でんしゃで 学校へ」'},
- {q:RP+'\n\n問：えきまで どうやって 行きますか。', a:'あるいて', opts:['あるいて','でんしゃ','タクシー','バス'], exp:'「えきまで あるいて」＝走路'},
- {q:RP2+'\n\n問：リーさんは あした 田中さんと なにを しますか。', a:'えいがを 見ます', opts:['えいがを 見ます','べんきょうします','はたらきます','りょこうします'], exp:'「いっしょに えいがを 見ます」'},
- {q:RP2+'\n\n問：どこで あいますか。', a:'えきの まえ', opts:['えきの まえ','レストラン','えいがかん','こうえん'], exp:'「えきの まえで あいましょう」'},
- {q:RP2+'\n\n問：えいがの あとで なにを しますか。', a:'ばんごはんを たべます', opts:['ばんごはんを たべます','いえへ かえります','かいものします','ねます'], exp:'「レストランで ばんごはんを たべませんか」'},
- {q:RP3+'\n\n問：がっこうは いつ 休みですか。', a:'土よう日と 日よう日', opts:['土よう日と 日よう日','月よう日','金よう日','まいにち'], exp:'「土よう日と 日よう日は 休み」'},
- {q:RP3+'\n\n問：じゅぎょうは なんじに はじまりますか。', a:'9時', opts:['9時','3時','8時','10時'], exp:'「9時に はじまって」'},
- {q:RP3+'\n\n問：がっこうは 一しゅうかんに なんにち ありますか。', a:'5日', opts:['5日','6日','7日','4日'], exp:'月〜金＝5日'},
-];
-
-// 官方公式問題集 N5 樣題（使用者提供之官方 PDF，供個人備考；答案依官方正答表）
-const OFF_A='畫「」的詞怎麼唸？（ひらがな）', OFF_B='畫「」的詞，漢字寫法是哪個？', OFF_C='（　）該放哪個？', OFF_D='和這句意思最接近的是？';
-const OFF_V=[
- {q:'あしたは 「雨」ですか。',opts:['ゆき','はれ','くもり','あめ'],ans:4,ask:OFF_A},
- {q:'きょうしつで 「書いて」 ください。',opts:['かいて','きいて','はいて','ひいて'],ans:1,ask:OFF_A},
- {q:'しゃしんは はこの 「中」に あります。',opts:['そば','そと','なか','よこ'],ans:3,ask:OFF_A},
- {q:'この いすは 「小さい」です。',opts:['ちいさい','ちさい','しいさい','しさい'],ans:1,ask:OFF_A},
- {q:'あしたは 「火よう日」です。',opts:['どようび','すいようび','かようび','にちようび'],ans:3,ask:OFF_A},
- {q:'きれいな 「空」ですね。',opts:['いえ','うみ','にわ','そら'],ans:4,ask:OFF_A},
- {q:'せいとは 「百人」 います。',opts:['ひゃくにん','びゃくにん','ひゃくじん','びゃくじん'],ans:1,ask:OFF_A},
- {q:'「魚」が たくさん いますよ。',opts:['ねこ','とり','いぬ','さかな'],ans:4,ask:OFF_A},
- {q:'パンを 「半分」 ともだちに あげました。',opts:['はんふん','はんぶん','ほんぶん','ほんふん'],ans:2,ask:OFF_A},
- {q:'ぎんこうと スーパーの 「間」に ほそい みちが あります。',opts:['あいた','となり','あいだ','どなり'],ans:3,ask:OFF_A},
- {q:'たまごを 「三つ」 とって ください。',opts:['いつつ','みっつ','さんつ','ごつ'],ans:2,ask:OFF_A},
- {q:'きょうは 「元気」が いいですね。',opts:['けんき','げんき','でんき','てんき'],ans:2,ask:OFF_A},
- {q:'この 「わいしゃつ」を ください。',opts:['ウイシャソ','ウイシャツ','ワイシャソ','ワイシャツ'],ans:4,ask:'畫「」的詞，正確寫法是哪個？'},
- {q:'わたしの くには 「かわ」が おおいです。',opts:['花','山','川','木'],ans:3,ask:OFF_B},
- {q:'ヤンさんの 「がっこう」は どこですか。',opts:['宇校','学校','宇枚','学枚'],ans:2,ask:OFF_B},
- {q:'この ざっしを 「みて」 ください。',opts:['見て','買て','貝て','目て'],ans:1,ask:OFF_B},
- {q:'この カメラは 「たかい」ですね。',opts:['高い','安い','古い','新い'],ans:1,ask:OFF_B},
- {q:'きのうは 「かいしゃ」を やすみました。',opts:['公仕','公社','会仕','会社'],ans:4,ask:OFF_B},
- {q:'まだ 「いわないで」 ください。',opts:['行わないで','立わないで','言わないで','食わないで'],ans:3,ask:OFF_B},
- {q:'「らいげつ」 けっこんします。',opts:['今月','来月','来週','今週'],ans:2,ask:OFF_B},
- {q:'わたしの へやは この アパートの 2（　）です。',opts:['ほん','さつ','だい','かい'],ans:4,ask:OFF_C},
- {q:'その ナイフで りんごを（　）ください。',opts:['おきて','つけて','しめて','きって'],ans:4,ask:OFF_C},
- {q:'（　）を わすれましたから、じかんが わかりません。',opts:['じしょ','ちず','とけい','さいふ'],ans:3,ask:OFF_C},
- {q:'わたしの うちは えきに ちかいですから、（　）です。',opts:['べんり','じょうぶ','いっぱい','へた'],ans:1,ask:OFF_C},
- {q:'なつやすみは まいにち（　）で およぎました。',opts:['レストラン','プール','エレベーター','ビル'],ans:2,ask:OFF_C},
- {q:'しらない ことばが ありましたから、せんせいに（　）しました。',opts:['しつもん','べんきょう','れんしゅう','じゅぎょう'],ans:1,ask:OFF_C},
- {q:'この へやは あついですから、（　）を あけましょう。',opts:['おふろ','まど','エアコン','テーブル'],ans:2,ask:OFF_C},
- {q:'きのうは がっこうで たくさん かんじを（　）。',opts:['うりました','もちました','おぼえました','こまりました'],ans:3,ask:OFF_C},
- {q:'この コーヒーは、さとうを たくさん いれましたから、（　）です。',opts:['わかい','くろい','まるい','あまい'],ans:4,ask:OFF_C},
- {q:'つよい かぜが（　）います。',opts:['ふいて','いそいで','とんで','はしって'],ans:1,ask:OFF_C},
- {q:'これは りょうしんの しゃしんです。',opts:['これは そふと そぼの しゃしんです。','これは ちちと ははの しゃしんです。','これは あにと おとうとの しゃしんです。','これは あねと いもうとの しゃしんです。'],ans:2,ask:OFF_D},
- {q:'この ダンスは やさしいです。',opts:['この ダンスは かんたんです。','この ダンスは たいへんです。','この ダンスは たのしいです。','この ダンスは つまらないです。'],ans:1,ask:OFF_D},
- {q:'ふくを せんたくしました。',opts:['ふくを ぬぎました。','ふくを わたしました。','ふくを あらいました。','ふくを きました。'],ans:3,ask:OFF_D},
- {q:'この へやは くらいですね。',opts:['この へやは あかるいですね。','この へやは あかるくないですね。','この へやは しずかじゃ ないですね。','この へやは しずかですね。'],ans:2,ask:OFF_D},
- {q:'リーさんは もりさんに ペンを かしました。',opts:['リーさんは もりさんに ペンを もらいました。','もりさんは リーさんに ペンを もらいました。','リーさんは もりさんに ペンを かりました。','もりさんは リーさんに ペンを かりました。'],ans:4,ask:OFF_D},
-];
-const OFF_G=[
- {q:'わたしは あしたの ひこうき（　）国へ 帰ります。',opts:['に','で','か','を'],ans:2,exp:'交通手段用「で」'},
- {q:'先週 デパートで かばん（　）くつなどを 買いました。',opts:['は','も','へ','や'],ans:4,exp:'AやB（例舉並列）用「や」'},
- {q:'わたしは 毎朝 7時ごろ 家（　）出ます。',opts:['を','と','が','で'],ans:1,exp:'離開場所（家を出る）用「を」'},
- {q:'きのう スーパーで 田中さん（　）会いました。',opts:['を','の','で','に'],ans:4,exp:'「会う」的對象用「に」'},
- {q:'わたしの うちの ほんだなは、きょねん 父（　）作りました。',opts:['や','が','を','で'],ans:2,exp:'動作者用「が」'},
- {q:'きょう やおやで りんごを 買いました。五つ（　）200円でした。',opts:['に','と','で','や'],ans:3,exp:'數量＋で＝合計（五個共200円）'},
- {q:'きのう（　）少し 寒かったですが、今日（　）寒くないです。',opts:['は／は','に／に','も／も','を／を'],ans:1,exp:'昨天…今天…（對比）用「は／は」'},
- {q:'みなみまちは、海が きれい（　）、しずかです。',opts:['も','や','で','と'],ans:3,exp:'な形容詞連接用「で」（きれいで、静か）'},
- {q:'前川「林さん、（　）に ある カメラは 林さんのですか。」林「いいえ。田中さんのですよ。」',opts:['そこ','どこ','その','どの'],ans:1,exp:'指對方那邊用「そこ」（そこに ある）'},
- {q:'Ａ「先週 はじめて スキーを しました。」Ｂ「そうですか。（　）でしたか。」Ａ「とても 楽しかったです。」',opts:['いくつ','いかが','どなた','どちら'],ans:2,exp:'問感想「如何」用「いかが」'},
- {q:'森「大学の じゅぎょうは 始まりましたか。」ケン「いいえ、（　）です。来週 始まります。」',opts:['よく','もう','ちょっと','まだ'],ans:4,exp:'還沒→「まだ」'},
- {q:'（病院で）いしゃ「今日から 一週間 薬を 飲んで、来週の 月曜日に（　）来て ください。」',opts:['たくさん','あまり','また','だんだん'],ans:3,exp:'再一次→「また」'},
- {q:'父は 毎朝 コーヒーを（　）ながら 新聞を 読みます。',opts:['飲む','飲み','飲んで','飲んだ'],ans:2,exp:'ます形＋ながら（一邊…一邊…）'},
- {q:'わたしは 小さいとき、なっとうが 好き（　）でした。',opts:['ない','じゃない','ありません','じゃありません'],ans:4,exp:'な形容詞過去否定：好きじゃありませんでした'},
- {q:'（ケーキ屋で）山下「いちごの ケーキを 二つ（　）。」',opts:['ありますか','どうぞ','ください','ほしいですか'],ans:3,exp:'點餐「請給我…」用「〜をください」'},
- {q:'リー「日曜日に、わたしの 家で アンさんと べんきょうを します。キムさんも（　）。」キム「あ、行きたいです。」',opts:['来ませんか','来ていますか','来ませんでしたか','来ていましたか'],ans:1,exp:'邀約「要不要來」→「来ませんか」'},
-];
-const OPA='わたしは 毎朝 ご飯と なっとうか、パンと たまごを 食べて、学校へ 行きます。でも、けさは なにも 食べませんでした。バナナを 学校へ 持って いきました。起きた 時間が おそかったからです。';
-const OPB='（大学で）「日本語Ⅰ」と「日本語Ⅱ」の クラスの みなさんへ\n今日 出川先生は お昼まで お休みです。午前の「日本語Ⅰ」の クラスは ありません。午後の「日本語Ⅱ」の クラスは あります。\n・「日本語Ⅰ」の しゅくだいは 来週 出して ください。';
-const OPC='これは チンさんが 書いた さくぶんです。\n「まちがえました」　チン・シュン\n\nわたしは きのうの 日曜日、友だちと サッカーを しました。朝から ゆうがたまで しましたから、とても つかれました。ゆうべは ばんご飯を 食べた あとで、すぐに ねました。ですから、今日の かんじテストの べんきょうが できませんでした。\nけさは 6時に 起きました。シャワーを あびて、朝ご飯を 食べました。それから、すぐ かんじの テキストの 1ページから 10ページまで べんきょうしました。それから 学校へ 行きました。とても いそがしい 朝でした。\nしかし、きょうしつで かんじを べんきょうして いる 人は いませんでした。\nわたしは まちがえました。テストは 今日では なくて、あしたでした。';
-const OFF_R=[
- {q:OPA+'\n\n問：けさ「わたし」は 学校へ 行く 前に、何を 食べましたか。',opts:['ご飯と なっとうを 食べました。','パンと たまごを 食べました。','なにも 食べませんでした。','バナナを 食べました。'],ans:3,exp:'今早什麼都沒吃；香蕉是「帶去」學校，不是吃掉'},
- {q:OPB+'\n\n問：大学は「日本語Ⅰ」の クラスの 学生に 何が 言いたいですか。',opts:['今日 クラスは ありません。しゅくだいは 午後 出して ください。','今日 クラスは ありません。しゅくだいは 来週 出して ください。','今日 クラスが ありますが、しゅくだいは 来週 出して ください。','今日 クラスが ありますから、しゅくだいを 出して ください。'],ans:2,exp:'日本語Ⅰ今天停課（午前休講）、作業下週交'},
- {q:OPC+'\n\n問：どうして けさは 6時に 起きましたか。',opts:['朝から ゆうがたまで サッカーを したかったから','かんじテストの べんきょうが したかったから','シャワーを あびて、朝ご飯を 食べたかったから','学校へ 行って、べんきょうが したかったから'],ans:2,exp:'昨天沒念書，所以早起準備漢字考試'},
- {q:OPC+'\n\n問：チンさんは 何を まちがえましたか。',opts:['かんじの テキスト','かんじの テキストの ページ','かんじの テストが ある 日','かんじの テストを する きょうしつ'],ans:3,exp:'弄錯的是「考試日期」（是明天不是今天）'},
-];
-
-// 聽解（用日語語音出題）
-const LI_RESP=[
- {audio:'ありがとうございます。', ask:'聽完，選最適合的回答', a:'どういたしまして。', opts:['どういたしまして。','こんにちは。','さようなら。','いただきます。'], exp:'謝謝→不客氣'},
- {audio:'はじめまして。', ask:'聽完，選最適合的回答', a:'どうぞ よろしく。', opts:['どうぞ よろしく。','おやすみなさい。','ごちそうさま。','いってきます。'], exp:'初次見面→請多指教'},
- {audio:'おなまえは。', ask:'聽完，選最適合的回答', a:'田中です。', opts:['田中です。','はい、そうです。','9時です。','300円です。'], exp:'問名字→報名字'},
- {audio:'すみません、いま なんじですか。', ask:'聽完，選最適合的回答', a:'3時です。', opts:['3時です。','木よう日です。','500円です。','日本人です。'], exp:'問幾點→報時間'},
- {audio:'いってきます。', ask:'聽完，選最適合的回答', a:'いってらっしゃい。', opts:['いってらっしゃい。','おかえりなさい。','はじめまして。','ありがとう。'], exp:'我出門了→路上小心'},
- {audio:'この ペンは いくらですか。', ask:'聽完，選最適合的回答', a:'100円です。', opts:['100円です。','月よう日です。','2時です。','3ぼんです。'], exp:'問多少錢→報價錢'},
- {audio:'いっしょに ひるごはんを たべませんか。', ask:'聽完，選最適合的回答', a:'いいですね。', opts:['いいですね。','どういたしまして。','おやすみなさい。','はじめまして。'], exp:'邀約→好啊'},
- {audio:'おげんきですか。', ask:'聽完，選最適合的回答', a:'はい、げんきです。', opts:['はい、げんきです。','300円です。','水よう日です。','わたしのです。'], exp:'你好嗎→我很好'},
- {audio:'すみません。', ask:'聽完，選最適合的回答', a:'はい、なんですか。', opts:['はい、なんですか。','どういたしまして。','おやすみなさい。','いただきます。'], exp:'叫人→是，什麼事'},
- {audio:'おさきに しつれいします。', ask:'聽完，選最適合的回答', a:'おつかれさまでした。', opts:['おつかれさまでした。','いってらっしゃい。','はじめまして。','ごちそうさま。'], exp:'我先走了→您辛苦了'},
- {audio:'これ、どうぞ。', ask:'聽完，選最適合的回答', a:'ありがとうございます。', opts:['ありがとうございます。','いいえ、まだです。','9時です。','はい、そうです。'], exp:'給你→謝謝'},
- {audio:'きょうは 何よう日ですか。', ask:'聽完，選最適合的回答', a:'火よう日です。', opts:['火よう日です。','3時です。','500円です。','日本人です。'], exp:'問星期→報星期'},
- {audio:'えいがは どうでしたか。', ask:'聽完，選最適合的回答', a:'おもしろかったです。', opts:['おもしろかったです。','1000円です。','あそこです。','3人です。'], exp:'電影如何→很有趣'},
- {audio:'トイレは どこですか。', ask:'聽完，選最適合的回答', a:'あそこです。', opts:['あそこです。','3時です。','わたしのです。','はい、そうです。'], exp:'廁所在哪→在那裡'},
- {audio:'コーヒーと おちゃ、どちらが いいですか。', ask:'聽完，選最適合的回答', a:'コーヒーが いいです。', opts:['コーヒーが いいです。','いいえ、ちがいます。','3時です。','どういたしまして。'], exp:'選哪個→咖啡好'},
- {audio:'しゅくだいは おわりましたか。', ask:'聽完，選最適合的回答', a:'はい、おわりました。', opts:['はい、おわりました。','どういたしまして。','おげんきで。','500円です。'], exp:'作業做完了嗎→做完了'},
-];
-const LI_HEAR=[
- {audio:'わたしは まいあさ 7時に おきます。', ask:'幾點起床？', a:'7時', opts:['7時','6時','8時','9時'], exp:'7時に おきます'},
- {audio:'れいぞうこに たまごが よっつ あります。', ask:'有幾顆蛋？', a:'よっつ', opts:['よっつ','みっつ','いつつ','ふたつ'], exp:'たまごが よっつ（4顆）'},
- {audio:'あした ともだちと えいがを 見ます。', ask:'明天要做什麼？', a:'えいがを 見ます', opts:['えいがを 見ます','べんきょうします','かいものします','りょこうします'], exp:'えいがを 見ます'},
- {audio:'わたしの かばんは くろいです。', ask:'包包是什麼顏色？', a:'くろ', opts:['くろ','あか','あお','しろ'], exp:'くろい かばん'},
- {audio:'きのうは あめでしたが、きょうは いい てんきです。', ask:'今天天氣如何？', a:'いい てんき', opts:['いい てんき','あめ','ゆき','くもり'], exp:'きょうは いい てんき'},
- {audio:'えきまで バスで 行きます。', ask:'怎麼去車站？', a:'バス', opts:['バス','でんしゃ','じてんしゃ','タクシー'], exp:'バスで 行きます'},
- {audio:'わたしは いえから かいしゃまで じてんしゃで 行きます。', ask:'怎麼去公司？', a:'じてんしゃ', opts:['じてんしゃ','でんしゃ','バス','あるいて'], exp:'じてんしゃで 行きます'},
- {audio:'ケーキを みっつと ジュースを ひとつ かいました。', ask:'買了幾個蛋糕？', a:'みっつ', opts:['みっつ','ひとつ','ふたつ','よっつ'], exp:'ケーキを みっつ（3個）'},
- {audio:'テストは らいしゅうの 月よう日です。', ask:'考試是哪天？', a:'月よう日', opts:['月よう日','火よう日','金よう日','日よう日'], exp:'月よう日です'},
- {audio:'へやに テレビは ありますが、パソコンは ありません。', ask:'房間裡有什麼？', a:'テレビ', opts:['テレビ','パソコン','でんわ','とけい'], exp:'テレビは あります'},
- {audio:'あねは 大学生で、あには こうこうせいです。', ask:'姊姊是什麼身分？', a:'大学生', opts:['大学生','こうこうせい','せんせい','かいしゃいん'], exp:'あね（姊姊）＝大学生'},
- {audio:'あした しけんが ありますから、こんばんは べんきょうします。', ask:'今晚要做什麼？', a:'べんきょうします', opts:['べんきょうします','あそびます','ねます','えいがを 見ます'], exp:'こんばん べんきょうします'},
- {audio:'デパートは 10時から 8時までです。', ask:'百貨幾點開門？', a:'10時', opts:['10時','8時','9時','7時'], exp:'10時から'},
- {audio:'たなかさんは いま でんわで はなして います。', ask:'田中現在在做什麼？', a:'でんわで はなして います', opts:['でんわで はなして います','ごはんを たべて います','テレビを 見て います','ねて います'], exp:'でんわで はなして います'},
-];
-
-const GROUPS = {
-  hs:{ name:'平假名 清音', type:'kana', data:HS, cols:5, layout:'gojuon' },
-  ks:{ name:'片假名 清音', type:'kana', data:KS, cols:5, layout:'gojuon' },
-  hd:{ name:'濁音・半濁音', type:'kana', data:HD, cols:5, layout:'plain' },
-  hy:{ name:'拗音',        type:'kana', data:HY, cols:3, layout:'plain' },
-  les1:{ name:'第1課 人與自己', type:'vocab', data:LES1 },
-  les2:{ name:'第2課 數字', type:'vocab', data:LES2 },
-  les3:{ name:'第3課 時間・作息', type:'vocab', data:LES3 },
-  les4:{ name:'第4課 一週・外出', type:'vocab', data:LES4 },
-  les5:{ name:'第5課 飲食', type:'vocab', data:LES5 },
-  les6:{ name:'第6課 場所・交通', type:'vocab', data:LES6 },
-  les7:{ name:'第7課 日常・動作', type:'vocab', data:LES7 },
-  les8:{ name:'第8課 顏色・大小', type:'vocab', data:LES8 },
-  les9:{ name:'第9課 身體・方位', type:'vocab', data:LES9 },
-  les10:{ name:'第10課 天氣・自然', type:'vocab', data:LES10 },
-  gpart:{ name:'助詞', type:'grammar', points:GP_PART },
-  gconj:{ name:'動詞・形容詞・句型', type:'grammar', points:GP_CONJ },
-  exyomi:{ name:'漢字読み', type:'exam', ask:'畫「」的漢字怎麼唸？', data:EX_YOMI },
-  exword:{ name:'語彙（選詞）', type:'exam', ask:'（　）該放哪個？', data:EX_WORD },
-  exgram:{ name:'文法（句子）', type:'exam', ask:'（　）該放哪個？', data:EX_GRAM },
-  exread:{ name:'讀解（短文）', type:'exam', ask:'讀短文，選出正確答案', data:EX_READ, reading:true },
-  ov:{ name:'⭐官方·文字語彙', type:'exam', ask:'選出正確答案', data:OFF_V },
-  og:{ name:'⭐官方·文法', type:'exam', ask:'（　）該放哪個？', data:OFF_G },
-  oread:{ name:'⭐官方·讀解', type:'exam', ask:'讀短文，選出正確答案', data:OFF_R, reading:true },
-  liresp:{ name:'即時応答', type:'listen', data:LI_RESP },
-  lihear:{ name:'聞き取り', type:'listen', data:LI_HEAR },
-};
-
-function itemsOf(key){
-  const g=GROUPS[key];
-  if(g.type==='kana') return g.data.map(x=>({id:'k:'+x[0], type:'kana', front:x[0], read:x[1], hint:x[2]||''}));
-  if(g.type==='vocab') return g.data.map(x=>({id:'v:'+x[0], type:'vocab', front:x[0], read:x[1], meaning:x[2]}));
-  if(g.type==='exam') return g.data.map((x,i)=>({id:'e:'+key+':'+i, type:'exam', ask:x.ask||g.ask, q:x.q, opts:x.opts, a:(x.a!==undefined?x.a:x.opts[(x.ans||1)-1]), exp:x.exp||'', reading:!!g.reading}));
-  if(g.type==='listen') return g.data.map((x,i)=>({id:'l:'+key+':'+i, type:'listen', ask:x.ask, audio:x.audio, opts:x.opts, a:x.a, exp:x.exp||''}));
-  // grammar：把每個練習題攤平成 item
-  const out=[];
-  g.points.forEach(p=> p.qs.forEach((qq,i)=> out.push({
-    id:p.id+'#'+i, type:'grammar', title:p.title, q:qq.q, opts:qq.opts, a:qq.a, exp:qq.note||p.cn,
-    front:qq.a, read:p.title, meaning:qq.q
-  })));
-  return out;
-}
-const ALL={}; for(const k in GROUPS) itemsOf(k).forEach(it=>{ ALL[it.id]=it; });
-
-/* ===================== 進度 ===================== */
-const KEY='kanaQuest.v3';
-const today=()=>new Date().toISOString().slice(0,10);
-let P=load();
-function load(){
-  let d={}; try{ d=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
-  d.xp=d.xp||0; d.best=d.best||0;
-  if(d.dailyDate!==today()){ d.dailyDate=today(); d.dailyCount=0; }
-  d.dailyCount=d.dailyCount||0;
-  d.stats=d.stats||{};
-  d.passed=d.passed||{};   // 已通過測驗的課
-  d.theme=d.theme||'auto';
-  d.sound = d.sound!==false;
-  return d;
-}
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
-function stat(id){ return P.stats[id]||{s:0,w:0}; }
-function bumpStat(id,wrong){ const s=P.stats[id]||{s:0,w:0}; s.s++; if(wrong) s.w++; P.stats[id]=s; save(); }
-function markLevel(w){ return w>=4?3 : w>=2?2 : 1; }
-
-const RANKS=[[0,'假名新手','🌱'],[150,'假名見習','📖'],[400,'假名冒險者','🗺️'],[800,'假名達人','🎴'],[1500,'假名忍者','🥷'],[2600,'假名大師','🏯']];
-function rank(xp){ let r=RANKS[0]; for(const x of RANKS){ if(xp>=x[0]) r=x; } return r; }
-function nextRank(xp){ for(const x of RANKS){ if(xp<x[0]) return x; } return null; }
-
-/* ===================== 主題 & 發音 ===================== */
-function applyTheme(){ const t=P.theme; if(t==='auto') document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.setAttribute('data-theme', t); }
-let jaVoice=null;
-function pickVoice(){ const vs=speechSynthesis.getVoices(); jaVoice=vs.find(v=>/ja[-_]?JP/i.test(v.lang))||vs.find(v=>/^ja/i.test(v.lang))||null; }
-if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
-function say(text){ if(!P.sound || !('speechSynthesis' in window)) return;
-  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='ja-JP'; if(jaVoice) u.voice=jaVoice; u.rate=.82; speechSynthesis.speak(u);}catch(e){} }
-function speakItem(it){ if(it.type==='vocab') say(it.read); else if(it.type==='grammar') say(it.q.replace('＿', it.a)); else if(it.type==='exam') say(it.a); else if(it.type==='listen') say(it.audio); else say(it.front); }
-
-/* ===================== 狀態 ===================== */
-let activeCat='kana', activeGroup='hs';
-let streak=0, quizOverride=null, view='home';
-const $=id=>document.getElementById(id);
-const GOAL=20;
-
-function renderStats(){
-  $('s-streak').textContent=streak; $('s-xp').textContent=P.xp;
-  $('ring-fg').style.strokeDashoffset=100.5*(1-Math.min(P.dailyCount,GOAL)/GOAL);
-  $('ring-txt').textContent=Math.min(P.dailyCount,GOAL)+'/'+GOAL;
-  const r=rank(P.xp), nx=nextRank(P.xp);
-  $('rank-emoji').textContent=r[2]; $('rank-name').textContent=r[1];
-  $('rank-next').textContent= nx?('再 '+(nx[0]-P.xp)+' XP 升「'+nx[1]+'」'):'已達最高段位！🎉';
-}
-function pool(){ return itemsOf(activeGroup); }
-function firstType(){ return GROUPS[activeGroup].type; }
-function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1500); }
-function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; }
-
-/* ===================== 分類 / 主題選擇 ===================== */
-const CAT_LABEL={ kana:'🎴 五十音', vocab:'📚 單字', grammar:'✍️ 文法', exam:'📝 考題', listen:'🎧 聽解' };
-function catGroups(cat){ return Object.keys(GROUPS).filter(k=>GROUPS[k].type===cat); }
-// 單字採闖關：通過該課測驗才解鎖下一課
-function vocabLessons(){ return catGroups('vocab'); }
-function lessonPassed(key){ return !!P.passed[key]; }
-function lessonUnlocked(key){ const a=vocabLessons(), i=a.indexOf(key); return i<=0 || lessonPassed(a[i-1]); }
-function currentVocabLesson(){ const a=vocabLessons(); for(const k of a){ if(!lessonPassed(k)) return k; } return a[a.length-1]; }
-function renderPicker(){
-  const seg=$('cat-seg'); seg.innerHTML='';
-  for(const cat of ['kana','vocab','grammar','exam','listen']){
-    const b=document.createElement('button'); b.dataset.cat=cat; b.textContent=CAT_LABEL[cat];
-    b.setAttribute('aria-pressed', cat===activeCat);
-    b.onclick=()=>{ if(cat!==activeCat){ activeCat=cat; activeGroup= cat==='vocab'?currentVocabLesson():catGroups(cat)[0]; renderPicker(); onGroupChange(); } };
-    seg.appendChild(b);
-  }
-  const tp=$('topics'); tp.innerHTML='';
-  for(const key of catGroups(activeCat)){
-    const isVocab=GROUPS[key].type==='vocab';
-    const passed=isVocab&&lessonPassed(key), locked=isVocab&&!lessonUnlocked(key);
-    const b=document.createElement('button');
-    b.textContent=(passed?'✓ ':locked?'🔒 ':'')+GROUPS[key].name;
-    b.setAttribute('aria-pressed', key===activeGroup);
-    if(passed) b.classList.add('passed');
-    if(locked){ b.classList.add('locked'); b.disabled=true; b.title='通過前一課測驗才能解鎖'; }
-    else b.onclick=()=>{ if(key!==activeGroup){ activeGroup=key; renderPicker(); onGroupChange();
-      const c=tp.querySelector('[aria-pressed="true"]'); if(c) c.scrollIntoView({inline:'center',block:'nearest'}); } };
-    tp.appendChild(b);
-  }
-}
-function onGroupChange(){ test=null; quizOverride=null; $('weak-banner').classList.remove('show'); renderLearn(); resetFlash(); newQuestion(); }
-
-/* ===================== 學習 ===================== */
-let curCols=5;
-function renderLearn(){
-  const t=firstType();
-  $('chart').hidden=t!=='kana'; $('vlist').hidden=t!=='vocab'; $('glist').hidden=t!=='grammar'; $('exlist').hidden=!(t==='exam'||t==='listen');
-  if(t==='kana'){ $('learn-hint').textContent='👆 點任一個假名，會在下方展開發音與記憶口訣（再點一次收合）。'; renderChart(); }
-  else if(t==='vocab'){ $('learn-hint').textContent='👆 點單字可聽發音。上方「練習」隨你練（不影響進度）；讀熟後按下方「開始測驗」，通過就解鎖下一課。'; renderVlist(); }
-  else if(t==='grammar'){ $('learn-hint').textContent='👇 點開每條文法看講解與例句，再到「練習」作答。'; renderGlist(); }
-  else if(t==='exam'){ $('learn-hint').textContent='👇 仿真實 N5 題型的原創考題。可先看答案與解說，再到「練習」實戰。'; renderExamList(); }
-  else { $('learn-hint').textContent='🎧 用日語語音出題，請把喇叭打開。可先看內容與答案，再到「練習」聽力實戰（需裝置支援日語語音）。'; renderListenList(); }
-  renderLessonBar();
-}
-function renderListenList(){
-  const box=$('exlist'); box.innerHTML='';
-  for(const it of itemsOf(activeGroup)){
-    const wrong=stat(it.id).w>0;
-    const det=document.createElement('details'); det.className='gcard';
-    det.innerHTML=`<summary>${wrong?'<span class="gmark" title="這題你答錯過"></span>':''}🎧 ${it.ask}<span class="pat">看內容</span></summary>`
-      +`<div class="gbody"><p class="cn">🔊 內容：「${it.audio}」</p>`
-      +`<p class="cn"><b style="color:var(--good)">✓ ${it.a}</b>${it.exp?' ・ '+it.exp:''}</p></div>`;
-    det.querySelector('summary').addEventListener('click',()=>{ setTimeout(()=>say(it.audio),50); });
-    box.appendChild(det);
-  }
-}
-function renderExamList(){
-  const box=$('exlist'); box.innerHTML='';
-  for(const it of itemsOf(activeGroup)){
-    const wrong=stat(it.id).w>0;
-    const title = it.reading ? '📖 讀解短文題' : (it.q.length>20 ? it.q.slice(0,20)+'…' : it.q);
-    const det=document.createElement('details'); det.className='gcard';
-    det.innerHTML=`<summary>${wrong?'<span class="gmark" title="這題你答錯過"></span>':''}${title}<span class="pat">看答案</span></summary>`
-      +`<div class="gbody"><p class="cn" style="white-space:pre-line">${it.q}</p>`
-      +`<p class="cn"><b style="color:var(--good)">✓ ${it.a}</b>${it.exp?' ・ '+it.exp:''}</p></div>`;
-    box.appendChild(det);
-  }
-}
-function renderLessonBar(){
-  const bar=$('lesson-bar');
-  if(firstType()!=='vocab'){ bar.innerHTML=''; return; }
-  const key=activeGroup, done=lessonPassed(key);
-  bar.innerHTML=`<div class="lesson-cta ${done?'done':''}"><div class="lc-txt">${done?'✅ 這課已通過':'📝 讀熟了嗎？'}`
-    +`<small>${done?'可自由複習，或再測一次':'測驗答對 80% 就解鎖下一課'}</small></div>`
-    +`<button id="start-test">${done?'重測':'開始測驗'}</button></div>`;
-  $('start-test').onclick=()=>startTest(key);
-}
-function renderChart(){
-  const g=GROUPS[activeGroup]; curCols=g.cols;
-  const chart=$('chart'); chart.style.gridTemplateColumns=`repeat(${g.cols},1fr)`; chart.innerHTML='';
-  const items=g.layout==='gojuon'?gojuonLayout(g.data):g.data.map(x=>({k:x[0],r:x[1],h:x[2]}));
-  items.forEach((it,i)=>{
-    const c=document.createElement('button'); c.className='cell'; c.dataset.i=i;
-    if(!it){ c.classList.add('empty'); c.disabled=true; chart.appendChild(c); return; }
-    const w=stat('k:'+it.k).w;
-    c.innerHTML=`<span class="kk">${it.k}</span><span class="rr">${it.r}</span>`+(w>0?`<span class="mark" data-lv="${markLevel(w)}" title="答錯 ${w} 次"></span>`:'');
-    c.onclick=()=>toggleDetail(c,it,i); chart.appendChild(c);
-  });
-}
-function gojuonLayout(data){
-  const map={}; data.forEach(d=>map[d[1]]=d);
-  const rows=[['a','i','u','e','o'],['ka','ki','ku','ke','ko'],['sa','shi','su','se','so'],['ta','chi','tsu','te','to'],['na','ni','nu','ne','no'],['ha','hi','fu','he','ho'],['ma','mi','mu','me','mo'],['ya',null,'yu',null,'yo'],['ra','ri','ru','re','ro'],['wa',null,null,null,'wo'],[null,null,'n',null,null]];
-  const out=[]; for(const row of rows) for(const r of row){ out.push(r&&map[r]?{k:map[r][0],r:map[r][1],h:map[r][2]}:null); } return out;
-}
-function toggleDetail(cell,it,i){
-  const chart=$('chart'); const isOpen=cell.classList.contains('on');
-  document.querySelectorAll('.cell.on').forEach(e=>e.classList.remove('on'));
-  const old=chart.querySelector('.cell-detail'); if(old) old.remove();
-  if(isOpen) return; cell.classList.add('on'); say(it.k);
-  const cells=chart.querySelectorAll('.cell'); const row=Math.floor(i/curCols);
-  const endIdx=Math.min((row+1)*curCols-1, cells.length-1);
-  const anchor=chart.querySelector('.cell[data-i="'+endIdx+'"]');
-  const w=stat('k:'+it.k).w;
-  const d=document.createElement('div'); d.className='cell-detail';
-  d.innerHTML=`<div class="big">${it.k}</div><div class="info"><b>唸作 <span class="rom">${it.r}</span></b><p>${it.h?'💡 '+it.h:'多唸幾次、跟著手寫，很快就記住！'}${w>0?` · <span style="color:var(--vermil);font-weight:700">曾答錯 ${w} 次</span>`:''}</p></div><button class="speak" aria-label="發音">🔊</button>`;
-  d.querySelector('.speak').onclick=(e)=>{ e.stopPropagation(); say(it.k); }; anchor.after(d);
-}
-function renderVlist(){
-  const box=$('vlist'); box.innerHTML='';
-  for(const it of pool().filter(x=>x.type==='vocab')){
-    const w=stat(it.id).w; const row=document.createElement('div'); row.className='vrow';
-    row.innerHTML=(w>0?`<span class="mark" data-lv="${markLevel(w)}" title="答錯 ${w} 次"></span>`:'')+`<span class="vword">${rubyHTML(it.front,it.read)}</span><span class="vmean">${it.meaning}</span><button class="speak" aria-label="發音">🔊</button>`;
-    row.querySelector('.speak').onclick=()=>say(it.read); box.appendChild(row);
-  }
-}
-function renderGlist(){
-  const box=$('glist'); box.innerHTML='';
-  for(const p of GROUPS[activeGroup].points){
-    const wrong = p.qs.some((qq,i)=> stat(p.id+'#'+i).w>0);
-    const det=document.createElement('details'); det.className='gcard';
-    let ex=''; for(const e of p.ex) ex+=`<div class="gex"><div class="s">${e.s}</div><div class="r">${e.r}</div><div class="m">${e.m}</div></div>`;
-    det.innerHTML=`<summary>${wrong?'<span class="gmark" title="這條你答錯過"></span>':''}${p.title}<span class="pat">${p.pat}</span></summary><div class="gbody"><p class="cn">${p.cn}</p>${ex}</div>`;
-    box.appendChild(det);
-  }
-}
-
-/* ===================== 閃卡（只用五十音／單字） ===================== */
-let deck=[], di=0;
-function resetFlash(){ deck=shuffle(pool().filter(x=> x.type==='kana'||x.type==='vocab')); di=0; showCard(); }
-function curCard(){ return deck[di%deck.length]; }
-function showCard(){
-  if(!deck.length){ $('f-front').textContent='📘'; $('f-front').style.fontSize='40px'; $('f-back').innerHTML='<div class="lbl">文法／考題請用「學習」與「練習」</div>';
-    $('f-count').textContent='此範圍沒有閃卡（只有五十音與單字有）'; return; }
-  const c=curCard(); $('fcard').classList.remove('flip'); $('f-front').textContent=c.front;
-  $('f-front').style.fontSize= c.front.length>=3?'48px':(c.type==='vocab'?'72px':'104px');
-  $('f-back').innerHTML= c.type==='vocab'
-    ? `<div class="rom" style="font-family:var(--font-kana);font-size:44px">${c.read}</div><div class="mean">${c.meaning}</div>`
-    : `<div class="rom" style="font-size:60px">${c.read}</div><div class="lbl">羅馬拼音</div>`;
-  $('f-count').textContent=`第 ${(di%deck.length)+1} / ${deck.length} 張`;
-}
-$('fcard').onclick=()=>{ if(deck.length) $('fcard').classList.toggle('flip'); };
-$('f-speak').onclick=()=>{ if(deck.length) speakItem(curCard()); };
-$('f-know').onclick=()=>{ if(!deck.length) return; bumpStat(curCard().id,false); P.xp+=2; save(); renderStats(); toast('記住了 +2 XP 👍'); nextCard(); };
-$('f-dunno').onclick=()=>{ if(!deck.length) return; bumpStat(curCard().id,true); speakItem(curCard()); toast('記起來囉，加油！'); nextCard(); };
-function nextCard(){ di++; if(di%deck.length===0) deck=shuffle(deck); showCard(); }
-
-/* ===================== 測驗 ===================== */
-let cur=null, mode='k2r', locked=false, test=null, mock=null;
-function quizPool(){ return quizOverride&&quizOverride.length? quizOverride : pool(); }
-/* ---- 一鍵模擬考：跨科抽題、計時、算分 ---- */
-function sampleN(arr,n){ return shuffle(arr).slice(0,n); }
-function buildMock(){
-  const pick=[]; const add=(key,n,sec)=> sampleN(itemsOf(key),n).forEach(it=>pick.push({it,sec}));
-  add('exyomi',5,'文字・語彙'); add('exword',4,'文字・語彙'); add('exgram',5,'文法');
-  add('exread',3,'讀解'); add('liresp',2,'聽解'); add('lihear',2,'聽解');
-  return shuffleSections(pick);
-}
-// 讓同科目大致集中、但科目間照考試順序（文字語彙→文法→讀解→聽解）
-function shuffleSections(list){
-  const order=['文字・語彙','文法','讀解','聽解']; const out=[];
-  for(const s of order){ out.push(...shuffle(list.filter(x=>x.sec===s))); }
-  return out;
-}
-function fmtTime(s){ const m=Math.floor(s/60), ss=s%60; return m+':'+String(ss).padStart(2,'0'); }
-function startMock(){
-  test=null; quizOverride=null; streak=0;
-  mock={ list:buildMock(), idx:0, correct:0, perSec:{}, wrong:[], start:Date.now(), limitSec:720, timer:null };
-  mock.timer=setInterval(()=>{ if(!mock) return; const rem=mock.limitSec-Math.floor((Date.now()-mock.start)/1000);
-    if(rem<=0){ finishMock(); } else if(view==='quiz'){ updateMockBanner(); } },1000);
-  switchTo('quiz');
-}
-function updateMockBanner(){ if(!mock) return; const rem=Math.max(0,mock.limitSec-Math.floor((Date.now()-mock.start)/1000));
-  $('weak-banner-txt').textContent=`🏁 模擬考 · 第 ${Math.min(mock.idx+1,mock.list.length)}/${mock.list.length} · ⏱ ${fmtTime(rem)}`; }
-function finishMock(){
-  const m=mock; if(!m) return; clearInterval(m.timer); mock=null;
-  const total=m.list.length, correct=m.correct, pct=Math.round(correct/total*100), pass=correct/total>=0.6;
-  const used=Math.min(m.limitSec, Math.floor((Date.now()-m.start)/1000));
-  save(); renderStats(); locked=true;
-  $('weak-banner').classList.remove('show');
-  const prompt=$('q-prompt'); prompt.classList.remove('q-latin','q-sentence','q-reading','q-listen'); $('q-stamp').classList.remove('show');
-  $('q-ask').textContent= pass?'模擬考 合格！':'模擬考 結果'; $('q-main').textContent= pass?'🎊':'📋'; $('q-msg').textContent='';
-  let rows=''; for(const s of ['文字・語彙','文法','讀解','聽解']){ const d=m.perSec[s]; if(d) rows+=`<div style="display:flex;justify-content:space-between;padding:5px 2px;border-bottom:1px solid var(--line)"><span>${s}</span><b>${d.c}/${d.t}</b></div>`; }
-  $('q-opts').innerHTML=`<div class="test-result" style="grid-column:1/-1">
-    <div class="tr-score" style="color:${pass?'var(--good)':'var(--bad)'}">${correct} / ${total}（${pct}%）</div>
-    <div class="tr-sub">${pass?'達到 60% 合格標準 👏':'還沒到 60%，再多練幾回！'} ・ 用時 ${fmtTime(used)}</div>
-    <div style="text-align:left;max-width:280px;margin:14px auto 0;font-size:14px">${rows}</div>
-    <div class="tr-actions" id="tr-actions"></div></div>`;
-  const act=$('tr-actions'); const mk=(cls,t,fn)=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=t;b.onclick=fn;act.appendChild(b);};
-  const wrongs=m.wrong.slice();
-  if(wrongs.length){
-    mk('solid','🎯 複習錯題（'+wrongs.length+'）',()=>{ quizOverride=wrongs; streak=0;
-      $('weak-banner-txt').textContent='🎯 模擬考錯題複習 · '+wrongs.length+' 題'; $('weak-banner').classList.add('show');
-      switchTo('quiz'); newQuestion(); });
-    mk('line','再考一次',()=>startMock());
-  } else {
-    mk('solid','再考一次',()=>startMock());
-  }
-  mk('line','回總覽',()=>switchTo('home'));
-}
-function beginTest(key){
-  activeCat='vocab'; activeGroup=key; quizOverride=null;
-  test={ key, items:shuffle(itemsOf(key)), idx:0, correct:0 }; streak=0;
-}
-function startTest(key){ beginTest(key); switchTo('quiz'); }
-function newQuestion(){
-  const banner=$('weak-banner'); $('q-next').hidden=true;
-  if(mock){
-    if(mock.idx>=mock.list.length){ return finishMock(); }
-    banner.classList.add('show'); updateMockBanner(); $('weak-clear').textContent='結束';
-    locked=false; cur=mock.list[mock.idx].it; renderQuestionFor(cur); updateProg(); return;
-  }
-  // 「練習」分頁一律自由練習、不計課程進度；正式闖關測驗只由學習頁「開始測驗」啟動（設定 test）
-  if(test){
-    if(test.idx>=test.items.length){ return renderTestResult(); }
-    banner.classList.add('show');
-    $('weak-banner-txt').textContent=`📝 ${GROUPS[test.key].name} 測驗 · 第 ${test.idx+1}/${test.items.length} 題（需 80%）`;
-    $('weak-clear').textContent='結束測驗';
-    locked=false; cur=test.items[test.idx]; renderQuestionFor(cur); updateProg(); return;
-  }
-  if(quizOverride&&quizOverride.length){ banner.classList.add('show'); $('weak-clear').textContent='回一般模式'; }
-  else banner.classList.remove('show');
-  const p=quizPool(); if(p.length<2){ $('q-ask').textContent='這個範圍題目不足'; $('q-main').textContent='🙂'; $('q-opts').innerHTML=''; return; }
-  locked=false; cur=p[Math.random()*p.length|0]; renderQuestionFor(cur); updateProg();
-}
-function renderQuestionFor(c){
-  const prompt=$('q-prompt'); prompt.classList.remove('q-latin','q-sentence','q-reading','q-listen'); $('q-stamp').classList.remove('show');
-  $('q-msg').textContent=''; $('q-msg').style.color='';
-  let correct, optJP, options=null;
-  if(c.type==='kana'){
-    mode=Math.random()<0.5?'k2r':'r2k';
-    if(mode==='k2r'){ $('q-ask').textContent='這個假名怎麼唸？'; $('q-main').textContent=c.front; correct=c.read; optJP=false; }
-    else { prompt.classList.add('q-latin'); $('q-ask').textContent='哪個是「'+c.read+'」？'; $('q-main').textContent=c.read; correct=c.front; optJP=true; }
-  } else if(c.type==='vocab'){
-    const ms=['w2m','m2w']; if(hasKanji(c.front)) ms.push('w2r');   // 有漢字才考「漢字読み」
-    mode=ms[Math.random()*ms.length|0];
-    if(mode==='w2m'){ $('q-ask').textContent='這個單字是什麼意思？'; $('q-main').textContent=c.front; correct=c.meaning; optJP=false; }
-    else if(mode==='m2w'){ prompt.classList.add('q-latin'); $('q-ask').textContent='「'+c.meaning+'」是哪個？'; $('q-main').textContent=c.meaning; correct=c.front; optJP=true; }
-    else { $('q-ask').textContent='「'+c.front+'」怎麼唸？'; $('q-main').textContent=c.front; correct=c.read; optJP=true; }
-  } else if(c.type==='grammar'){
-    mode='gram'; prompt.classList.add('q-sentence'); $('q-ask').textContent='填入正確的字（'+c.title+'）';
-    $('q-main').textContent=c.q; correct=c.a; optJP=true; options=c.opts.slice();
-  } else if(c.type==='exam'){ // 考題自帶四選項
-    mode='exam'; prompt.classList.add('q-sentence'); if(c.reading) prompt.classList.add('q-reading');
-    $('q-ask').textContent=c.ask; $('q-main').textContent=c.q; correct=c.a; optJP=true; options=c.opts.slice();
-  } else { // listen：語音出題，題目文字不顯示，用播放鍵聽
-    mode='listen'; prompt.classList.add('q-listen'); $('q-ask').textContent=c.ask;
-    $('q-main').innerHTML='<button class="listen-btn" id="listen-play">🔊 播放</button>';
-    correct=c.a; optJP=true; options=c.opts.slice();
-    const lp=$('listen-play'); if(lp) lp.onclick=(e)=>{ e.preventDefault(); say(c.audio); };
-    setTimeout(()=>say(c.audio), 350);
-  }
-  let list;
-  if(options){ list=shuffle(options); }
-  else {
-    const valOf=it=> (mode==='k2r'||mode==='w2r')?it.read : mode==='w2m'?it.meaning : it.front;
-    let bag=pool().filter(x=>x.type===c.type); if(bag.length<4) bag=Object.values(ALL).filter(x=>x.type===c.type);
-    if(mode==='r2k'||mode==='w2r') bag=bag.filter(x=> x.read!==c.read);
-    if(mode==='m2w') bag=bag.filter(x=> x.meaning!==c.meaning);
-    const set=new Set([correct]); bag=shuffle(bag);
-    for(const x of bag){ if(set.size>=4) break; set.add(valOf(x)); }
-    list=shuffle([...set]);
-  }
-  const box=$('q-opts'); box.innerHTML='';
-  list.forEach((v,idx)=>{
-    const b=document.createElement('button'); b.className='opt'; b.dataset.val=v;
-    b.innerHTML=(optJP?`<span class="oj">${v}</span>`:v)+`<span class="kbd">${idx+1}</span>`;
-    b.onclick=()=>answer(b,correct); box.appendChild(b);
-  });
-}
-function explainText(it){
-  if(it.type==='kana') return `「${it.front}」唸作 ${it.read}`;
-  if(it.type==='vocab') return `「${it.front}」（${it.read}）＝${it.meaning}`;
-  if(it.type==='grammar') return `正解：${it.a}${it.exp?'　'+it.exp:''}`;
-  if(it.type==='listen') return `正解：${it.a}　聽到：「${it.audio}」${it.exp?'　'+it.exp:''}`;
-  return `正解：${it.a}${it.exp?'　'+it.exp:''}`; // exam
-}
-function answer(btn,correct){
-  if(locked) return; locked=true;
-  const ok=btn.dataset.val===correct; const buttons=[...$('q-opts').children];
-  bumpStat(cur.id,!ok);
-  const expl=explainText(cur);
-  if(ok){
-    btn.classList.add('correct'); streak++; if(streak>P.best) P.best=streak;
-    const bonus=streak>=3?Math.min(streak,8):0; P.xp+=10+bonus; P.dailyCount++;
-    speakItem(cur); $('q-stamp').classList.add('show'); $('q-msg').style.color='var(--good)';
-    $('q-msg').textContent= mock? '✓ 答對！' : '✓ 答對！　'+expl;
-    if(P.dailyCount===GOAL) toast('🎉 達成今日目標！你超讚！');
-  } else {
-    btn.classList.add('wrong','shake'); streak=0;
-    buttons.forEach(b=>{ if(b.dataset.val===correct) b.classList.add('correct'); }); speakItem(cur);
-    $('q-msg').style.color='var(--bad)';
-    $('q-msg').textContent= mock? ('✗ '+expl) : ('✗ '+expl);
-  }
-  if(mock){ const cell=mock.list[mock.idx]; const ps=mock.perSec[cell.sec]||(mock.perSec[cell.sec]={c:0,t:0}); ps.t++; if(ok){mock.correct++;ps.c++;} else { mock.wrong.push(cell.it); } mock.idx++; }
-  else if(test){ if(ok) test.correct++; test.idx++; }
-  buttons.forEach(b=>b.disabled=true); save(); renderStats(); updateProg();
-  if(mock){ setTimeout(newQuestion, ok?700:1050); }        // 模擬考：計時、快速不中斷
-  else { const nb=$('q-next'); nb.hidden=false; nb.focus(); } // 練習/測驗：看講解，按「下一題」再繼續
-}
-function updateProg(){
-  if(mock){ $('q-combo').textContent=''; $('q-prog').style.width=Math.min(100,mock.idx/mock.list.length*100)+'%'; return; }
-  if(test){ $('q-combo').textContent=`答對 ${test.correct}`; $('q-prog').style.width=Math.min(100,test.idx/test.items.length*100)+'%'; return; }
-  $('q-combo').textContent= streak>1?('🔥 x'+streak):''; $('q-prog').style.width=Math.min(100,P.dailyCount/GOAL*100)+'%';
-}
-function renderTestResult(){
-  const total=test.items.length, correct=test.correct, pct=Math.round(correct/total*100), pass=correct/total>=0.8;
-  const key=test.key, a=vocabLessons(), next=a[a.indexOf(key)+1];
-  let newly=false;
-  if(pass&&!lessonPassed(key)){ P.passed[key]=true; newly=true; P.xp+=30; save(); renderStats(); }
-  $('weak-banner').classList.remove('show');
-  const prompt=$('q-prompt'); prompt.classList.remove('q-latin','q-sentence'); $('q-stamp').classList.remove('show');
-  $('q-ask').textContent= pass?'測驗通過！':'再接再厲'; $('q-main').textContent= pass?'🎉':'💪';
-  $('q-msg').textContent='';
-  const sub = pass
-    ? (newly ? (next?('通過！已解鎖「'+GROUPS[next].name+'」　+30 XP'):'太厲害了，你完成所有單字課程！　+30 XP') : '再次通過 👍')
-    : '答對 80% 才能過關，複習一下再挑戰！';
-  const box=$('q-opts'); box.innerHTML=`<div class="test-result" style="grid-column:1/-1">
-    <div class="tr-score" style="color:${pass?'var(--good)':'var(--bad)'}">${correct} / ${total}（${pct}%）</div>
-    <div class="tr-sub">${sub}</div><div class="tr-actions" id="tr-actions"></div></div>`;
-  const act=$('tr-actions');
-  const mk=(cls,txt,fn)=>{ const b=document.createElement('button'); b.className='btn '+cls; b.textContent=txt; b.onclick=fn; act.appendChild(b); };
-  if(pass&&next){ mk('solid','前往下一課 ▶',()=>{ test=null; activeGroup=next; renderPicker(); onGroupChange(); switchTo('learn'); }); mk('line','重測這課',()=>startTest(key)); }
-  else if(pass){ mk('solid','回總覽',()=>{ test=null; switchTo('home'); }); mk('line','重測這課',()=>startTest(key)); }
-  else { mk('solid','重測這課',()=>startTest(key)); mk('line','回去複習',()=>{ test=null; switchTo('learn'); }); }
-  if(pass&&newly) toast(next?('🔓 解鎖「'+GROUPS[next].name+'」！'):'🎉 完成所有單字課程！');
-}
-$('weak-clear').onclick=()=>{ if(mock){ clearInterval(mock.timer); mock=null; $('weak-banner').classList.remove('show'); switchTo('home'); return; } if(test){ test=null; $('weak-banner').classList.remove('show'); switchTo('learn'); return; } quizOverride=null; $('weak-banner').classList.remove('show'); newQuestion(); };
-$('q-next').onclick=()=>{ $('q-next').hidden=true; newQuestion(); };
-document.addEventListener('keydown',e=>{
-  if(view!=='quiz') return;
-  if(!$('q-next').hidden && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); $('q-next').click(); return; }
-  if(locked) return; const n=parseInt(e.key,10);
-  if(n>=1&&n<=9){ const b=$('q-opts').children[n-1]; if(b&&b.classList.contains('opt')) b.click(); }
-});
-
-/* ===================== 弱點 ===================== */
-function renderWeak(){
-  const entries=Object.entries(P.stats).filter(([id,s])=>s.w>0&&ALL[id]).map(([id,s])=>({it:ALL[id],w:s.w,s:s.s})).sort((a,b)=> b.w-a.w||(b.w/b.s)-(a.w/a.s));
-  let totalS=0,totalW=0; for(const id in P.stats){ totalS+=P.stats[id].s; totalW+=P.stats[id].w; }
-  $('w-total').textContent=totalS; $('w-acc').textContent= totalS?Math.round((totalS-totalW)/totalS*100)+'%':'—'; $('w-count').textContent=entries.length;
-  const act=$('weak-actions'), list=$('weak-list'); act.innerHTML='';
-  if(!entries.length){ list.innerHTML='<div class="weak-empty">還沒有答錯的紀錄 👍<br>先去「測驗」練幾題，這裡會自動整理出你最常認錯的字。</div>'; return; }
-  const b1=document.createElement('button'); b1.className='btn solid'; b1.textContent='🎯 只練這些弱點（'+entries.length+'）';
-  b1.onclick=()=>{ quizOverride=entries.map(e=>e.it); streak=0; $('weak-banner-txt').textContent='🎯 弱點練習中 · 共 '+entries.length+' 項'; $('weak-banner').classList.add('show'); switchTo('quiz'); newQuestion(); };
-  const b2=document.createElement('button'); b2.className='btn line'; b2.textContent='清除紀錄';
-  b2.onclick=()=>{ if(confirm('確定清除所有答錯紀錄？')){ P.stats={}; save(); renderWeak(); renderLearn(); } };
-  act.appendChild(b1); act.appendChild(b2);
-  list.innerHTML='';
-  for(const e of entries){
-    const it=e.it; const row=document.createElement('div'); row.className='weak-item';
-    const front = it.type==='exam' ? it.a : it.front;
-    const sub = it.type==='grammar'? `<b>${it.read}</b> · ${it.q}`
-      : it.type==='vocab'? `<b>${it.read}</b> · ${it.meaning}`
-      : it.type==='exam'? `考題 · ${it.q.replace(/\n/g,' ').slice(0,22)}…`
-      : `唸作 <b>${it.read}</b>`;
-    row.innerHTML=`<span class="wf">${front}</span><span class="wr">${sub}</span><span class="wc">錯 ${e.w}/${e.s}</span>`;
-    row.onclick=()=>speakItem(it); list.appendChild(row);
-  }
-}
-
-/* ===================== 總覽 ===================== */
-function masteryOf(pred){ let done=0,total=0; for(const id in ALL){ if(pred(ALL[id])){ total++; const s=stat(id); if(s.s>0&&(s.s-s.w)>0) done++; } } return {done,total}; }
-function setBar(nId,fId,m){ $(nId).textContent=m.done+' / '+m.total; $(fId).style.width=(m.total? m.done/m.total*100:0)+'%'; }
-function renderHome(){
-  setBar('ov-kana-n','ov-kana-f', masteryOf(x=>x.type==='kana'));
-  setBar('ov-vocab-n','ov-vocab-f', masteryOf(x=>x.type==='vocab'));
-  setBar('ov-gram-n','ov-gram-f', masteryOf(x=>x.type==='grammar'));
-  setBar('ov-exam-n','ov-exam-f', masteryOf(x=>x.type==='exam'));
-  setBar('ov-listen-n','ov-listen-f', masteryOf(x=>x.type==='listen'));
-}
-
-/* ===================== 設定 ===================== */
-function renderSettings(){
-  document.querySelectorAll('#seg-theme button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.theme===P.theme));
-  document.querySelectorAll('#seg-sound button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.sound===(P.sound?'on':'off')));
-  $('set-xp').textContent=P.xp; $('set-best').textContent=P.best;
-  let tot=0; for(const id in P.stats) tot+=P.stats[id].s; $('set-answered').textContent=tot;
-  const ua=navigator.userAgent, isIOS=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document);
-  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  $('install-tip').innerHTML = standalone ? '✅ 你已經以 App 模式開啟，讚！'
-    : isIOS ? 'iPhone / iPad：請用 <b>Safari</b> 開啟本頁 → 點下方工具列的「<b>分享</b>」按鈕 → 選「<b>加入主畫面</b>」。'
-    : 'Android / 電腦版 Chrome：點瀏覽器選單（⋮）→「<b>安裝應用程式</b>」或「加到主畫面」。也可用上方按鈕（若有出現）。';
-}
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; const b=$('btn-install'); if(b) b.hidden=false; });
-$('btn-install').onclick=async ()=>{ if(!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; $('btn-install').hidden=true; };
-window.addEventListener('appinstalled', ()=>{ toast('🎉 已安裝到主畫面！'); });
-document.querySelectorAll('#seg-theme button').forEach(b=> b.onclick=()=>{ P.theme=b.dataset.theme; save(); applyTheme(); renderSettings(); });
-document.querySelectorAll('#seg-sound button').forEach(b=> b.onclick=()=>{ P.sound=b.dataset.sound==='on'; save(); renderSettings(); if(P.sound) say('こんにちは'); });
-$('btn-reset').onclick=()=>{ if(confirm('確定重置全部進度？XP、連勝、答錯紀錄與課程解鎖都會清空，無法復原。')){ const th=P.theme, sd=P.sound; localStorage.removeItem(KEY); P=load(); P.theme=th; P.sound=sd; save(); streak=0; quizOverride=null; test=null; activeCat='kana'; activeGroup='hs'; renderStats(); renderSettings(); renderPicker(); renderLearn(); toast('已重置，重新開始！'); } };
-
-/* ===================== 分頁 ===================== */
-function switchTo(v){
-  view=v;
-  if(v!=='quiz'){ if(test){ test=null; } if(mock){ clearInterval(mock.timer); mock=null; } $('weak-banner').classList.remove('show'); }
-  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x.dataset.view===v));
-  $('view-home').hidden=v!=='home'; $('view-learn').hidden=v!=='learn'; $('view-flash').hidden=v!=='flash';
-  $('view-quiz').hidden=v!=='quiz'; $('view-weak').hidden=v!=='weak'; $('view-settings').hidden=v!=='settings';
-  $('picker').hidden = !(v==='learn'||v==='flash'||v==='quiz') || !!mock;
-  if(v==='home') renderHome();
-  if(v==='learn') renderLearn();
-  if(v==='flash') resetFlash();
-  if(v==='quiz') newQuestion();
-  if(v==='weak') renderWeak();
-  if(v==='settings') renderSettings();
-}
-document.querySelectorAll('.tab').forEach(t=> t.onclick=()=>switchTo(t.dataset.view));
-document.querySelectorAll('[data-go]').forEach(b=> b.onclick=()=>switchTo(b.dataset.go));
-$('btn-mock').onclick=()=>startMock();
-
-/* ===================== 啟動 ===================== */
-applyTheme(); renderPicker(); renderStats(); renderLearn(); resetFlash(); newQuestion(); renderHome(); switchTo('home');
-</script>
-<script>
-/* PWA：註冊 Service Worker（需 https 或 localhost 才會成功；在沙箱環境會安靜略過） */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  });
-}
-</script>
+</head>
+<body>
+<main id="main" class="main"></main>
+<nav class="nav" aria-label="主選單"><div class="nav-in">
+  <button data-go="map"><span>🗺️</span>地圖</button>
+  <button data-go="book"><span>📒</span>集章冊</button>
+  <button data-go="weak"><span>🎯</span>弱點</button>
+  <button data-go="set"><span>⚙️</span>設定</button>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

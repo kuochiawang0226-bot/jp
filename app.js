@@ -752,7 +752,7 @@ function renderSettings(main){
    <div class="set-row"><span>發音</span><div class="seg" id="seg-sound"><button data-v="on">開</button><button data-v="off">關</button></div></div>
    <div class="set-block"><b>📲 加到手機主畫面</b><p>${standalone?'✅ 你已經以 App 模式開啟。':isIOS?'iPhone / iPad：用 <b>Safari</b> 開啟 → 點「分享」→「加入主畫面」。':'Android / 電腦 Chrome：瀏覽器選單（⋮）→「安裝應用程式」或「加到主畫面」。'}</p>${deferredPrompt?'<button class="btn solid" id="btn-install">安裝 App</button>':''}</div>
    <div class="set-block"><b>📚 內容來源與檢查</b><p>單字讀音、漢字振假名、假名拼音已用 JMdict／KANJIDIC2 辭典與自動拼音工具逐筆比對，並由獨立審查員再檢查一次。⭐ 標示的題目出自 JLPT 官方公開的 N5 問題集。</p></div>
-   <div class="set-block"><b>🗂️ 經典版</b><p>想用原本的分頁版介面，可以<a href="../">切換到經典版</a>。兩邊的進度是共用的。</p></div>
+   <div class="set-block"><b>🗂️ 經典版</b><p>想用原本的分頁版介面，可以<a href="classic/">切換到經典版</a>。兩邊的進度是共用的。</p></div>
    <div class="set-block danger"><b>重置進度</b><p>XP、印章、答錯紀錄、課程解鎖全部清空，無法復原。</p><button class="btn line" id="btn-reset">重置全部進度</button></div>`;
   main.appendChild(box);
   box.querySelectorAll('#seg-theme button').forEach(b=>{ b.setAttribute('aria-pressed',b.dataset.v===P.theme); b.onclick=()=>{ P.theme=b.dataset.v; save(); applyTheme(); render(); }; });

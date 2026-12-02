@@ -1,8 +1,12 @@
 /* かなクエスト Service Worker — 離線快取 */
-const CACHE = 'kanaquest-v2';
+const CACHE = 'kanaquest-v3';
 const ASSETS = [
   './',
   './index.html',
+  './data.js',
+  './content.js',
+  './app.js',
+  './classic/index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -26,7 +30,6 @@ self.addEventListener('activate', e => {
 // 快取優先，離線也能開；有網路時順便更新快取
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  if (new URL(e.request.url).pathname.includes('/v2/')) return; // 新版預覽不走舊快取
   e.respondWith(
     caches.match(e.request).then(cached => {
       const fresh = fetch(e.request).then(res => {
