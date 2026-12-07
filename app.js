@@ -142,8 +142,8 @@ function stampTrial(id){
     'st-read':()=>startQuiz({title:'短文試煉', items:shuffle([...itemsOf('exread'),...itemsOf('oread')]), kind:'trial', stampId:id}),
     'st-ls':()=>startQuiz({title:'情境聽力試煉', items:shuffle(LS_ITEMS), kind:'trial', stampId:id}),
     'st-li':()=>startQuiz({title:'應答試煉', items:sampleN([...itemsOf('liresp'),...itemsOf('lihear')],15), kind:'trial', stampId:id}),
-    'st-vocab':()=>startQuiz({title:'文字・語彙試煉', items:sampleN([...itemsOf('exyomi'),...itemsOf('exword'),...itemsOf('ov')],20), kind:'trial', stampId:id}),
-    'st-gram':()=>startQuiz({title:'文法試煉', items:sampleN([...itemsOf('exgram'),...itemsOf('og')],20), kind:'trial', stampId:id}),
+    'st-vocab':()=>startQuiz({title:'文字・語彙試煉', items:sampleN([...itemsOf('exyomi'),...itemsOf('exyomi2'),...itemsOf('exhyoki'),...itemsOf('exword'),...itemsOf('exword2'),...itemsOf('ov')],20), kind:'trial', stampId:id}),
+    'st-gram':()=>startQuiz({title:'文法試煉', items:sampleN([...itemsOf('exgram'),...itemsOf('exgram2'),...itemsOf('og')],20), kind:'trial', stampId:id}),
     'st-mock':()=>startMock(),
   };
   if(T[id]) return T[id]();
@@ -450,9 +450,11 @@ function zCastle(main){
   s1.appendChild(gameCard({art:'⭐', title:'官方・文法', desc:itemsOf('og').length+' 題', tag:'官方', onClick:()=>startQuiz({title:'官方・文法', items:shuffle(itemsOf('og'))})}));
   main.appendChild(s1);
   const s2=sec('✏️ 分科特訓');
-  s2.appendChild(gameCard({art:'🈶', title:'漢字讀音', desc:'畫線的漢字怎麼唸', tag:'練習', onClick:()=>startQuiz({title:'漢字讀音', items:sampleN(itemsOf('exyomi'),10)})}));
-  s2.appendChild(gameCard({art:'🔤', title:'語彙選詞', desc:'選出放進括號最適合的詞', tag:'練習', onClick:()=>startQuiz({title:'語彙選詞', items:sampleN(itemsOf('exword'),10)})}));
-  s2.appendChild(gameCard({art:'📐', title:'文法句子', desc:'句子文法四選一', tag:'練習', onClick:()=>startQuiz({title:'文法句子', items:sampleN(itemsOf('exgram'),10)})}));
+  const YP=[...itemsOf('exyomi'),...itemsOf('exyomi2')], WP=[...itemsOf('exword'),...itemsOf('exword2')], GP=[...itemsOf('exgram'),...itemsOf('exgram2')], HP=itemsOf('exhyoki');
+  s2.appendChild(gameCard({art:'🈶', title:'漢字讀音', desc:`看漢字選讀音（${YP.length} 題）`, tag:'問題1', onClick:()=>startQuiz({title:'漢字讀音', items:sampleN(YP,10)})}));
+  s2.appendChild(gameCard({art:'✍️', title:'表記', desc:`看假名選寫法（${HP.length} 題）`, tag:'問題2', onClick:()=>startQuiz({title:'表記', items:sampleN(HP,10)})}));
+  s2.appendChild(gameCard({art:'🔤', title:'語彙選詞', desc:`選出放進括號最適合的詞（${WP.length} 題）`, tag:'問題3', onClick:()=>startQuiz({title:'語彙選詞', items:sampleN(WP,10)})}));
+  s2.appendChild(gameCard({art:'📐', title:'文法句子', desc:`句子文法四選一（${GP.length} 題）`, tag:'文法', onClick:()=>startQuiz({title:'文法句子', items:sampleN(GP,10)})}));
   main.appendChild(s2);
   trialCards(main,'castle');
 }
@@ -521,7 +523,7 @@ function startQuiz({title,items,kind='practice',stampId=null,bag=null,threshold=
 }
 function buildMock(){
   const pick=[]; const add=(list,n,sec)=> sampleN(list,n).forEach(it=>pick.push({it,sec}));
-  add(itemsOf('exyomi'),5,'文字・語彙'); add(itemsOf('exword'),4,'文字・語彙'); add(itemsOf('exgram'),5,'文法');
+  add([...itemsOf('exyomi'),...itemsOf('exyomi2')],4,'文字・語彙'); add(itemsOf('exhyoki'),2,'文字・語彙'); add([...itemsOf('exword'),...itemsOf('exword2')],3,'文字・語彙'); add([...itemsOf('exgram'),...itemsOf('exgram2')],5,'文法');
   add([...itemsOf('exread'),...RD_ITEMS.rlife,...RD_ITEMS.rmsg],3,'讀解'); add(itemsOf('liresp'),2,'聽解'); add([...itemsOf('lihear'),...LS_ITEMS],2,'聽解');
   const out=[]; for(const s of ['文字・語彙','文法','讀解','聽解']) out.push(...shuffle(pick.filter(x=>x.sec===s)));
   return out;
