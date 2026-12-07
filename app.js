@@ -29,12 +29,14 @@ function load(){
   if(d.dailyDate!==today()){ d.dailyDate=today(); d.dailyCount=0; }
   d.dailyCount=d.dailyCount||0; d.stats=d.stats||{}; d.passed=d.passed||{}; d.stamps=d.stamps||{}; d.games=d.games||{};
   d.theme=d.theme||'auto'; d.sound=d.sound!==false;
+  d.mem=d.mem||{}; d.streak=d.streak||{n:0,last:''}; d.hist=d.hist||[];
   for(const k in d.passed){ if(d.passed[k] && GROUPS[k] && !d.stamps['st-'+k]) d.stamps['st-'+k]=today(); }
   return d;
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
 function stat(id){ return P.stats[id]||{s:0,w:0}; }
-function bumpStat(id,wrong){ const s=P.stats[id]||{s:0,w:0}; s.s++; if(wrong) s.w++; P.stats[id]=s; P.dailyCount++; if(P.dailyCount===GOAL) toast('🎉 達成今日目標 20 題！'); save(); }
+function touchStreak(){ const t=today(); if(P.streak.last===t) return; const y=new Date(Date.now()-864e5).toISOString().slice(0,10); P.streak.n= P.streak.last===y? P.streak.n+1 : 1; P.streak.last=t; }
+function bumpStat(id,wrong){ touchStreak(); const s=P.stats[id]||{s:0,w:0}; s.s++; if(wrong) s.w++; P.stats[id]=s; P.dailyCount++; if(P.dailyCount===GOAL) toast('🎉 達成今日目標 20 題！'); save(); }
 function markLevel(w){ return w>=4?3 : w>=2?2 : 1; }
 const GOAL=20;
 const RANKS=[[0,'新手旅人','🎒'],[150,'見習旅人','🗺️'],[400,'小鎮常客','🎫'],[800,'集章達人','🏮'],[1500,'忍者旅人','🥷'],[2600,'小鎮名人','🏯']];
@@ -47,7 +49,7 @@ function applyTheme(){ if(P.theme==='auto') document.documentElement.removeAttri
 let jaVoice=null;
 function pickVoice(){ const vs=speechSynthesis.getVoices(); jaVoice=vs.find(v=>/ja[-_]?JP/i.test(v.lang))||vs.find(v=>/^ja/i.test(v.lang))||null; }
 if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
-function utter(text,pitch){ const u=new SpeechSynthesisUtterance(text); u.lang='ja-JP'; if(jaVoice) u.voice=jaVoice; u.rate=.82; if(pitch) u.pitch=pitch; return u; }
+function utter(text,pitch){ const u=new SpeechSynthesisUtterance(text); u.lang='ja-JP'; if(jaVoice) u.voice=jaVoice; u.rate=P.slow?.55:.82; if(pitch) u.pitch=pitch; return u; }
 function say(text){ if(!P.sound || !('speechSynthesis' in window)) return; try{ speechSynthesis.cancel(); speechSynthesis.speak(utter(text)); }catch(e){} }
 const PITCH={'女':1.3,'男':.8,'客人':1.15,'店員':1,'老師':.9,'廣播':1};
 function sayLines(lines){ if(!P.sound || !('speechSynthesis' in window)) return; try{ speechSynthesis.cancel(); lines.forEach(l=>speechSynthesis.speak(utter(l.t, PITCH[l.who]||1))); }catch(e){} }
@@ -146,14 +148,22 @@ function go(r){ if(location.hash!=='#'+r) location.hash=r; else render(); }
 window.addEventListener('hashchange', render);
 function leavePlay(){ if(S){ if(S.timer) clearInterval(S.timer); if(S.stop) S.stop(); } S=null; hideSheet(); if('speechSynthesis' in window) try{ speechSynthesis.cancel(); }catch(e){} }
 function render(){
-  const r=location.hash.slice(1)||'map';
+  const r=location.hash.slice(1)||'home';
   if(r!=='play' && S) leavePlay();
-  if(r==='play' && !S){ history.replaceState(null,'','#map'); return render(); }
+  if(r==='play' && !S){ history.replaceState(null,'','#home'); return render(); }
   const [a,b]=r.split('/');
-  const main=$('main'); main.innerHTML=''; main.className='main';
+  const main=$('main'); main.innerHTML=''; main.className='main'+(TABS.some(t=>t.id===a)?' tab':'');
   document.body.dataset.view=a; document.body.style.removeProperty('--zone');
-  hideSheet();
-  if(a==='map') renderMap(main);
+  hideSheet(); renderChrome(a,b);
+  if(a==='home') renderHome(main);
+  else if(a==='kana') renderKana(main);
+  else if(a==='vocab') renderVocab(main);
+  else if(a==='grammar') renderGrammar(main);
+  else if(a==='talk') renderTalk(main);
+  else if(a==='read') renderRead(main,b);
+  else if(a==='practice') renderPractice(main);
+  else if(a==='progress') renderProgress(main);
+  else if(a==='map') renderMap(main);
   else if(a==='z' && ZONE[b]) renderZone(main,b);
   else if(a==='shop') renderShop(main,b);
   else if(a==='catch') renderCatchLevels(main);
@@ -161,15 +171,16 @@ function render(){
   else if(a==='weak') renderWeak(main);
   else if(a==='set') renderSettings(main);
   else if(a==='play') renderPlay();
-  else { history.replaceState(null,'','#map'); return render(); }
+  else { history.replaceState(null,'','#home'); return render(); }
   if(a!=='play' && a!=='map') window.scrollTo(0,0);
 }
-function back(){ if(history.length>1) history.back(); else go('map'); }
+function back(){ if(history.length>1) history.back(); else go('home'); }
 
 /* ===================== 共用元件 ===================== */
 function topbar(title,backTo,extra=''){
   const t=h('div','topbar');
-  t.innerHTML=`<button class="pill home" aria-label="回小鎮">🏠 <span>小鎮</span></button><div class="tb-title">${title}</div>${extra}`;
+  const lb=(backTo||'map')==='map'?'🗺️ <span>小鎮</span>':'← <span>返回</span>';
+  t.innerHTML=`<button class="pill home" aria-label="返回">${lb}</button><div class="tb-title">${title}</div>${extra}`;
   t.querySelector('.home').onclick=()=>go(backTo||'map');
   return t;
 }
@@ -188,7 +199,7 @@ function renderMap(main){
   main.className='main mapview';
   const got=stampCount(), r=rank(P.xp);
   const hud=h('div','hud');
-  hud.innerHTML=`<button class="pill brand" data-go="set"><span class="logo">かな</span><span class="rk">${r[2]} ${r[1]}</span></button>
+  hud.innerHTML=`<button class="pill brand" data-go="home"><span class="logo">かな</span><span class="rk">${r[2]} ${r[1]}</span></button>
     <div class="hud-r"><button class="pill" data-go="book" aria-label="集章冊">🎫 <b>${got}</b><small>/${STAMPS.length}</small></button>
     <button class="pill" data-go="weak" aria-label="弱點複習">🎯</button>
     <button class="pill" id="hud-snd" aria-label="聲音">${P.sound?'🔊':'🔇'}</button></div>`;
@@ -252,7 +263,7 @@ function bindCamera(stage){
 function sheetIntro(){
   const sh=$('gsheet'); sh.className='gsheet';
   sh.innerHTML=`<div class="gs-head">${mascotSVG('happy',70)}<div><span class="who">飯糰君</span><p>歡迎來到<b>日語小鎮</b>！我是飯糰君🍙。<br>跟著路線逛 6 個地方、收集 ${STAMPS.length} 枚印章，N5 就準備好了！</p></div></div>
-   <div class="gs-btns"><button class="tbtn yellow" id="gs-tour">▶ 開始導覽</button><button class="tbtn white" id="gs-free">🗺️ 自己逛逛</button></div>`;
+   <div class="gs-btns"><button class="tbtn pink" id="gs-tour">▶ 開始導覽</button><button class="tbtn white" id="gs-free">🗺️ 自己逛逛</button></div>`;
   $('gs-tour').onclick=()=>{ introSeen=true; openTour(0); };
   $('gs-free').onclick=()=>{ introSeen=true; sheetNext(); camOverview(); };
   camShow(sh);
@@ -260,8 +271,8 @@ function sheetIntro(){
 function sheetNext(){
   tourIdx=-1; const sh=$('gsheet'); if(!sh) return; sh.className='gsheet mini';
   const nx=nextStamp(), z=nx&&ZONE[nx.zone];
-  sh.innerHTML= nx? `<div class="gs-mini">${mascotSVG('idle',48)}<div class="gm-t"><small>下一站</small><b>${z.icon} ${z.name}・${nx.name}</b></div><button class="tbtn yellow sm" id="gs-go">出發 ▶</button></div>`
-    : `<div class="gs-mini">${mascotSVG('happy',48)}<div class="gm-t"><small>旅程完成</small><b>🎊 全部印章都集滿了！</b></div><button class="tbtn yellow sm" id="gs-go">模擬考</button></div>`;
+  sh.innerHTML= nx? `<div class="gs-mini">${mascotSVG('idle',48)}<div class="gm-t"><small>下一站</small><b>${z.icon} ${z.name}・${nx.name}</b></div><button class="tbtn pink sm" id="gs-go">出發 ▶</button></div>`
+    : `<div class="gs-mini">${mascotSVG('happy',48)}<div class="gm-t"><small>旅程完成</small><b>🎊 全部印章都集滿了！</b></div><button class="tbtn pink sm" id="gs-go">模擬考</button></div>`;
   $('gs-go').onclick=()=>{ if(!nx) return startMock(); openTour(ZONES.findIndex(x=>x.id===nx.zone)); };
   camShow(sh);
 }
@@ -270,7 +281,7 @@ function openTour(i,anim=true){
   const sh=$('gsheet'); sh.className='gsheet tour';
   sh.innerHTML=`<button class="gs-x" aria-label="收起">▾</button>
     <div class="gs-head">${mascotSVG(g===t?'happy':'idle',64)}<div><span class="who">飯糰君</span><div class="gs-zone"><span class="ztag">第 ${i+1} 站</span><b>${z.icon} ${z.name}</b><span class="zst">${g}/${t} 章</span></div><p>${z.tip}</p></div></div>
-    <div class="gs-btns three"><button class="tbtn white" id="gs-prev" ${i===0?'disabled':''}>◀ 上一站</button><button class="tbtn yellow" id="gs-play">開始玩 →</button><button class="tbtn white" id="gs-next" ${i===ZONES.length-1?'disabled':''}>下一站 ▶</button></div>
+    <div class="gs-btns three"><button class="tbtn white" id="gs-prev" ${i===0?'disabled':''}>◀ 上一站</button><button class="tbtn pink" id="gs-play">開始玩 →</button><button class="tbtn white" id="gs-next" ${i===ZONES.length-1?'disabled':''}>下一站 ▶</button></div>
     <div class="gs-dots">${ZONES.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`;
   sh.querySelector('.gs-x').onclick=()=>{ sheetNext(); camOverview(); };
   $('gs-prev').onclick=()=>openTour(i-1); $('gs-next').onclick=()=>openTour(i+1);
@@ -479,21 +490,22 @@ function resultCard({correct,total,kind,stampId,threshold,retry,wrongItems,extra
   const act=c.querySelector('.r-actions');
   const mk=(cls,t,fn)=>{ const b=h('button','tbtn '+cls,t); b.onclick=()=>{ sfx.pop(); fn(); }; act.appendChild(b); };
   if(newly && stampId.startsWith('st-les')){ const i=VLES.indexOf(stampId.slice(3)), nx=VLES[i+1];
-    if(nx){ toast('🔓 '+RP_SCENES[nx].shop.replace(/^\S+\s/,'')+' 開門了！'); mk('yellow','前往下一間店 ▶',()=>{ leavePlay(); history.replaceState(null,'','#shop/'+nx); render(); }); } }
-  if(primary) mk('yellow',primary.label,primary.fn);
+    if(nx){ toast('🔓 '+RP_SCENES[nx].shop.replace(/^\S+\s/,'')+' 開門了！'); mk('pink','前往下一間店 ▶',()=>{ leavePlay(); history.replaceState(null,'','#shop/'+nx); render(); }); } }
+  if(primary) mk('pink',primary.label,primary.fn);
+  if(kind!=='game'){ P.hist.push({d:today(),t:S.title,c:correct,n:total}); if(P.hist.length>15) P.hist.shift(); }
   if(pass){ sfx.win(); if(newly){ setTimeout(sfx.stamp,350); confetti(); if(!stampId.startsWith('st-les')) toast('🔴 獲得印章「'+st.name+'」！'); } else if(kind==='game') confetti(30); }
   else if(graded) sfx.ng();
-  if(wrongItems&&wrongItems.length) mk(newly?'white':'yellow','🎯 複習錯題（'+wrongItems.length+'）',()=>startQuiz({title:'錯題複習', items:wrongItems}));
+  if(wrongItems&&wrongItems.length) mk(newly?'white':'pink','🎯 複習錯題（'+wrongItems.length+'）',()=>startQuiz({title:'錯題複習', items:wrongItems}));
   if(retry) mk('white', graded?'再挑戰一次':'再來一組', retry);
   mk('white','返回',()=>back());
   body.appendChild(c); setProg(1,1,''); save();
 }
 
 /* ---- 四選一題 ---- */
-function startQuiz({title,items,kind='practice',stampId=null,bag=null,threshold=0.8,secs=null}){
+function startQuiz({title,items,kind='practice',stampId=null,bag=null,threshold=0.8,secs=null,mode=null}){
   if(S&&S.timer) clearInterval(S.timer);
-  S={type:'quiz', title, items, idx:0, correct:0, kind, stampId, bag, threshold, secs, wrong:[], perSec:{}, streak:0, locked:false};
-  const again={title,items,kind,stampId,bag,threshold,secs};
+  S={type:'quiz', title, items, idx:0, correct:0, kind, stampId, bag, threshold, secs, wrong:[], perSec:{}, streak:0, locked:false, force:mode};
+  const again={title,items,kind,stampId,bag,threshold,secs,mode};
   S.retry=()=> stampId? stampTrial(stampId) : startQuiz(Object.assign({}, again, {items: bag&&items.length<bag.length? sampleN(bag,items.length) : shuffle(items)}));
   openPlay();
 }
@@ -523,10 +535,10 @@ function qNext(){
   const meta=S.kind==='mock'?`<span class="q-sec">${S.secs[S.idx]}</span>`: S.kind==='trial'?`<span class="q-sec trial">試煉・需 ${Math.round(S.threshold*100)}%</span>`:'';
   let ask, main='', cls='', correct, opts, jp=true;
   if(c.type==='kana'){
-    if(Math.random()<.5){ ask='這個假名怎麼唸？'; main=c.front; cls='big'; correct=c.read; jp=false; S.mode='k2r'; }
+    if(S.force? S.force==='k2r' : Math.random()<.5){ ask='這個假名怎麼唸？'; main=c.front; cls='big'; correct=c.read; jp=false; S.mode='k2r'; }
     else { ask=`哪個是「${c.read}」？`; main=c.read; cls='big latin'; correct=c.front; S.mode='r2k'; }
   } else if(c.type==='vocab'){
-    const ms=['w2m','m2w']; if(hasKanji(c.front)) ms.push('w2r'); S.mode=ms[Math.random()*ms.length|0];
+    const ms=['w2m','m2w']; if(hasKanji(c.front)) ms.push('w2r'); S.mode= S.force&&(S.force!=='w2r'||hasKanji(c.front))? S.force : ms[Math.random()*ms.length|0];
     if(S.mode==='w2m'){ ask='這個單字是什麼意思？'; main=c.front; cls='big'; correct=c.meaning; jp=false; }
     else if(S.mode==='m2w'){ ask=`「${c.meaning}」的日文是哪個？`; main=c.meaning; cls='big latin'; correct=c.front; }
     else { ask=`「${c.front}」怎麼唸？`; main=c.front; cls='big'; correct=c.read; }
@@ -768,7 +780,7 @@ function fRender(){
 
 /* ===================== 集章冊 ===================== */
 function renderBook(main){
-  main.appendChild(topbar('集章冊','map'));
+  main.appendChild(topbar('集章冊','progress'));
   const got=stampCount();
   main.appendChild(h('div','bookhead',`${mascotSVG(got?'happy':'idle',70)}<div><h2>已蓋 <b>${got}</b> / ${STAMPS.length} 枚</h2><div class="bar"><i style="width:${got/STAMPS.length*100}%"></i></div><p>點空白的格子，直接去挑戰！</p></div>`));
   ZONES.forEach(z=>{
@@ -785,14 +797,14 @@ function renderBook(main){
 /* ===================== 弱點 ===================== */
 const QUIZ_TYPES=new Set(['kana','vocab','grammar','exam','listen']);
 function renderWeak(main){
-  main.appendChild(topbar('弱點複習','map'));
+  main.appendChild(topbar('弱點複習','progress'));
   const entries=Object.entries(P.stats).filter(([id,s])=>s.w>0&&ALL[id]).map(([id,s])=>({it:ALL[id],w:s.w,s:s.s})).sort((a,b)=>b.w-a.w||(b.w/b.s)-(a.w/a.s));
   let tS=0,tW=0; for(const id in P.stats){ tS+=P.stats[id].s; tW+=P.stats[id].w; }
   main.appendChild(h('div','kpis',`<div><b>${tS}</b><small>總作答</small></div><div><b>${tS?Math.round((tS-tW)/tS*100)+'%':'—'}</b><small>正確率</small></div><div><b>${entries.length}</b><small>弱點項目</small></div>`));
   if(!entries.length){ main.insertAdjacentHTML('beforeend', guideBubble('還沒有答錯的紀錄 👍 到小鎮各站玩一玩，這裡會自動整理出你最常錯的地方。','happy')); return; }
   const act=h('div','row-btns');
   const qz=entries.filter(e=>QUIZ_TYPES.has(e.it.type)).map(e=>e.it), sb=entries.filter(e=>e.it.type==='sb').map(e=>e.it);
-  if(qz.length){ const b=h('button','tbtn yellow','🎯 練這些弱點（'+Math.min(qz.length,20)+'）'); b.onclick=()=>startQuiz({title:'弱點複習', items:qz.slice(0,20)}); act.appendChild(b); }
+  if(qz.length){ const b=h('button','tbtn pink','🎯 練這些弱點（'+Math.min(qz.length,20)+'）'); b.onclick=()=>startQuiz({title:'弱點複習', items:qz.slice(0,20)}); act.appendChild(b); }
   if(sb.length){ const b=h('button','tbtn white','🚃 組句錯題（'+sb.length+'）'); b.onclick=()=>startSB(sb,{title:'組句錯題'}); act.appendChild(b); }
   const clr=h('button','tbtn white','清除紀錄'); clr.onclick=()=>{ if(confirm('確定清除所有答錯紀錄？')){ P.stats={}; save(); render(); } }; act.appendChild(clr);
   main.appendChild(act);
@@ -811,7 +823,7 @@ function renderWeak(main){
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; });
 function renderSettings(main){
-  main.appendChild(topbar('設定','map'));
+  main.appendChild(topbar('設定','progress'));
   const r=rank(P.xp), nr=nextRank(P.xp); let tot=0; for(const id in P.stats) tot+=P.stats[id].s;
   const ua=navigator.userAgent, isIOS=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document);
   const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -819,7 +831,7 @@ function renderSettings(main){
   const box=h('div','settings');
   box.innerHTML=`<div class="set-row"><span>外觀</span><div class="seg" id="seg-theme"><button data-v="auto">自動</button><button data-v="light">淺色</button><button data-v="dark">深色</button></div></div>
    <div class="set-row"><span>聲音・發音</span><div class="seg" id="seg-sound"><button data-v="on">開</button><button data-v="off">關</button></div></div>
-   <div class="set-block"><b>📲 加到手機主畫面</b><p>${standalone?'✅ 你已經以 App 模式開啟。':isIOS?'iPhone / iPad：用 <b>Safari</b> 開啟 → 點「分享」→「加入主畫面」。':'Android / 電腦 Chrome：瀏覽器選單（⋮）→「安裝應用程式」或「加到主畫面」。'}</p>${deferredPrompt?'<button class="tbtn yellow" id="btn-install">安裝 App</button>':''}</div>
+   <div class="set-block"><b>📲 加到手機主畫面</b><p>${standalone?'✅ 你已經以 App 模式開啟。':isIOS?'iPhone / iPad：用 <b>Safari</b> 開啟 → 點「分享」→「加入主畫面」。':'Android / 電腦 Chrome：瀏覽器選單（⋮）→「安裝應用程式」或「加到主畫面」。'}</p>${deferredPrompt?'<button class="tbtn pink" id="btn-install">安裝 App</button>':''}</div>
    <div class="set-block"><b>📚 內容來源與檢查</b><p>單字讀音、漢字振假名、假名拼音已用 JMdict／KANJIDIC2 辭典與自動拼音工具逐筆比對，所有題目再經獨立審查員「盲測作答＋稽核」兩輪交叉檢查。⭐ 標示的題目出自 JLPT 官方公開的 N5 問題集。</p></div>
    <div class="set-block"><b>🗂️ 經典版</b><p>想用原本的分頁版介面，可以<a href="classic/">切換到經典版</a>。兩邊的進度是共用的。</p></div>
    <div class="set-block danger"><b>重置進度</b><p>XP、印章、遊戲關卡、答錯紀錄、課程解鎖全部清空，無法復原。</p><button class="tbtn white" id="btn-reset">重置全部進度</button></div>`;
@@ -827,7 +839,7 @@ function renderSettings(main){
   box.querySelectorAll('#seg-theme button').forEach(b=>{ b.setAttribute('aria-pressed',b.dataset.v===P.theme); b.onclick=()=>{ P.theme=b.dataset.v; save(); applyTheme(); render(); }; });
   box.querySelectorAll('#seg-sound button').forEach(b=>{ b.setAttribute('aria-pressed',b.dataset.v===(P.sound?'on':'off')); b.onclick=()=>{ P.sound=b.dataset.v==='on'; save(); render(); if(P.sound) say('こんにちは'); }; });
   const ib=box.querySelector('#btn-install'); if(ib) ib.onclick=async()=>{ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; render(); };
-  box.querySelector('#btn-reset').onclick=()=>{ if(confirm('確定重置全部進度？')){ const th=P.theme, sd=P.sound; localStorage.removeItem(KEY); P=load(); P.theme=th; P.sound=sd; save(); introSeen=false; tourIdx=-1; toast('已重置，重新出發！'); go('map'); } };
+  box.querySelector('#btn-reset').onclick=()=>{ if(confirm('確定重置全部進度？')){ const th=P.theme, sd=P.sound; localStorage.removeItem(KEY); P=load(); P.theme=th; P.sound=sd; save(); introSeen=false; tourIdx=-1; toast('已重置，重新出發！'); go('home'); } };
 }
 
 /* ===================== 啟動 ===================== */
@@ -837,5 +849,5 @@ document.addEventListener('keydown',e=>{
   if(!S||S.type!=='quiz') return;
   const n=parseInt(e.key,10); if(n>=1&&n<=4){ const b=document.querySelectorAll('.opts .opt')[n-1]; if(b&&!b.disabled) b.click(); }
 });
-window.addEventListener('DOMContentLoaded',()=>{ applyTheme(); save(); render(); });
+window.addEventListener('DOMContentLoaded',()=>{ applyTheme(); applyPrefs(); save(); const av=$('av2'); if(av) av.innerHTML=mascotSVG('happy',38); render(); });
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }

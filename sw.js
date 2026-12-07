@@ -1,11 +1,12 @@
 /* かなクエスト Service Worker — 離線快取 */
-const CACHE = 'kanaquest-v4';
+const CACHE = 'kanaquest-v5';
 const ASSETS = [
   './',
   './index.html',
   './data.js',
   './content.js',
   './art.js',
+  './tabs.js',
   './app.js',
   './games.js',
   './classic/index.html',
