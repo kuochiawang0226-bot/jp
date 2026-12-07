@@ -181,15 +181,16 @@ function drawFlash(box,list){
 /* ===================== 文法 ===================== */
 let gramCat='all';
 function renderGrammar(main){
-  main.appendChild(pageHead('文法句型','N5 必考的助詞與句型。每條都有說明、例句和練習題。'));
+  const GK=Object.keys(GROUPS).filter(k=>GROUPS[k].type==='grammar'), nPts=GK.reduce((a,k)=>a+GROUPS[k].points.length,0);
+  main.appendChild(pageHead('文法句型',`N5 必考的助詞與句型，共 ${nPts} 條。每條都有說明、例句和練習題。`));
   const top=h('div','mini-tiles');
   [['🚃','句子電車','把字卡排成句子',()=>startSB(sampleN(SB_ITEMS.filter(x=>!x.official),8),{title:'句子電車'})],['⭐','官方排序題','官方 ★ 題改編',()=>startSB(shuffle(SB_ITEMS.filter(x=>x.official)),{title:'官方排序題'})],
-   ['🔤','助詞填空','10 題',()=>startQuiz({title:'助詞填空', items:sampleN(itemsOf('gpart'),10)})],['🔁','句型填空','8 題',()=>startQuiz({title:'句型填空', items:sampleN(itemsOf('gconj'),8)})]]
+   ['🔤','助詞填空','10 題',()=>startQuiz({title:'助詞填空', items:sampleN([...itemsOf('gpart'),...itemsOf('gpart2')],10)})],['🔁','句型填空','10 題',()=>startQuiz({title:'句型填空', items:sampleN([...itemsOf('gconj'),...itemsOf('gverb'),...itemsOf('gadj')],10)})]]
    .forEach(([i,n,d,f])=>{ const b=h('button','mt',`<span>${i}</span><b>${n}</b><small>${d}</small>`); b.onclick=()=>{ sfx.pop(); f(); }; top.appendChild(b); });
   main.appendChild(top);
-  main.appendChild(pills([['all','全部'],['gpart','助詞'],['gconj','句型・變化']],gramCat,v=>{ gramCat=v; render(); },'small'));
+  main.appendChild(pills([['all','全部'],...GK.map(k=>[k,{gpart:'助詞①',gconj:'基本句型'}[k]||GROUPS[k].name])],gramCat,v=>{ gramCat=v; render(); },'small'));
   main.appendChild(toggles(['hideKana','hideZh','slow']));
-  const keys=gramCat==='all'?['gpart','gconj']:[gramCat];
+  const keys=gramCat==='all'?GK:[gramCat];
   keys.forEach(k=>GROUPS[k].points.forEach(p=>{
     const wrong=p.qs.some((q,i)=>stat(p.id+'#'+i).w>0);
     const c=h('details','gcard3');
