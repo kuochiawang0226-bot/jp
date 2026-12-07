@@ -240,10 +240,10 @@ function renderTalk(main){
 
 /* ===================== 閱讀 ===================== */
 const READS=[
-  {id:'menu', lv:'生活', title:'きっさてん「さくら」のメニュー', zh:'咖啡店的菜單', mat:'menu', qs:()=>RD_ITEMS.rlife.filter(x=>x.mat==='menu')},
+  {id:'menu', lv:'生活', title:'きっさてん「さくら」の メニュー', zh:'「櫻花」咖啡店的菜單', mat:'menu', qs:()=>RD_ITEMS.rlife.filter(x=>x.mat==='menu')},
   {id:'pool', lv:'生活', title:'プールの おしらせ', zh:'游泳池的公告', mat:'pool', qs:()=>RD_ITEMS.rlife.filter(x=>x.mat==='pool')},
   {id:'bus', lv:'生活', title:'バスの じこくひょう', zh:'公車時刻表', mat:'bus', qs:()=>RD_ITEMS.rlife.filter(x=>x.mat==='bus')},
-  {id:'memo', lv:'生活', title:'リーさんへの メモ', zh:'給李同學的便條', mat:'memo', qs:()=>RD_ITEMS.rmsg.filter(x=>x.mat==='memo')},
+  {id:'memo', lv:'生活', title:'リーさんへの メモ', zh:'寫給李的便條', mat:'memo', qs:()=>RD_ITEMS.rmsg.filter(x=>x.mat==='memo')},
   {id:'msg', lv:'生活', title:'マリさんの メッセージ', zh:'瑪莉的訊息', mat:'msg', qs:()=>RD_ITEMS.rmsg.filter(x=>x.mat==='msg')},
   {id:'r1', lv:'短文', title:'わたしの あさ', zh:'我的早晨', text:()=>itemsOf('exread')[0].q.split('\n\n問：')[0], qs:()=>itemsOf('exread').slice(0,3)},
   {id:'r2', lv:'短文', title:'えいがの やくそく', zh:'看電影的約定', text:()=>itemsOf('exread')[3].q.split('\n\n問：')[0], qs:()=>itemsOf('exread').slice(3,6)},
