@@ -207,11 +207,13 @@ function renderGrammar(main){
 }
 
 /* ===================== 會話 ===================== */
-let talkSc='les1';
+let talkSc='t-food';
 function renderTalk(main){
-  main.appendChild(pageHead('生活會話','先聽整段對話，再到「實戰」親自回答店員。'));
-  const opts=[...VLES.map(k=>[k,RP_SCENES[k].shop]),['ls','📻 聽力情境']];
+  main.appendChild(pageHead('生活會話','先聽整段對話（每句都能單獨播放），再到「實戰」親自回答店員。'));
+  const opts=[...TALKS.map(t=>[t.id,t.icon+' '+t.topic+'・'+t.title]),...VLES.map(k=>[k,RP_SCENES[k].shop]),['ls','📻 聽力情境']];
   main.appendChild(pills(opts,talkSc,v=>{ talkSc=v; render(); },'scroll'));
+  const T=TALKS.find(t=>t.id===talkSc);
+  if(T) return renderDialog(main,T);
   if(talkSc==='ls'){
     main.appendChild(toggles(['hideZh','slow']));
     LS_ITEMS.forEach(it=>{
@@ -251,11 +253,17 @@ const READS=[
   {id:'o3', lv:'⭐官方', title:'まちがえました', zh:'我弄錯了', text:()=>itemsOf('oread')[2].q.split('\n\n問：')[0], qs:()=>itemsOf('oread').slice(2,4)},
 ];
 function renderRead(main,id){
-  if(id){ const r=READS.find(x=>x.id===id); if(r) return renderArticle(main,r); }
-  main.appendChild(pageHead('日語閱讀','先讀資料或短文，每句都可以點 ▶ 聽；讀完做下面的小題目。'));
+  if(id){ const A=ARTICLES.find(x=>x.id===id); if(A) return renderArticle2(main,A); const r=READS.find(x=>x.id===id); if(r) return renderArticle(main,r); }
+  main.appendChild(pageHead('日語閱讀','N5 程度的文章與生活資料。每段都能點 ▶ 聽、可切換假名和中文；讀完做閱讀測驗。'));
+  ARTICLES.forEach((a,i)=>{
+    const done=artQs(a).every(q=>stat(q.id).s>0);
+    const c=h('button','rcard',`<span class="rtop"><span class="no">No.${String(i+1).padStart(3,'0')}</span><span class="lvb">N5</span><span class="lvb soft">${a.tag}</span>${done?'<span class="rdone">✓ 讀過</span>':''}</span><b class="rt">${a.title}</b><span class="rz">${a.zh}</span><span class="rm">${a.desc}</span><span class="rm">📝 ${a.paras.length} 段・❓ ${a.qs.length} 題</span>`);
+    c.onclick=()=>{ sfx.pop(); go('read/'+a.id); }; main.appendChild(c);
+  });
+  main.appendChild(h('h2','subh','📋 生活資料・短文・官方讀解'));
   READS.forEach((r,i)=>{
     const done=r.qs().every(q=>stat(q.id).s>0);
-    const c=h('button','rcard',`<span class="rtop"><span class="no">No.${String(i+1).padStart(3,'0')}</span><span class="lvb">${r.lv}</span>${done?'<span class="rdone">✓ 讀過</span>':''}</span><b class="rt">${r.title}</b><span class="rz">${r.zh}</span><span class="rm">❓ ${r.qs().length} 題</span>`);
+    const c=h('button','rcard',`<span class="rtop"><span class="no">No.${String(ARTICLES.length+i+1).padStart(3,'0')}</span><span class="lvb">${r.lv}</span>${done?'<span class="rdone">✓ 讀過</span>':''}</span><b class="rt">${r.title}</b><span class="rz">${r.zh}</span><span class="rm">❓ ${r.qs().length} 題</span>`);
     c.onclick=()=>{ sfx.pop(); go('read/'+r.id); }; main.appendChild(c);
   });
   trialCards(main,'library');
@@ -332,4 +340,52 @@ function renderProgress(main){
   [['📒','集章冊',`${stampCount()}/${STAMPS.length} 枚`,'book'],['🎯','弱點複習','常錯的字和題目','weak'],['⚙️','設定','外觀・聲音・重置','set'],['🗺️','小鎮冒險','回到地圖','map']]
     .forEach(([i,n,d,r])=>{ const b=h('button','mt',`<span>${i}</span><b>${n}</b><small>${d}</small>`); b.onclick=()=>go(r); links.appendChild(b); });
   main.appendChild(links);
+}
+
+/* ---- 完整情境對話 ---- */
+function renderDialog(main,T){
+  main.appendChild(toggles(['hideKana','hideZh','slow']));
+  const c=h('section','card dlg');
+  c.innerHTML=`<div class="dlg-h"><span class="dh-i">${T.icon}</span><b>${T.topic}・${T.title}</b><span class="lvb soft">${T.place}</span></div>
+    <div class="wchips">${T.words.map(w=>`<span class="wchip"><b>${w[0]}</b><small class="kana-line">${w[1]}</small><em class="zh">${w[2]}</em></span>`).join('')}</div>`;
+  const left=T.lines[0].who;
+  const pitch=who=> who===left? 1 : 1.25;
+  const all=h('button','tbtn pink sm','▶ 播放整段');
+  all.onclick=()=>{ if(!P.sound||!('speechSynthesis' in window)) return; try{ speechSynthesis.cancel(); T.lines.forEach(l=>speechSynthesis.speak(utter(l.r||l.t,pitch(l.who)))); }catch(e){} };
+  c.appendChild(all);
+  T.lines.forEach(l=>{
+    const r=h('div','line '+(l.who===left?'l':'r'),`<span class="spk">${l.who}</span><div class="lb"><div class="lj">${l.t}</div>${l.r?`<div class="lr kana-line">${l.r}</div>`:''}<div class="lz zh">${l.zh}</div></div>`);
+    r.querySelector('.lb').prepend(playBtn(l.r||l.t,'abs')); c.appendChild(r);
+  });
+  main.appendChild(c);
+}
+/* ---- N5 閱讀文章 ---- */
+const ART_ITEMS={};
+ARTICLES.forEach(a=>{ ART_ITEMS[a.id]=a.qs.map((q,i)=>({id:'a:'+a.id+':'+i, type:'exam', ask:'閱讀測驗：'+a.title, q:q.q, opts:q.opts, a:q.a, exp:q.exp})); ART_ITEMS[a.id].forEach(it=>{ ALL[it.id]=it; }); });
+function artQs(a){ return ART_ITEMS[a.id]; }
+function renderArticle2(main,a){
+  const back=h('button','tbtn white sm','← 文章列表'); back.onclick=()=>go('read'); main.appendChild(back);
+  main.appendChild(h('div','art-h',`<span class="lvb">N5・${a.tag}</span><h1>${a.title}</h1><p>${a.zh}</p><p class="fine">💡 ${a.desc}</p>`));
+  main.appendChild(toggles(['hideKana','hideZh','slow']));
+  const body=h('section','card article');
+  const all=h('button','tbtn pink sm','▶ 朗讀全文'); all.onclick=()=>sayLines(a.paras.map(p=>({who:'',t:p.r}))); body.appendChild(all);
+  a.paras.forEach(p=>{ const d=h('div','para',`<div class="pj">${p.t}</div><div class="pr kana-line">${p.r}</div><div class="pz zh">${p.zh}</div>`); d.prepend(playBtn(p.r,'abs')); body.appendChild(d); });
+  main.appendChild(body);
+  main.appendChild(h('section','card',`<h2>📌 重點單字</h2><div class="wchips">${a.words.map(w=>`<span class="wchip"><b>${w[0]}</b><small class="kana-line">${w[1]}</small><em class="zh">${w[2]}</em></span>`).join('')}</div>`));
+  main.appendChild(quizBox(artQs(a)));
+}
+function quizBox(qs){
+  const qbox=h('section','card rq'); qbox.innerHTML=`<h2>❓ 閱讀測驗（${qs.length} 題）</h2>`;
+  qs.forEach((q,qi)=>{
+    const d=h('div','rq1'); const qt=q.q.includes('\n\n問：')? q.q.split('\n\n問：')[1] : q.q;
+    d.innerHTML=`<p class="qq">${qi+1}. ${qt}</p>`;
+    const os=h('div','opts long');
+    shuffle(q.opts).forEach(o=>{ const b=h('button','opt',`<span class="oj">${o}</span>`); b.onclick=()=>{
+      if(os.dataset.done) return; os.dataset.done=1; const ok=o===q.a; bumpStat(q.id,!ok); ok?sfx.ok():sfx.ng();
+      [...os.children].forEach(x=>{ x.disabled=true; if(x.textContent===q.a) x.classList.add('correct'); }); if(!ok) b.classList.add('wrong','shake');
+      d.appendChild(h('div','rexp '+(ok?'ok':'ng'),(ok?'✓ 答對！':'✗ 正解：'+q.a)+(q.exp?'　'+q.exp:'')));
+    }; os.appendChild(b); });
+    d.appendChild(os); qbox.appendChild(d);
+  });
+  return qbox;
 }

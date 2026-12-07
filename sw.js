@@ -1,5 +1,5 @@
 /* かなクエスト Service Worker — 離線快取 */
-const CACHE = 'kanaquest-v7';
+const CACHE = 'kanaquest-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const ASSETS = [
   './content.js',
   './vocab2.js',
   './grammar2.js',
+  './talk2.js',
+  './read2.js',
   './art.js',
   './tabs.js',
   './app.js',
