@@ -90,7 +90,7 @@ const ZONES=[
   {id:'castle', icon:'🏯', name:'考場城堡', sub:'官方題・模擬考', color:'#dceaf5', tip:'最後一站！官方公開試題和計時模擬考，考過就拿到合格章。', desc:'官方題、模擬考'},
 ];
 const ZONE=Object.fromEntries(ZONES.map(z=>[z.id,z]));
-const VLES=Object.keys(GROUPS).filter(k=>GROUPS[k].type==='vocab');
+const VLES=Object.keys(GROUPS).filter(k=>GROUPS[k].type==='vocab' && RP_SCENES[k]);   // 商店街的 10 間店（第1～10課）
 function lessonUnlocked(k){ const i=VLES.indexOf(k); return i<=0 || !!P.stamps['st-'+VLES[i-1]] || !!P.passed[VLES[i-1]]; }
 const STAMPS=[
   {id:'st-hs', zone:'shrine', mark:'あ', name:'平假名', how:'平假名試煉 20 題，答對 80%'},

@@ -138,7 +138,7 @@ function cgEnd(win){
 const NETA=['🍣','🍤','🍙','🥟','🍡','🍥'];
 function startSushi(k){
   const pool=itemsOf(k);
-  S={type:'sushi', title:'迴轉壽司・'+RP_SCENES[k].shop.replace(/^\S+\s/,''), les:k, pool, queue:shuffle(pool), score:0, goal:10, lives:3, plates:[], kind:'game', idx:0, last:null, raf:0, target:null};
+  S={type:'sushi', title:'迴轉壽司・'+(RP_SCENES[k]? RP_SCENES[k].shop.replace(/^\S+\s/,'') : GROUPS[k].name), les:k, pool, queue:shuffle(pool), score:0, goal:10, lives:3, plates:[], kind:'game', idx:0, last:null, raf:0, target:null};
   S.retry=()=>startSushi(k);
   S.stop=()=>{ cancelAnimationFrame(S.raf); document.removeEventListener('visibilitychange',suVis); };
   openPlay();
@@ -219,7 +219,7 @@ function suEnd(win){
   setTimeout(()=>{ if(!S||S.type!=='sushi') return;
     resultCard({correct:S.score,total:S.goal,kind:'game',threshold:1,stars,retry:S.retry,
       title: win?'客人都吃飽了！':'今天先打烊…',
-      extra: win? `<div class="r-sub">記熟了嗎？去挑戰闖關測驗拿店章吧！</div>`:`<div class="r-sub">答錯的單字已加進弱點複習，再試一次！</div>`,
-      primary: win&&!P.stamps['st-'+k]? {label:'去闖關測驗 ▶', fn:()=>stampTrial('st-'+k)} : null});
+      extra: win? `<div class="r-sub">${RP_SCENES[k]?'記熟了嗎？去挑戰闖關測驗拿店章吧！':'記熟了嗎？去單字頁勾「記住」吧！'}</div>`:`<div class="r-sub">答錯的單字已加進弱點複習，再試一次！</div>`,
+      primary: win&&RP_SCENES[k]&&!P.stamps['st-'+k]? {label:'去闖關測驗 ▶', fn:()=>stampTrial('st-'+k)} : null});
   }, win?500:900);
 }

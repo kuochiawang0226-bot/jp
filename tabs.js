@@ -32,6 +32,7 @@ function pageHead(title,sub){ return h('div','phead',`<h1>${title}</h1>${sub?`<p
 function pills(items,cur,onPick,cls=''){
   const w=h('div','pills '+cls);
   items.forEach(([v,label])=>{ const b=h('button','',label); if(v===cur) b.classList.add('on'); b.onclick=()=>{ sfx.tick(); onPick(v); }; w.appendChild(b); });
+  if(cls.includes('scroll')) requestAnimationFrame(()=>{ const on=w.querySelector('.on'); if(on) w.scrollLeft=on.offsetLeft-w.clientWidth/2+on.offsetWidth/2; });
   return w;
 }
 function toggles(keys){
@@ -49,7 +50,8 @@ function splitSentences(t){ return t.replace(/\n+/g,'\n').split(/(?<=[。！？]
 /* ---- 統計 ---- */
 const KANA_KEYS=['hs','ks','hd','hy'];
 function kanaMastered(keys=KANA_KEYS){ let n=0,t=0; keys.forEach(k=>itemsOf(k).forEach(it=>{ t++; const s=stat(it.id); if(s.s-s.w>=2) n++; })); return {n,t}; }
-function vocabAll(){ return VLES.flatMap(k=>itemsOf(k).map(it=>Object.assign({les:k},it))); }
+const VALL=()=>Object.keys(GROUPS).filter(k=>GROUPS[k].type==='vocab');   // 全部 32 課
+function vocabAll(){ return VALL().flatMap(k=>itemsOf(k).map(it=>Object.assign({les:k},it))); }
 function memCount(list){ return list.filter(it=>P.mem[it.id]).length; }
 function statTiles(){
   const va=vocabAll(), km=kanaMastered();
@@ -85,7 +87,7 @@ function renderHome(main){
   adv.onclick=()=>{ sfx.pop(); go('map'); };
   main.appendChild(adv);
   const tiles=h('div','tiles');
-  const T=[['あ','五十音','平假名、片假名、濁音、拗音','kana','pink'],['語','N5 單字',`${vocabAll().length} 字・10 課・字卡模式`,'vocab','blue'],['文','文法句型','助詞、句型、句子電車','grammar','green'],
+  const T=[['あ','五十音','平假名、片假名、濁音、拗音','kana','pink'],['語','N5 單字',`${vocabAll().length} 字・${VALL().length} 課・字卡模式`,'vocab','blue'],['文','文法句型','助詞、句型、句子電車','grammar','green'],
     ['話','生活會話','店員對話、聽力情境','talk','yellow'],['読','日語閱讀','生活資料、短文、官方讀解','read','purple'],['試','練習・測驗','小遊戲、快問快答、模擬考','practice','mint'],['録','學習進度','記住的單字、印章、測驗紀錄、弱點','progress','peach wide']];
   T.forEach(([k,n,d,r,c])=>{ const b=h('button','tile '+c,`<span class="kc">${k}</span><span class="tx"><b>${n}</b><small>${d}</small></span>`); b.onclick=()=>{ sfx.pop(); go(r); }; tiles.appendChild(b); });
   main.appendChild(tiles);
@@ -118,15 +120,15 @@ function renderKana(main){
 
 /* ===================== 單字 ===================== */
 const VF={les:'all', pos:'all', q:'', mode:'list', i:0, flip:false};
-const POSN={n:'名詞',v:'動詞',i:'い形',na:'な形',adv:'副詞'};
+const POSN={n:'名詞',v:'動詞',i:'い形',na:'な形',adv:'副詞',etc:'其他',exp:'招呼語'};
 function vocabFiltered(){
   const q=VF.q.trim().toLowerCase();
   return vocabAll().filter(it=>(VF.les==='all'||it.les===VF.les) && (VF.pos==='all'||(VPOS[it.front]||'n')===VF.pos)
     && (!q || it.front.includes(q) || it.read.includes(q) || it.meaning.toLowerCase().includes(q)));
 }
 function renderVocab(main){
-  main.appendChild(pageHead('N5 單字','分 10 課，每課一個主題。勾「記住」會算進學習進度；到商店街可以玩迴轉壽司、考闖關測驗。'));
-  main.appendChild(pills([['all','全部'],...VLES.map((k,i)=>[k,`${i+1} ${GROUPS[k].name.replace(/^第\d+課\s*/,'')}`])],VF.les,v=>{ VF.les=v; VF.i=0; render(); },'scroll'));
+  main.appendChild(pageHead('N5 單字',`共 ${VALL().length} 課、${vocabAll().length} 個字，每課一個主題。勾「記住」會算進學習進度。`));
+  main.appendChild(pills([['all','全部'],...VALL().map((k,i)=>[k,`${i+1} ${GROUPS[k].name.replace(/^第\d+課\s*/,'')}`])],VF.les,v=>{ VF.les=v; VF.i=0; render(); },'scroll'));
   main.appendChild(pills([['all','全部'],...Object.entries(POSN)],VF.pos,v=>{ VF.pos=v; VF.i=0; render(); },'small'));
   const bar=h('div','vbar');
   bar.innerHTML=`<input class="search" type="search" placeholder="搜尋：日文、讀音或中文" value="${VF.q.replace(/"/g,'&quot;')}" aria-label="搜尋單字"><button class="tbtn white sm" id="vmode">${VF.mode==='list'?'🃏 字卡模式':'📋 列表模式'}</button>`;
@@ -136,7 +138,11 @@ function renderVocab(main){
   bar.querySelector('#vmode').onclick=()=>{ VF.mode=VF.mode==='list'?'flash':'list'; VF.i=0; VF.flip=false; render(); };
   const box=h('div',''); box.id='vbox'; main.appendChild(box);
   drawVocab();
-  if(VF.les!=='all' && lessonUnlocked(VF.les)){ const k=VF.les; const b=h('button','adv slim',`<span class="adv-art big-emoji">🍣</span><span class="adv-t"><small>${RP_SCENES[k].shop}</small><b>到店裡玩迴轉壽司、考闖關</b><em>通過闖關拿店章，下一課的店就會開門</em></span><span class="adv-seal">›</span>`); b.onclick=()=>go('shop/'+k); main.appendChild(b); }
+  if(VF.les!=='all'){ const k=VF.les, its=itemsOf(k);
+    if(RP_SCENES[k] && lessonUnlocked(k)){ const b=h('button','adv slim',`<span class="adv-art big-emoji">🍣</span><span class="adv-t"><small>${RP_SCENES[k].shop}</small><b>到店裡玩迴轉壽司、考闖關</b><em>通過闖關拿店章，下一課的店就會開門</em></span><span class="adv-seal">›</span>`); b.onclick=()=>go('shop/'+k); main.appendChild(b); }
+    else if(!RP_SCENES[k]){ const g=h('div','mini-tiles'); g.style.marginTop='14px';
+      [['🍣','迴轉壽司','這課的單字',()=>startSushi(k)],['✏️','小測驗',its.length+' 題',()=>startQuiz({title:GROUPS[k].name, items:shuffle(its), bag:its})]].forEach(([i,n,d,f])=>{ const b=h('button','mt',`<span>${i}</span><b>${n}</b><small>${d}</small>`); b.onclick=()=>{ sfx.pop(); f(); }; g.appendChild(b); });
+      main.appendChild(g); } }
 }
 function drawVocab(){
   const box=$('vbox'); if(!box) return; box.innerHTML='';
@@ -149,7 +155,7 @@ function drawVocab(){
   list.forEach(it=>{
     const w=stat(it.id).w, on=!!P.mem[it.id];
     const c=h('div','vc'+(on?' mem':''));
-    c.innerHTML=`${w>0?`<span class="mark" data-lv="${markLevel(w)}"></span>`:''}<div class="vw">${it.front}</div><div class="vr kana-line">${it.read}</div><div class="vm zh">${it.meaning}</div><span class="pos">${POSN[VPOS[it.front]||'n']}</span><label class="memck"><input type="checkbox" ${on?'checked':''}><span>記住</span></label>`;
+    c.innerHTML=`${w>0?`<span class="mark" data-lv="${markLevel(w)}"></span>`:''}<div class="vw">${it.front}</div>${it.front!==it.read?`<div class="vr kana-line">${it.read}</div>`:''}<div class="vm zh">${it.meaning}</div><span class="pos">${POSN[VPOS[it.front]||'n']}</span><label class="memck"><input type="checkbox" ${on?'checked':''}><span>記住</span></label>`;
     c.prepend(playBtn(it.read,'abs'));
     c.querySelector('input').onchange=e=>{ if(e.target.checked) P.mem[it.id]=1; else delete P.mem[it.id]; save(); c.classList.toggle('mem',e.target.checked); sfx.tick(); };
     grid.appendChild(c);
@@ -312,7 +318,7 @@ function renderProgress(main){
   const r=rank(P.xp), nr=nextRank(P.xp);
   main.appendChild(h('section','card rankc',`${mascotSVG('happy',64)}<div><b>${r[2]} ${r[1]}</b><p>${P.xp} XP${nr?`・再 ${nr[0]-P.xp} XP 升到「${nr[1]}」`:''}・今日 ${Math.min(P.dailyCount,GOAL)}/${GOAL} 題</p><div class="bar"><i style="width:${Math.min(100,P.dailyCount/GOAL*100)}%"></i></div></div>`));
   const v=h('section','card'); v.innerHTML='<h2>📚 單字記憶進度</h2>';
-  VLES.forEach((k,i)=>{ const its=itemsOf(k), m=memCount(its); v.insertAdjacentHTML('beforeend',`<div class="prow"><span>${i+1}. ${GROUPS[k].name.replace(/^第\d+課\s*/,'')}</span><div class="bar"><i style="width:${m/its.length*100}%"></i></div><em>${m}/${its.length}</em></div>`); });
+  VALL().forEach((k,i)=>{ const its=itemsOf(k), m=memCount(its); v.insertAdjacentHTML('beforeend',`<div class="prow"><span>${i+1}. ${GROUPS[k].name.replace(/^第\d+課\s*/,'')}</span><div class="bar"><i style="width:${m/its.length*100}%"></i></div><em>${m}/${its.length}</em></div>`); });
   main.appendChild(v);
   const kc=h('section','card'); kc.innerHTML='<h2>あ 假名掌握度</h2><p class="fine">同一個字答對 2 次以上算「掌握」</p>';
   [['hs','平假名'],['ks','片假名'],['hd','濁音・半濁音'],['hy','拗音']].forEach(([k,n])=>{ const m=kanaMastered([k]); kc.insertAdjacentHTML('beforeend',`<div class="prow"><span>${n}</span><div class="bar g"><i style="width:${m.n/m.t*100}%"></i></div><em>${m.n}/${m.t}</em></div>`); });
