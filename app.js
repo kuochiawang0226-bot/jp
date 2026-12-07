@@ -358,7 +358,7 @@ function kanaChart(key){
   });
   return box;
 }
-function kanaPairs(key){ return sampleN(itemsOf(key),6).map(it=>({id:it.id, a:`<span class="mj">${it.front}</span>`, b:`<span class="ml">${it.read}</span>`, speak:it.front})); }
+function kanaPairs(key){ return pickDistinct(itemsOf(key),6,'kana').map(it=>({id:it.id, a:`<span class="mj">${it.front}</span>`, b:`<span class="ml">${it.read}</span>`, speak:it.front})); }
 
 /* ---- 單字商店街 ---- */
 function zStreet(main){
@@ -386,7 +386,7 @@ function renderShop(main,k){
   const s0=sec('🎮 店內活動');
   s0.appendChild(gameCard({art:'🍣', title:'迴轉壽司', desc:'客人點什麼，就在輸送帶上抓對的單字盤！', tag:'推薦・單字', badge:best?('★'.repeat(best)):'', onClick:()=>startSushi(k)}));
   s0.appendChild(gameCard({art:'💬', title:'和店員對話：'+sc.title, desc:'用這課的日文回應店員（'+sc.steps.length+' 句）', tag:'會話', onClick:()=>startRP(k)}));
-  s0.appendChild(gameCard({art:'🃏', title:'單字翻牌', desc:'把單字和中文意思配成一對', tag:'記憶', onClick:()=>startMatch(()=>sampleN(items,6).map(it=>({id:it.id, a:`<span class="mw">${rubyHTML(it.front,it.read)}</span>`, b:`<span class="mm">${it.meaning}</span>`, speak:it.read})),{title:nm+' 翻牌'})}));
+  s0.appendChild(gameCard({art:'🃏', title:'單字翻牌', desc:'把單字和中文意思配成一對', tag:'記憶', onClick:()=>startMatch(()=>pickDistinct(items,6,'mean').map(it=>({id:it.id, a:`<span class="mw">${rubyHTML(it.front,it.read)}</span>`, b:`<span class="mm">${it.meaning}</span>`, speak:it.read})),{title:nm+' 翻牌'})}));
   s0.appendChild(gameCard({art:'🏁', title:'闖關測驗', desc:'全部 '+items.length+' 題，答對 80% 拿店章、開下一間店', tag:got?'已集章':'挑戰', seal:{on:got,mark:STAMP['st-'+k].mark}, onClick:()=>stampTrial('st-'+k)}));
   main.appendChild(s0);
   const s1=sec('📇 單字卡','假名小字是讀音，點 🔊 聽發音；左邊有色條的是答錯過的字。');
@@ -572,8 +572,10 @@ function qNext(){
   else {
     const valOf=it=> (S.mode==='k2r'||S.mode==='w2r')?it.read : S.mode==='w2m'?it.meaning : it.front;
     let bag=(S.bag||S.items).filter(x=>x.type===c.type); if(bag.length<4) bag=Object.values(ALL).filter(x=>x.type===c.type);
-    if(S.mode==='r2k'||S.mode==='w2r') bag=bag.filter(x=>x.read!==c.read);
-    if(S.mode==='m2w'||S.mode==='w2m') bag=bag.filter(x=>x.meaning!==c.meaning);
+    if(S.mode==='r2k') bag=bag.filter(x=>x.read!==c.read);
+    // 單字題：排除「也算對」的干擾項（JMdict 的其他讀音、中文意思相同或相近的詞）
+    if(c.type==='vocab'){ const md=S.mode==='w2r'?'read':'mean'; bag=bag.filter(x=>!vClash(c,x,md));
+      if(bag.length<3) bag=Object.values(ALL).filter(x=>x.type==='vocab' && !vClash(c,x,md)); }
     const set=new Set([correct]); for(const x of shuffle(bag)){ if(set.size>=4) break; set.add(valOf(x)); }
     list=shuffle([...set]);
   }

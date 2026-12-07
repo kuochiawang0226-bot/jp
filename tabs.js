@@ -314,7 +314,7 @@ function renderPractice(main){
   q.appendChild(grid); main.appendChild(q);
   const g=h('section','sec2'); g.innerHTML='<h2>🎮 小遊戲</h2>';
   const mg=h('div','mini-tiles');
-  [['🍙','接住假名','10 關',()=>go('catch')],['🍣','迴轉壽司','選一間店',()=>go('z/street')],['🚃','句子電車','組句',()=>startSB(sampleN(SB_ITEMS.filter(x=>!x.official),8),{title:'句子電車'})],['🃏','單字翻牌','記憶',()=>startMatch(()=>sampleN(vocabAll(),6).map(it=>({id:it.id, a:`<span class="mw">${rubyHTML(it.front,it.read)}</span>`, b:`<span class="mm">${it.meaning}</span>`, speak:it.read})),{title:'單字翻牌'})]]
+  [['🍙','接住假名','10 關',()=>go('catch')],['🍣','迴轉壽司','選一間店',()=>go('z/street')],['🚃','句子電車','組句',()=>startSB(sampleN(SB_ITEMS.filter(x=>!x.official),8),{title:'句子電車'})],['🃏','單字翻牌','記憶',()=>startMatch(()=>pickDistinct(vocabAll(),6,'mean').map(it=>({id:it.id, a:`<span class="mw">${rubyHTML(it.front,it.read)}</span>`, b:`<span class="mm">${it.meaning}</span>`, speak:it.read})),{title:'單字翻牌'})]]
    .forEach(([i,n,d,f])=>{ const b=h('button','mt',`<span>${i}</span><b>${n}</b><small>${d}</small>`); b.onclick=()=>{ sfx.pop(); f(); }; mg.appendChild(b); });
   g.appendChild(mg); main.appendChild(g);
   zCastle(main);

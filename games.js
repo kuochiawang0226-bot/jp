@@ -168,7 +168,7 @@ function suMakePlate(x){
 }
 function suFill(p,force){
   let it=force;
-  if(!it){ const others=S.pool.filter(x=>x.meaning!==(S.target&&S.target.meaning)); it=others[Math.random()*others.length|0]; }
+  if(!it){ const others=S.pool.filter(x=>!S.target || !vClash(S.target,x,'mean')); it=others[Math.random()*others.length|0]; }
   p.it=it; p.empty=false; p.el.className='plate';
   p.el.innerHTML=`<span class="neta">${NETA[Math.random()*NETA.length|0]}</span><span class="pw">${rubyHTML(it.front,it.read)}</span>`;
 }
@@ -182,7 +182,10 @@ function suEnsureTarget(){
 function suNewTarget(){
   if(!S.queue.length) S.queue=shuffle(S.pool);
   let t=S.queue.pop(); if(S.target && t===S.target && S.queue.length) t=S.queue.pop();
-  S.target=t; const w=$('su-want'); w.textContent='「'+t.meaning+'」'; const o=$('su-order'); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop');
+  S.target=t;
+  // 輸送帶上已經有和新目標意思相同／相近的盤子時，換掉，避免兩盤都算對
+  S.plates.forEach(p=>{ if(!p.empty && p.it!==t && vClash(t,p.it,'mean')) suFill(p); });
+  const w=$('su-want'); w.textContent='「'+t.meaning+'」'; const o=$('su-order'); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop');
 }
 function suLoop(t){
   if(!S||S.type!=='sushi'||S.done) return;
