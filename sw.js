@@ -1,5 +1,5 @@
 /* かなクエスト Service Worker — 離線快取 */
-const CACHE = 'kanaquest-v8';
+const CACHE = 'kanaquest-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -34,19 +34,16 @@ self.addEventListener('activate', e => {
   );
 });
 
-// 快取優先，離線也能開；有網路時順便更新快取
+// 網路優先：有網路就抓最新版並更新快取；沒網路（離線）才用快取，避免更新後還看到舊版
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then(cached => {
-      const fresh = fetch(e.request).then(res => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, copy));
-        }
-        return res;
-      }).catch(() => cached || caches.match('./index.html'));
-      return cached || fresh;
-    })
+    fetch(e.request).then(res => {
+      if (res && res.status === 200 && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+      }
+      return res;
+    }).catch(() => caches.match(e.request).then(c => c || caches.match('./index.html')))
   );
 });
