@@ -170,7 +170,7 @@ function render(){
   else if(a==='grammar') renderGrammar(main);
   else if(a==='talk') renderTalk(main);
   else if(a==='read') renderRead(main,b);
-  else if(a==='practice') renderPractice(main);
+  else if(a==='practice') renderPractice(main,b);
   else if(a==='progress') renderProgress(main);
   else if(a==='map') renderMap(main);
   else if(a==='z' && ZONE[b]) renderZone(main,b);
@@ -181,7 +181,7 @@ function render(){
   else if(a==='set') renderSettings(main);
   else if(a==='play') renderPlay();
   else { history.replaceState(null,'','#home'); return render(); }
-  if(a!=='play' && a!=='map') window.scrollTo(0,0);
+  if(a!=='play' && a!=='map'){ const an=b&&document.getElementById('sec-'+b); if(an) requestAnimationFrame(()=>an.scrollIntoView({block:'start'})); else window.scrollTo(0,0); }
 }
 function back(){ if(history.length>1) history.back(); else go('home'); }
 
@@ -440,8 +440,8 @@ function zRadio(main){
   trialCards(main,'radio');
 }
 /* ---- 考場城堡 ---- */
-function zCastle(main){
-  main.insertAdjacentHTML('beforeend', guideBubble('模擬考會照真正考試的順序：文字語彙→文法→讀解→聽解，12 分鐘內答完 21 題，60% 合格！'));
+function zCastle(main,bubble=true){
+  if(bubble) main.insertAdjacentHTML('beforeend', guideBubble('模擬考會照真正考試的順序：文字語彙→文法→讀解→聽解，12 分鐘內答完 21 題，60% 合格！'));
   const s0=sec('🏁 正式模擬');
   s0.appendChild(gameCard({art:'⏱️', title:'模擬考', desc:'21 題・12 分鐘・60% 合格', tag:'挑戰', seal:{on:!!P.stamps['st-mock'],mark:'合'}, onClick:()=>startMock()}));
   main.appendChild(s0);

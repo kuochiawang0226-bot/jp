@@ -71,6 +71,7 @@ function cgCountdown(cb){
 }
 function cgNewTarget(keep){
   if(!keep){ let t; do{ t=S.pool[Math.random()*S.pool.length|0]; }while(S.pool.length>1 && S.target && t.front===S.target.front); S.target=t; }
+  if(!$('cg-rom')) return;   // 畫面已切換（計時器晚到）
   $('cg-rom').textContent=S.target.read; const pr=$('cg-prompt'); pr.classList.remove('pop'); void pr.offsetWidth; pr.classList.add('pop');
   say(S.target.front);
   const sound=x=>x.read==='wo'?'o':x.read;
@@ -185,7 +186,7 @@ function suNewTarget(){
   S.target=t;
   // 輸送帶上已經有和新目標意思相同／相近的盤子時，換掉，避免兩盤都算對
   S.plates.forEach(p=>{ if(!p.empty && p.it!==t && vClash(t,p.it,'mean')) suFill(p); });
-  const w=$('su-want'); w.textContent='「'+t.meaning+'」'; const o=$('su-order'); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop');
+  const w=$('su-want'); if(!w) return; w.textContent='「'+t.meaning+'」'; const o=$('su-order'); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop');
 }
 function suLoop(t){
   if(!S||S.type!=='sushi'||S.done) return;

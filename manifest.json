@@ -1,7 +1,7 @@
 {
   "name": "かなクエスト・假名冒險",
   "short_name": "假名冒險",
-  "description": "JLPT N5 小鎮集章之旅：五十音・單字・文法・讀解・聽解",
+  "description": "JLPT N5 日語學習：五十音・單字・文法・會話・閱讀・測驗",
   "lang": "zh-Hant",
   "dir": "ltr",
   "start_url": "./index.html",

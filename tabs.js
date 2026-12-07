@@ -66,31 +66,32 @@ function todayPick(){
   const kana=[...itemsOf('hs'),...itemsOf('ks')], va=vocabAll();
   return seed%2? {type:'kana', it:kana[seed%kana.length]} : {type:'vocab', it:va[seed%va.length]};
 }
+// 首頁：學習主頁（今日一字＋標語＋統計＋七大分類）；小遊戲與小鎮冒險放在最下面當輔助入口
 function renderHome(main){
   const t=todayPick(), it=t.it;
-  const hero=h('section','home-hero');
+  const home=h('section','home');
   const card=h('button','today');
+  const len=t.type==='kana'?it.front.length:it.front.length;
   card.innerHTML=`<span class="peek-m">${mascotSVG('happy',86)}</span><span class="grid-lines"></span>
-    <span class="tw ${t.type}">${t.type==='kana'?it.front:rubyHTML(it.front,it.read)}</span>
-    <span class="tfoot"><span>今日一字・點一下聽發音 🔊</span><span class="tbadge">${t.type==='kana'?it.read:it.meaning}</span></span>`;
+    <span class="tw ${t.type}" style="--len:${len}">${t.type==='kana'?it.front:rubyHTML(it.front,it.read)}</span>
+    <span class="tfoot"><span class="tl2">今日一字・點一下聽發音 🔊</span><span class="tbadge">${t.type==='kana'?it.read:it.meaning}</span></span>`;
+  card.setAttribute('aria-label','今日一字：'+it.front+'，點一下聽發音');
   card.onclick=()=>{ say(t.type==='kana'?it.front:it.read); card.classList.remove('boing'); void card.offsetWidth; card.classList.add('boing'); };
-  const side=h('div','hero-side');
-  side.innerHTML=`<span class="chip">にほんご・JLPT N5</span><h1>每天玩一點，<br><mark>N5</mark> 一步一步拿下！</h1>
-    <div class="cta"><button class="tbtn pink" id="h-go">開始今天的練習 →</button><button class="tbtn white" id="h-kana">從五十音開始</button></div>`;
-  side.appendChild(statTiles());
-  hero.append(card,side); main.appendChild(hero);
-  side.querySelector('#h-go').onclick=()=>startDaily();
-  side.querySelector('#h-kana').onclick=()=>go('kana');
-  const nx=nextStamp();
-  const adv=h('button','adv');
-  adv.innerHTML=`<span class="adv-art">${buildingIcon(nx?nx.zone:'castle',84)}</span><span class="adv-t"><small>🗺️ 小鎮冒險・下一站</small><b>${nx?ZONE[nx.zone].name+'・'+nx.name:'全部印章都集滿了！'}</b><em>${nx?nx.how:'到考場城堡多考幾回模擬考'}</em></span><span class="adv-seal">🎫 ${stampCount()}/${STAMPS.length}</span>`;
-  adv.onclick=()=>{ sfx.pop(); go('map'); };
-  main.appendChild(adv);
+  const box=h('div','hero-box');
+  const txt=h('div','hero-txt',`<span class="chip">にほんご・JLPT N5</span><h1>每天十分鐘，<br><mark>N5</mark> 一步一步拿下！</h1>
+    <div class="cta"><button class="tbtn pink" id="h-go">開始今天的練習 →</button><button class="tbtn white" id="h-kana">從五十音開始</button></div>`);
+  box.append(txt,statTiles());
+  txt.querySelector('#h-go').onclick=()=>startDaily();
+  txt.querySelector('#h-kana').onclick=()=>go('kana');
   const tiles=h('div','tiles');
-  const T=[['あ','五十音','平假名、片假名、濁音、拗音','kana','pink'],['語','N5 單字',`${vocabAll().length} 字・${VALL().length} 課・字卡模式`,'vocab','blue'],['文','文法句型','助詞、句型、句子電車','grammar','green'],
-    ['話','生活會話','店員對話、聽力情境','talk','yellow'],['読','日語閱讀','生活資料、短文、官方讀解','read','purple'],['試','練習・測驗','小遊戲、快問快答、模擬考','practice','mint'],['録','學習進度','記住的單字、印章、測驗紀錄、弱點','progress','peach wide']];
+  const T=[['あ','五十音','平假名、片假名、濁音、拗音','kana','pink'],['語','N5 單字',`${vocabAll().length} 字・${VALL().length} 課・字卡模式`,'vocab','blue'],['文','文法句型','助詞、句型、例句與練習','grammar','green'],
+    ['話','生活會話','情境對話、店員對話、聽力','talk','yellow'],['読','日語閱讀','生活資料、短文、官方讀解','read','purple'],['試','練習・測驗','快問快答、模擬考、官方試題','practice','mint'],['録','學習進度','記住的單字、測驗紀錄、弱點複習','progress','peach wide']];
   T.forEach(([k,n,d,r,c])=>{ const b=h('button','tile '+c,`<span class="kc">${k}</span><span class="tx"><b>${n}</b><small>${d}</small></span>`); b.onclick=()=>{ sfx.pop(); go(r); }; tiles.appendChild(b); });
-  main.appendChild(tiles);
+  home.append(card,box,tiles); main.appendChild(home);
+  // 輔助入口：想輕鬆一下再去玩
+  const fun=h('div','fun-row',`<span>想輕鬆一下？</span>`);
+  [['🎮 小遊戲','practice/games'],[`🗺️ 小鎮冒險・🎫 ${stampCount()}/${STAMPS.length}`,'map']].forEach(([l,r])=>{ const b=h('button','fun-b',l); b.onclick=()=>{ sfx.pop(); go(r); }; fun.appendChild(b); });
+  main.appendChild(fun);
 }
 // 今日練習：混合 10 題（弱點優先＋各類）
 function startDaily(){
@@ -107,18 +108,19 @@ function renderKana(main){
   main.appendChild(pills([['h','平假名'],['k','片假名']],kanaScript,v=>{ kanaScript=v; render(); },'seg2'));
   const secs= kanaScript==='h'? [['清音','hs'],['濁音・半濁音','hd'],['拗音','hy']] : [['清音','ks'],['濁音・半濁音','kd'],['拗音','ky']];
   secs.forEach(([t,k])=>{ const s=h('section','card sec2'); s.innerHTML=`<h2>${t}</h2>`; s.appendChild(kanaChart(k)); main.appendChild(s); });
-  const g=h('section','sec2'); g.innerHTML='<h2>🎮 用遊戲練</h2>';
+  const g=h('section','sec2'); g.innerHTML='<h2>✏️ 練習</h2>';
   const grid=h('div','mini-tiles');
   const key=kanaScript==='h'?'hs':'ks', label=kanaScript==='h'?'平假名':'片假名';
-  [['🍙','接住假名','聽音、移動接字',()=>go('catch')],['🃏','翻牌配對','假名配讀音',()=>startMatch(()=>kanaPairs(key),{title:label+'翻牌'})],
-   ['👂','聽音找字','聽發音找字',()=>startFind(key)],['✏️','快問快答','10 題四選一',()=>startQuiz({title:label+'快問快答', items:sampleN(itemsOf(key),10), bag:itemsOf(key)})]]
+  [['✏️','快問快答','10 題四選一',()=>startQuiz({title:label+'快問快答', items:sampleN(itemsOf(key),10), bag:itemsOf(key)})],['👂','聽音找字','聽發音找字',()=>startFind(key)],
+   ['🃏','翻牌配對','假名配讀音',()=>startMatch(()=>kanaPairs(key),{title:label+'翻牌'})],['🍙','接住假名','小遊戲・10 關',()=>go('catch')]]
    .forEach(([i,n,d,f])=>{ const b=h('button','mt',`<span>${i}</span><b>${n}</b><small>${d}</small>`); b.onclick=()=>{ sfx.pop(); f(); }; grid.appendChild(b); });
   g.appendChild(grid); main.appendChild(g);
   trialCards(main,'shrine');
 }
 
 /* ===================== 單字 ===================== */
-const VF={les:'all', pos:'all', q:'', mode:'list', i:0, flip:false};
+const VF={les:'all', pos:'all', q:'', mode:'list', i:0, flip:false, pg:0};
+const VPER=24;   // 列表模式每頁幾個字
 const POSN={n:'名詞',v:'動詞',i:'い形',na:'な形',adv:'副詞',etc:'其他',exp:'招呼語'};
 function vocabFiltered(){
   const q=VF.q.trim().toLowerCase();
@@ -127,14 +129,14 @@ function vocabFiltered(){
 }
 function renderVocab(main){
   main.appendChild(pageHead('N5 單字',`共 ${VALL().length} 課、${vocabAll().length} 個字，每課一個主題。勾「記住」會算進學習進度。`));
-  main.appendChild(pills([['all','全部'],...VALL().map((k,i)=>[k,`${i+1} ${GROUPS[k].name.replace(/^第\d+課\s*/,'')}`])],VF.les,v=>{ VF.les=v; VF.i=0; render(); },'scroll'));
-  main.appendChild(pills([['all','全部'],...Object.entries(POSN)],VF.pos,v=>{ VF.pos=v; VF.i=0; render(); },'small'));
+  main.appendChild(pills([['all','全部'],...VALL().map((k,i)=>[k,`${i+1} ${GROUPS[k].name.replace(/^第\d+課\s*/,'')}`])],VF.les,v=>{ VF.les=v; VF.i=0; VF.pg=0; render(); },'scroll'));
+  main.appendChild(pills([['all','全部'],...Object.entries(POSN)],VF.pos,v=>{ VF.pos=v; VF.i=0; VF.pg=0; render(); },'small'));
   const bar=h('div','vbar');
   bar.innerHTML=`<input class="search" type="search" placeholder="搜尋：日文、讀音或中文" value="${VF.q.replace(/"/g,'&quot;')}" aria-label="搜尋單字"><button class="tbtn white sm" id="vmode">${VF.mode==='list'?'🃏 字卡模式':'📋 列表模式'}</button>`;
   main.appendChild(bar);
   main.appendChild(toggles(['hideKana','hideZh','slow']));
-  const inp=bar.querySelector('input'); inp.oninput=()=>{ VF.q=inp.value; VF.i=0; drawVocab(); };
-  bar.querySelector('#vmode').onclick=()=>{ VF.mode=VF.mode==='list'?'flash':'list'; VF.i=0; VF.flip=false; render(); };
+  const inp=bar.querySelector('input'); inp.oninput=()=>{ VF.q=inp.value; VF.i=0; VF.pg=0; drawVocab(); };
+  bar.querySelector('#vmode').onclick=()=>{ VF.mode=VF.mode==='list'?'flash':'list'; VF.i=0; VF.pg=0; VF.flip=false; render(); };
   const box=h('div',''); box.id='vbox'; main.appendChild(box);
   drawVocab();
   if(VF.les!=='all'){ const k=VF.les, its=itemsOf(k);
@@ -147,11 +149,17 @@ function drawVocab(){
   const box=$('vbox'); if(!box) return; box.innerHTML='';
   const list=vocabFiltered();
   const mem=memCount(list);
-  box.appendChild(h('p','fine',`共 ${list.length} 個字・已記住 ${mem} 個`));
+  const pages=Math.max(1,Math.ceil(list.length/VPER)); VF.pg=Math.min(Math.max(0,VF.pg),pages-1);
+  const pager=()=>{ const w=h('div','pager',`<button class="pg-b" aria-label="上一頁" ${VF.pg===0?'disabled':''}>‹</button><span>${VF.pg+1} / ${pages}</span><button class="pg-b" aria-label="下一頁" ${VF.pg>=pages-1?'disabled':''}>›</button>`);
+    const [p,nx]=w.querySelectorAll('button'); const mv=d=>{ VF.pg+=d; sfx.tick(); drawVocab(); const t=$('vbox'); if(t) t.scrollIntoView({block:'start'}); };
+    p.onclick=()=>mv(-1); nx.onclick=()=>mv(1); return w; };
+  const head=h('div','vhead'); head.appendChild(h('p','fine',`共 ${list.length} 個字・已記住 ${mem} 個`));
+  if(VF.mode==='list' && pages>1) head.appendChild(pager());
+  box.appendChild(head);
   if(!list.length){ box.appendChild(h('div','empty2','找不到符合的單字')); return; }
   if(VF.mode==='flash') return drawFlash(box,list);
   const grid=h('div','vgrid');
-  list.forEach(it=>{
+  list.slice(VF.pg*VPER,(VF.pg+1)*VPER).forEach(it=>{
     const w=stat(it.id).w, on=!!P.mem[it.id];
     const c=h('div','vc'+(on?' mem':''));
     c.innerHTML=`${w>0?`<span class="mark" data-lv="${markLevel(w)}"></span>`:''}<div class="vw">${it.front}</div>${it.front!==it.read?`<div class="vr kana-line">${it.read}</div>`:''}<div class="vm zh">${it.meaning}</div><span class="pos">${POSN[VPOS[it.front]||'n']}</span><label class="memck"><input type="checkbox" ${on?'checked':''}><span>記住</span></label>`;
@@ -160,6 +168,7 @@ function drawVocab(){
     grid.appendChild(c);
   });
   box.appendChild(grid);
+  if(pages>1){ const f=pager(); f.classList.add('bottom'); box.appendChild(f); }
 }
 function drawFlash(box,list){
   VF.i=(VF.i+list.length)%list.length; const it=list[VF.i], on=!!P.mem[it.id];
@@ -182,10 +191,10 @@ let gramCat='all';
 function renderGrammar(main){
   const GK=Object.keys(GROUPS).filter(k=>GROUPS[k].type==='grammar'), nPts=GK.reduce((a,k)=>a+GROUPS[k].points.length,0);
   main.appendChild(pageHead('文法句型',`N5 必考的助詞與句型，共 ${nPts} 條。每條都有說明、例句和練習題。`));
-  const top=h('div','mini-tiles');
+  const top=h('div','qchips',`<span class="qc-l">練習</span>`);
   [['🚃','句子電車','把字卡排成句子',()=>startSB(sampleN(SB_ITEMS.filter(x=>!x.official),8),{title:'句子電車'})],['⭐','官方排序題','官方 ★ 題改編',()=>startSB(shuffle(SB_ITEMS.filter(x=>x.official)),{title:'官方排序題'})],
    ['🔤','助詞填空','10 題',()=>startQuiz({title:'助詞填空', items:sampleN([...itemsOf('gpart'),...itemsOf('gpart2')],10)})],['🔁','句型填空','10 題',()=>startQuiz({title:'句型填空', items:sampleN([...itemsOf('gconj'),...itemsOf('gverb'),...itemsOf('gadj')],10)})]]
-   .forEach(([i,n,d,f])=>{ const b=h('button','mt',`<span>${i}</span><b>${n}</b><small>${d}</small>`); b.onclick=()=>{ sfx.pop(); f(); }; top.appendChild(b); });
+   .forEach(([i,n,d,f])=>{ const b=h('button','qc',`${i} ${n}`); b.title=d; b.onclick=()=>{ sfx.pop(); f(); }; top.appendChild(b); });
   main.appendChild(top);
   main.appendChild(pills([['all','全部'],...GK.map(k=>[k,{gpart:'助詞①',gconj:'基本句型'}[k]||GROUPS[k].name])],gramCat,v=>{ gramCat=v; render(); },'small'));
   main.appendChild(toggles(['hideKana','hideZh','slow']));
@@ -298,7 +307,7 @@ function renderArticle(main,r){
 
 /* ===================== 練習 ===================== */
 function renderPractice(main){
-  main.appendChild(pageHead('練習・測驗','選一種快問快答，或去玩小遊戲、考模擬考。'));
+  main.appendChild(pageHead('練習・測驗','快問快答、模擬考、官方試題、分科特訓；想輕鬆一下，最下面有小遊戲。'));
   const q=h('section','card'); q.innerHTML='<h2>⚡ 快問快答（10 題）</h2>';
   const grid=h('div','qmodes');
   const vk=vocabAll().filter(x=>hasKanji(x.front));
@@ -312,12 +321,13 @@ function renderPractice(main){
    ['🎯','弱點複習',()=>go('weak')]]
    .forEach(([k,n,f])=>{ const b=h('button','qm',`<span>${k}</span><b>${n}</b>`); b.onclick=()=>{ sfx.pop(); f(); }; grid.appendChild(b); });
   q.appendChild(grid); main.appendChild(q);
-  const g=h('section','sec2'); g.innerHTML='<h2>🎮 小遊戲</h2>';
+  zCastle(main,false);
+  const g=h('section','sec2'); g.id='sec-games'; g.innerHTML='<h2>🎮 小遊戲・小鎮冒險</h2>';
   const mg=h('div','mini-tiles');
-  [['🍙','接住假名','10 關',()=>go('catch')],['🍣','迴轉壽司','選一間店',()=>go('z/street')],['🚃','句子電車','組句',()=>startSB(sampleN(SB_ITEMS.filter(x=>!x.official),8),{title:'句子電車'})],['🃏','單字翻牌','記憶',()=>startMatch(()=>pickDistinct(vocabAll(),6,'mean').map(it=>({id:it.id, a:`<span class="mw">${rubyHTML(it.front,it.read)}</span>`, b:`<span class="mm">${it.meaning}</span>`, speak:it.read})),{title:'單字翻牌'})]]
+  [['🍙','接住假名','10 關',()=>go('catch')],['🍣','迴轉壽司','選一間店',()=>go('z/street')],['🚃','句子電車','組句',()=>startSB(sampleN(SB_ITEMS.filter(x=>!x.official),8),{title:'句子電車'})],['🃏','單字翻牌','記憶',()=>startMatch(()=>pickDistinct(vocabAll(),6,'mean').map(it=>({id:it.id, a:`<span class="mw">${rubyHTML(it.front,it.read)}</span>`, b:`<span class="mm">${it.meaning}</span>`, speak:it.read})),{title:'單字翻牌'})],
+   ['🗺️','小鎮冒險',`集章 ${stampCount()}/${STAMPS.length}`,()=>go('map')],['📒','集章冊','看印章、去挑戰',()=>go('book')]]
    .forEach(([i,n,d,f])=>{ const b=h('button','mt',`<span>${i}</span><b>${n}</b><small>${d}</small>`); b.onclick=()=>{ sfx.pop(); f(); }; mg.appendChild(b); });
   g.appendChild(mg); main.appendChild(g);
-  zCastle(main);
 }
 
 /* ===================== 進度 ===================== */
