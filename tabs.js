@@ -211,6 +211,7 @@ function renderTalk(main){
   main.appendChild(pageHead('生活會話','先聽整段對話（每句都能單獨播放），再到「實戰」親自回答店員。'));
   const opts=[...TALKS.map(t=>[t.id,t.icon+' '+t.topic+'・'+t.title]),...VLES.map(k=>[k,RP_SCENES[k].shop]),['ls','📻 聽力情境']];
   main.appendChild(pills(opts,talkSc,v=>{ talkSc=v; render(); },'scroll'));
+  const vn=voiceNotice(); if(vn) main.appendChild(vn);
   const T=TALKS.find(t=>t.id===talkSc);
   if(T) return renderDialog(main,T);
   if(talkSc==='ls'){
@@ -366,6 +367,7 @@ function renderArticle2(main,a){
   const back=h('button','tbtn white sm','← 文章列表'); back.onclick=()=>go('read'); main.appendChild(back);
   main.appendChild(h('div','art-h',`<span class="lvb">N5・${a.tag}</span><h1>${a.title}</h1><p>${a.zh}</p><p class="fine">💡 ${a.desc}</p>`));
   main.appendChild(toggles(['hideKana','hideZh','slow']));
+  const vn=voiceNotice(); if(vn) main.appendChild(vn);
   const body=h('section','card article');
   const all=h('button','tbtn pink sm','▶ 朗讀全文'); all.onclick=()=>sayLines(a.paras.map(p=>({who:'',t:p.r}))); body.appendChild(all);
   a.paras.forEach(p=>{ const d=h('div','para',`<div class="pj">${p.t}</div><div class="pr kana-line">${p.r}</div><div class="pz zh">${p.zh}</div>`); d.prepend(playBtn(p.r,'abs')); body.appendChild(d); });

@@ -47,7 +47,16 @@ function addXP(n){ P.xp+=n; save(); }
 /* ===================== 主題・發音・音效 ===================== */
 function applyTheme(){ if(P.theme==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', P.theme); }
 let jaVoice=null;
-function pickVoice(){ const vs=speechSynthesis.getVoices(); jaVoice=vs.find(v=>/ja[-_]?JP/i.test(v.lang))||vs.find(v=>/^ja/i.test(v.lang))||null; }
+function pickVoice(){ const vs=speechSynthesis.getVoices(); const had=jaVoice; jaVoice=vs.find(v=>/ja[-_]?JP/i.test(v.lang))||vs.find(v=>/^ja/i.test(v.lang))||null;
+  if(vs.length && !jaVoice && !had && ['talk','read','set','z'].includes(document.body.dataset.view)) render(); }
+// 日語語音狀態：ok 有、missing 確定沒有、noapi 瀏覽器不支援、unknown 還在載入
+function jaVoiceState(){ if(!('speechSynthesis' in window)) return 'noapi'; const vs=speechSynthesis.getVoices(); if(!vs.length) return 'unknown'; return jaVoice?'ok':'missing'; }
+function voiceNotice(){
+  const s=jaVoiceState(); if(s==='ok'||s==='unknown') return null;
+  return h('div','vnotice',`<b>🔇 找不到日語語音，所以聽不到發音</b>
+    <p>${s==='noapi'?'這個瀏覽器不支援語音朗讀，請改用 Chrome、Safari 或 Edge。':'請在裝置上安裝「日文（日本語）」語音，裝好後重新開啟網站：'}</p>
+    ${s==='noapi'?'':`<ul><li><b>iPhone／iPad</b>：設定 → 輔助使用 → 朗讀內容 → 聲音 → 日文</li><li><b>Android</b>：在「設定」搜尋「文字轉語音」→ 安裝日文語音資料</li><li><b>Windows</b>：設定 → 時間與語言 → 語音 → 新增語音 → 日本語</li><li><b>Mac</b>：系統設定 → 輔助使用 → 朗讀內容 → 系統語音 → 管理語音 → 日文</li></ul><p class="fine">各品牌的選單名稱可能略有不同。</p>`}`);
+}
 if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
 function utter(text,pitch){ const u=new SpeechSynthesisUtterance(text); u.lang='ja-JP'; if(jaVoice) u.voice=jaVoice; u.rate=P.slow?.55:.82; if(pitch) u.pitch=pitch; return u; }
 function say(text){ if(!P.sound || !('speechSynthesis' in window)) return; try{ speechSynthesis.cancel(); speechSynthesis.speak(utter(text)); }catch(e){} }
@@ -422,6 +431,7 @@ function zLibrary(main){
 /* ---- 廣播電台 ---- */
 function zRadio(main){
   main.insertAdjacentHTML('beforeend', guideBubble('手機記得把靜音關掉！每題都可以重聽，答完會顯示逐字稿。','wow'));
+  const vn=voiceNotice(); if(vn) main.appendChild(vn);
   const s0=sec('🎙️ 節目表');
   s0.appendChild(gameCard({art:'🚉', title:'生活情境', desc:'車站廣播・購物・電話・邀約（'+LS_ITEMS.length+' 題）', tag:'推薦', onClick:()=>startQuiz({title:'生活情境', items:shuffle(LS_ITEMS)})}));
   s0.appendChild(gameCard({art:'💬', title:'即時應答', desc:'聽一句話，選最自然的回應', tag:'練習', onClick:()=>startQuiz({title:'即時應答', items:sampleN(itemsOf('liresp'),10)})}));
@@ -550,6 +560,7 @@ function qNext(){
     else main=c.q;
   } else { S.mode='listen'; ask=c.ask; correct=c.a; opts=c.opts; cls='listen';
     main=`${c.place?`<div class="scene">${c.icon} ${c.place}</div>`:''}<button class="speaker" aria-label="播放">🔊</button><div class="listen-tip">點喇叭可以重聽</div>`;
+    const vn=voiceNotice(); if(vn) body.appendChild(vn);
   }
   card.innerHTML=`<div class="q-meta">${meta}</div><div class="q-ask">${ask}</div><div class="q-main ${cls}">${main}</div><div class="q-stamp">正</div>`;
   body.appendChild(card);
@@ -835,6 +846,7 @@ function renderSettings(main){
    <div class="set-block"><b>📚 內容來源與檢查</b><p>單字讀音、漢字振假名、假名拼音已用 JMdict／KANJIDIC2 辭典與自動拼音工具逐筆比對，所有題目再經獨立審查員「盲測作答＋稽核」兩輪交叉檢查。⭐ 標示的題目出自 JLPT 官方公開的 N5 問題集。</p></div>
    <div class="set-block"><b>🗂️ 經典版</b><p>想用原本的分頁版介面，可以<a href="classic/">切換到經典版</a>。兩邊的進度是共用的。</p></div>
    <div class="set-block danger"><b>重置進度</b><p>XP、印章、遊戲關卡、答錯紀錄、課程解鎖全部清空，無法復原。</p><button class="tbtn white" id="btn-reset">重置全部進度</button></div>`;
+  const vn=voiceNotice(); if(vn) box.prepend(vn);
   main.appendChild(box);
   box.querySelectorAll('#seg-theme button').forEach(b=>{ b.setAttribute('aria-pressed',b.dataset.v===P.theme); b.onclick=()=>{ P.theme=b.dataset.v; save(); applyTheme(); render(); }; });
   box.querySelectorAll('#seg-sound button').forEach(b=>{ b.setAttribute('aria-pressed',b.dataset.v===(P.sound?'on':'off')); b.onclick=()=>{ P.sound=b.dataset.v==='on'; save(); render(); if(P.sound) say('こんにちは'); }; });
