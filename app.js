@@ -95,8 +95,8 @@ function lessonUnlocked(k){ const i=VLES.indexOf(k); return i<=0 || !!P.stamps['
 const STAMPS=[
   {id:'st-hs', zone:'shrine', mark:'あ', name:'平假名', how:'平假名試煉 20 題，答對 80%'},
   {id:'st-ks', zone:'shrine', mark:'ア', name:'片假名', how:'片假名試煉 20 題，答對 80%'},
-  {id:'st-hd', zone:'shrine', mark:'が', name:'濁音・半濁音', how:'濁音試煉 15 題，答對 80%'},
-  {id:'st-hy', zone:'shrine', mark:'きゃ', name:'拗音', how:'拗音試煉 15 題，答對 80%'},
+  {id:'st-hd', zone:'shrine', mark:'が', name:'濁音・半濁音', how:'濁音試煉 20 題（平假名＋片假名），答對 80%'},
+  {id:'st-hy', zone:'shrine', mark:'きゃ', name:'拗音', how:'拗音試煉 20 題（平假名＋片假名），答對 80%'},
   ...VLES.map((k,i)=>({id:'st-'+k, zone:'street', mark:String(i+1), name:RP_SCENES[k].shop.replace(/^\S+\s/,''), how:GROUPS[k].name+' 闖關測驗，答對 80%'})),
   {id:'st-gpart', zone:'station', mark:'は', name:'助詞', how:'助詞試煉，答對 80%'},
   {id:'st-gconj', zone:'station', mark:'ます', name:'句型', how:'句型試煉，答對 80%'},
@@ -124,8 +124,8 @@ function stampTrial(id){
   const T={
     'st-hs':()=>startQuiz({title:'平假名試煉', items:sampleN(itemsOf('hs'),20), bag:itemsOf('hs'), kind:'trial', stampId:id}),
     'st-ks':()=>startQuiz({title:'片假名試煉', items:sampleN(itemsOf('ks'),20), bag:itemsOf('ks'), kind:'trial', stampId:id}),
-    'st-hd':()=>startQuiz({title:'濁音試煉', items:sampleN(itemsOf('hd'),15), bag:itemsOf('hd'), kind:'trial', stampId:id}),
-    'st-hy':()=>startQuiz({title:'拗音試煉', items:sampleN(itemsOf('hy'),15), bag:itemsOf('hy'), kind:'trial', stampId:id}),
+    'st-hd':()=>startQuiz({title:'濁音試煉', items:sampleN([...itemsOf('hd'),...itemsOf('kd')],20), bag:[...itemsOf('hd'),...itemsOf('kd')], kind:'trial', stampId:id}),
+    'st-hy':()=>startQuiz({title:'拗音試煉', items:sampleN([...itemsOf('hy'),...itemsOf('ky')],20), bag:[...itemsOf('hy'),...itemsOf('ky')], kind:'trial', stampId:id}),
     'st-gpart':()=>startQuiz({title:'助詞試煉', items:shuffle(itemsOf('gpart')), kind:'trial', stampId:id}),
     'st-gconj':()=>startQuiz({title:'句型試煉', items:shuffle(itemsOf('gconj')), kind:'trial', stampId:id}),
     'st-sb':()=>startSB(shuffle(SB_ITEMS.filter(x=>!x.official)), {title:'句子電車試煉', stampId:id}),

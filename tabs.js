@@ -48,7 +48,7 @@ function playBtn(text,cls=''){ const b=h('button','pbtn '+cls,'▶'); b.setAttri
 function splitSentences(t){ return t.replace(/\n+/g,'\n').split(/(?<=[。！？])|\n/).map(s=>s.trim()).filter(Boolean); }
 
 /* ---- 統計 ---- */
-const KANA_KEYS=['hs','ks','hd','hy'];
+const KANA_KEYS=['hs','ks','hd','hy','kd','ky'];
 function kanaMastered(keys=KANA_KEYS){ let n=0,t=0; keys.forEach(k=>itemsOf(k).forEach(it=>{ t++; const s=stat(it.id); if(s.s-s.w>=2) n++; })); return {n,t}; }
 const VALL=()=>Object.keys(GROUPS).filter(k=>GROUPS[k].type==='vocab');   // 全部 32 課
 function vocabAll(){ return VALL().flatMap(k=>itemsOf(k).map(it=>Object.assign({les:k},it))); }
@@ -105,9 +105,8 @@ let kanaScript='h';
 function renderKana(main){
   main.appendChild(pageHead('五十音','點一個字聽發音、看記憶小撇步；有點點的是你答錯過的字。'));
   main.appendChild(pills([['h','平假名'],['k','片假名']],kanaScript,v=>{ kanaScript=v; render(); },'seg2'));
-  const secs= kanaScript==='h'? [['清音','hs'],['濁音・半濁音','hd'],['拗音','hy']] : [['清音','ks']];
+  const secs= kanaScript==='h'? [['清音','hs'],['濁音・半濁音','hd'],['拗音','hy']] : [['清音','ks'],['濁音・半濁音','kd'],['拗音','ky']];
   secs.forEach(([t,k])=>{ const s=h('section','card sec2'); s.innerHTML=`<h2>${t}</h2>`; s.appendChild(kanaChart(k)); main.appendChild(s); });
-  if(kanaScript==='k') main.appendChild(h('p','fine','片假名的濁音、拗音和平假名的規則一樣（例：ガ＝ga、キャ＝kya），先把清音練熟就好。'));
   const g=h('section','sec2'); g.innerHTML='<h2>🎮 用遊戲練</h2>';
   const grid=h('div','mini-tiles');
   const key=kanaScript==='h'?'hs':'ks', label=kanaScript==='h'?'平假名':'片假名';
@@ -330,7 +329,7 @@ function renderProgress(main){
   VALL().forEach((k,i)=>{ const its=itemsOf(k), m=memCount(its); v.insertAdjacentHTML('beforeend',`<div class="prow"><span>${i+1}. ${GROUPS[k].name.replace(/^第\d+課\s*/,'')}</span><div class="bar"><i style="width:${m/its.length*100}%"></i></div><em>${m}/${its.length}</em></div>`); });
   main.appendChild(v);
   const kc=h('section','card'); kc.innerHTML='<h2>あ 假名掌握度</h2><p class="fine">同一個字答對 2 次以上算「掌握」</p>';
-  [['hs','平假名'],['ks','片假名'],['hd','濁音・半濁音'],['hy','拗音']].forEach(([k,n])=>{ const m=kanaMastered([k]); kc.insertAdjacentHTML('beforeend',`<div class="prow"><span>${n}</span><div class="bar g"><i style="width:${m.n/m.t*100}%"></i></div><em>${m.n}/${m.t}</em></div>`); });
+  [['hs','平假名 清音'],['ks','片假名 清音'],['hd','平假名 濁音'],['kd','片假名 濁音'],['hy','平假名 拗音'],['ky','片假名 拗音']].forEach(([k,n])=>{ const m=kanaMastered([k]); kc.insertAdjacentHTML('beforeend',`<div class="prow"><span>${n}</span><div class="bar g"><i style="width:${m.n/m.t*100}%"></i></div><em>${m.n}/${m.t}</em></div>`); });
   main.appendChild(kc);
   const hs=h('section','card'); hs.innerHTML='<h2>📝 最近的測驗</h2>';
   if(!P.hist.length) hs.insertAdjacentHTML('beforeend','<p class="fine">還沒有測驗紀錄。做一回練習，成績就會出現在這裡。</p>');

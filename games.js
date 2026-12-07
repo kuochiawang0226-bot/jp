@@ -11,8 +11,10 @@ const CATCH_LEVELS=[
   {id:'k2', g:'ks', from:15, to:30, name:'タ〜ホ', sub:'タ・ナ・ハ行', need:'k1'},
   {id:'k3', g:'ks', from:30, to:46, name:'マ〜ン', sub:'マ・ヤ・ラ・ワ行', need:'k2'},
   {id:'k4', g:'ks', from:0,  to:46, name:'カタカナ', sub:'片假名總複習', need:'k3'},
-  {id:'d1', g:'hd', from:0,  to:99, name:'が・ぱ', sub:'濁音・半濁音', need:'h4'},
-  {id:'y1', g:'hy', from:0,  to:99, name:'きゃ', sub:'拗音', need:'d1'},
+  {id:'d1', g:'hd', from:0,  to:99, name:'が・ぱ', sub:'平假名 濁音・半濁音', need:'h4'},
+  {id:'y1', g:'hy', from:0,  to:99, name:'きゃ', sub:'平假名 拗音', need:'d1'},
+  {id:'d2', g:'kd', from:0,  to:99, name:'ガ・パ', sub:'片假名 濁音・半濁音', need:'k4'},
+  {id:'y2', g:'ky', from:0,  to:99, name:'キャ', sub:'片假名 拗音', need:'d2'},
 ];
 function catchStars(id){ return (P.games.catch||{})[id]||0; }
 function catchOpen(L){ return P.games.catchAll || !L.need || catchStars(L.need)>0; }
