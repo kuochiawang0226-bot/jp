@@ -72,7 +72,7 @@ function renderHome(main){
   const home=h('section','home');
   const card=h('button','today');
   const len=t.type==='kana'?it.front.length:it.front.length;
-  card.innerHTML=`<span class="peek-m">${mascotSVG('happy',86)}</span><span class="grid-lines"></span>
+  card.innerHTML=`<span class="peek-m">${mascotSVG('happy',86)}</span>${t.type==='kana'?'<span class="grid-lines"></span>':''}
     <span class="tw ${t.type}" style="--len:${len}">${t.type==='kana'?it.front:rubyHTML(it.front,it.read)}</span>
     <span class="tfoot"><span class="tl2">今日一字・點一下聽發音 🔊</span><span class="tbadge">${t.type==='kana'?it.read:it.meaning}</span></span>`;
   card.setAttribute('aria-label','今日一字：'+it.front+'，點一下聽發音');
